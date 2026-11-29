@@ -114,7 +114,17 @@ sections:
     design:
       view: article-grid
       columns: 2
+  - block: markdown
+    id: cbt-demo
+    content:
+      title: Interactive CBT Simulation
+      subtitle: Contoh Simulasi Ujian Olimpiade Matematika Berbasis Web
+      text: |-
+        Orang tua dan siswa dapat mencoba langsung sistem simulasi ujian (*Computer-Based Test*) interaktif berikut lengkap dengan penghitung waktu dan pembahasan otomatis:
 
+        - **[Simulasi Paper FISO Math Category 3 (Grade 3–4) 2026](/fiso-grade4/)** — 25 Soal Pilihan Ganda (Durasi 60 Menit)
+    design:
+      columns: '1'
   - block: collection
     id: papers
     content:
