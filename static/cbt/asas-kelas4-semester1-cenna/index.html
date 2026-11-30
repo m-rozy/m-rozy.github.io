@@ -57,6 +57,17 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    /* Perbaikan global spasi antara rumus KaTeX dan teks di dalam wadah Flex */
+    [class*="flex"] > .katex {
+      margin-left: 0.25em;
+      margin-right: 0.25em;
+    }
+    [class*="flex"] > .katex:first-child {
+      margin-left: 0;
+    }
+    [class*="flex"] > .katex:last-child {
+      margin-right: 0;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-900">
