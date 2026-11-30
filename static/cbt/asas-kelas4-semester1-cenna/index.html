@@ -28,9 +28,12 @@
   <!-- KaTeX CSS & JS via CDN for Crisp Mathematical Notation -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="window.__katexReady = true;"></script>
 
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       font-family: 'Inter', sans-serif;
       background-color: #f1f5f9;
@@ -183,7 +186,7 @@
                 <input type="radio" name="exam-mode" value="all" checked class="mt-1 w-4 h-4 text-blue-800 accent-[#1e3a8a]" />
                 <div class="flex-1 min-w-0">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="font-extrabold text-sm sm:text-base text-slate-900">1. Paket Lengkap (45 Soal • 75 Menit)</span>
+                    <span class="font-extrabold text-sm sm:text-base text-slate-900">1. Paket Lengkap: Pecahan + Pola Gambar &amp; Bilangan (45 Soal • 75 Menit)</span>
                     <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold">Direkomendasikan</span>
                   </div>
                   <p class="text-xs text-slate-600 mt-1">Gabungan lengkap Topik 1: Pecahan (No. 1–20) dan Topik 2: Pola Gambar &amp; Bilangan (No. 21–45).</p>
@@ -239,15 +242,15 @@
   <!-- SCREEN 2: ACTIVE CBT EXAM INTERFACE                                   -->
   <!-- ===================================================================== -->
   <div id="exam-screen" class="hidden flex-1 flex flex-col">
-    <!-- Sticky Header -->
+    <!-- Sticky Header (Compact for maximum reading area) -->
     <header class="bg-[#1e3a8a] text-white sticky top-0 z-30 shadow-md">
-      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="max-w-7xl mx-auto px-4 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
         <!-- Title & Participant -->
-        <div class="flex items-center gap-3 min-w-0">
-          <span class="px-2.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs sm:text-sm tracking-wider shrink-0">CBT</span>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="px-2 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-xs tracking-wider shrink-0">CBT</span>
           <div class="min-w-0">
             <h2 id="header-exam-title" class="font-extrabold text-xs sm:text-sm tracking-wide truncate">Latihan Matematika Kelas IV</h2>
-            <p id="header-participant-info" class="text-[11px] sm:text-xs text-blue-200 truncate">Peserta: Cenna (Kelas 4)</p>
+            <p id="header-participant-info" class="text-[11px] text-blue-200 truncate">Peserta: Cenna (Kelas 4)</p>
           </div>
         </div>
 
@@ -275,19 +278,19 @@
     </header>
 
     <!-- Workspace Grid -->
-    <main class="max-w-7xl w-full mx-auto px-4 py-5 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-start">
+    <main class="max-w-7xl w-full mx-auto px-4 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-start">
 
       <!-- Left Column: Question Card (8 cols) -->
-      <section class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+      <section id="question-card" class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden flex flex-col scroll-mt-20">
         <!-- Question Header Bar -->
-        <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="bg-slate-50 border-b border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3 py-1 rounded-xl bg-[#1e3a8a] text-white font-extrabold text-xs sm:text-sm">
               Soal No. <span id="q-current-number">1</span>
             </span>
             <span id="q-total-label" class="text-xs text-slate-500 font-semibold">dari 45 soal</span>
             <span id="q-topic-badge" class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 text-xs font-extrabold">
-              Topik 1: Pecahan
+              Pecahan
             </span>
           </div>
 
@@ -569,7 +572,7 @@
       {
         id: 1,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Perhatikan gambar persegi panjang yang dibagi menjadi beberapa bagian sama besar berikut! Nilai pecahan yang menyatakan bagian yang diarsir adalah $\\dots$`,
         diagram: `
           <svg viewBox="0 0 260 130" class="w-64 sm:w-72 h-auto bg-slate-50 rounded-2xl border border-slate-200 p-3">
@@ -602,7 +605,7 @@
       {
         id: 2,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Ibu memotong sebuah bolu menjadi $12$ bagian sama besar. Sebanyak $5$ potong bolu diberikan kepada Cenna dan adiknya. Jika bagian bolu yang diberikan dinyatakan dalam bentuk pecahan, pembilang dan penyebutnya berturut-turut adalah $\\dots$`,
         diagram: null,
         options: {
@@ -616,9 +619,33 @@
       {
         id: 3,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Pada sebuah jam dinding analog, jarum panjang bergerak tepat dari angka $12$ menuju angka $3$. Lama waktu pergerakan jarum panjang tersebut dinyatakan dalam bentuk pecahan paling sederhana dari satu jam penuh adalah $\\dots$`,
-        diagram: null,
+        diagram: `
+          <svg viewBox="0 0 160 160" class="w-36 sm:w-40 h-auto bg-slate-50 rounded-2xl border border-slate-200 p-2">
+            <!-- Outer clock ring -->
+            <circle cx="80" cy="80" r="68" fill="#ffffff" stroke="#1e3a8a" stroke-width="3.5"/>
+            <!-- Shaded 1/4 sector from 12 to 3 -->
+            <path d="M80,80 L80,16 A64,64 0 0,1 144,80 Z" fill="#bae6fd" opacity="0.85"/>
+            <!-- Hour markers & numbers -->
+            <text x="80" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">12</text>
+            <text x="111" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">1</text>
+            <text x="131" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">2</text>
+            <text x="137" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">3</text>
+            <text x="131" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">4</text>
+            <text x="111" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">5</text>
+            <text x="80" y="139" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">6</text>
+            <text x="49" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">7</text>
+            <text x="29" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">8</text>
+            <text x="23" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">9</text>
+            <text x="31" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">10</text>
+            <text x="50" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">11</text>
+            <!-- Start dashed hand at 12 & active minute hand at 3 -->
+            <line x1="80" y1="80" x2="80" y2="34" stroke="#64748b" stroke-width="2.5" stroke-dasharray="3,3" stroke-linecap="round"/>
+            <line x1="80" y1="80" x2="126" y2="80" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="80" cy="80" r="4.5" fill="#1e3a8a"/>
+          </svg>
+        `,
         options: {
           A: `$\\dfrac{1}{4}$`,
           B: `$\\dfrac{1}{3}$`,
@@ -630,7 +657,21 @@
       {
         id: 4,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
+        stem: `Untuk membuat minuman segar sesuai resep, digunakan campuran $3$ gelas air putih dan $1$ gelas sirup jeruk. Bagian sirup jeruk terhadap seluruh campuran minuman adalah $\\dots$`,
+        diagram: null,
+        options: {
+          A: `$\\dfrac{1}{3}$`,
+          B: `$\\dfrac{3}{4}$`,
+          C: `$\\dfrac{1}{4}$`,
+          D: `$\\dfrac{2}{3}$`
+        },
+        answer: 'C'
+      },
+      {
+        id: 5,
+        topic: 'pecahan',
+        topicLabel: 'Pecahan',
         stem: `Pecahan di bawah ini yang senilai dengan $\\dfrac{3}{5}$ adalah $\\dots$`,
         diagram: null,
         options: {
@@ -642,9 +683,9 @@
         answer: 'B'
       },
       {
-        id: 5,
+        id: 6,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Diketahui kesamaan pecahan senilai $\\dfrac{4}{7} = \\dfrac{n}{28}$. Nilai bilangan $n$ yang tepat adalah $\\dots$`,
         diagram: null,
         options: {
@@ -656,9 +697,9 @@
         answer: 'C'
       },
       {
-        id: 6,
+        id: 7,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Bentuk pecahan paling sederhana dari $\\dfrac{24}{36}$ adalah $\\dots$`,
         diagram: null,
         options: {
@@ -670,9 +711,9 @@
         answer: 'A'
       },
       {
-        id: 7,
+        id: 8,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Manakah di antara pecahan-pecahan berikut yang <strong>tidak senilai</strong> dengan $\\dfrac{2}{3}$?`,
         diagram: null,
         options: {
@@ -684,9 +725,9 @@
         answer: 'C'
       },
       {
-        id: 8,
+        id: 9,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Bentuk pecahan campuran dari $\\dfrac{19}{5}$ adalah $\\dots$`,
         diagram: null,
         options: {
@@ -698,9 +739,9 @@
         answer: 'C'
       },
       {
-        id: 9,
+        id: 10,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Pecahan biasa $\\dfrac{26}{6}$ jika diubah menjadi pecahan campuran paling sederhana adalah $\\dots$`,
         diagram: null,
         options: {
@@ -712,9 +753,9 @@
         answer: 'B'
       },
       {
-        id: 10,
+        id: 11,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Bentuk pecahan biasa dari $4\\dfrac{3}{7}$ adalah $\\dots$`,
         diagram: null,
         options: {
@@ -726,9 +767,9 @@
         answer: 'C'
       },
       {
-        id: 11,
+        id: 12,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Tanda perbandingan yang tepat untuk mengisi titik-titik pada $\\dfrac{5}{9} \\;\\dots\\; \\dfrac{5}{7}$ adalah $\\dots$`,
         diagram: null,
         options: {
@@ -740,9 +781,9 @@
         answer: 'B'
       },
       {
-        id: 12,
+        id: 13,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Perbandingan dua pecahan berikut yang bernilai <strong>benar</strong> adalah $\\dots$`,
         diagram: null,
         options: {
@@ -754,9 +795,9 @@
         answer: 'B'
       },
       {
-        id: 13,
+        id: 14,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Urutan pecahan $\\dfrac{3}{4},\\; \\dfrac{2}{9},\\; \\dfrac{4}{7},\\; \\dfrac{5}{9}$ dari yang <strong>terkecil hingga terbesar</strong> adalah $\\dots$`,
         diagram: null,
         options: {
@@ -768,9 +809,23 @@
         answer: 'B'
       },
       {
-        id: 14,
+        id: 15,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
+        stem: `Rina memakan $\\dfrac{2}{3}$ bagian kue, Budi memakan $\\dfrac{3}{5}$ bagian kue, dan Sinta memakan $\\dfrac{5}{6}$ bagian kue yang berukuran sama. Urutan anak yang memakan kue dari yang <strong>paling banyak ke paling sedikit</strong> adalah $\\dots$`,
+        diagram: null,
+        options: {
+          A: `Rina, Budi, Sinta`,
+          B: `Budi, Rina, Sinta`,
+          C: `Sinta, Budi, Rina`,
+          D: `Sinta, Rina, Budi`
+        },
+        answer: 'D'
+      },
+      {
+        id: 16,
+        topic: 'pecahan',
+        topicLabel: 'Pecahan',
         stem: `Hasil dari $\\dfrac{7}{12} + \\dfrac{4}{12} - \\dfrac{5}{12}$ dalam bentuk paling sederhana adalah $\\dots$`,
         diagram: null,
         options: {
@@ -782,9 +837,9 @@
         answer: 'B'
       },
       {
-        id: 15,
+        id: 17,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Hasil dari $\\dfrac{3}{8} + \\dfrac{5}{12}$ adalah $\\dots$`,
         diagram: null,
         options: {
@@ -796,23 +851,9 @@
         answer: 'C'
       },
       {
-        id: 16,
+        id: 18,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
-        stem: `Hasil dari $\\dfrac{4}{5} - \\dfrac{2}{3}$ adalah $\\dots$`,
-        diagram: null,
-        options: {
-          A: `$\\dfrac{2}{15}$`,
-          B: `$\\dfrac{2}{2}$`,
-          C: `$\\dfrac{4}{15}$`,
-          D: `$\\dfrac{6}{15}$`
-        },
-        answer: 'A'
-      },
-      {
-        id: 17,
-        topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Ibu membeli $\\dfrac{3}{4}$ kg tepung terigu. Sebanyak $\\dfrac{1}{6}$ kg tepung digunakan untuk membuat adonan bakwan. Sisa tepung terigu Ibu sekarang adalah $\\dots$ kg.`,
         diagram: null,
         options: {
@@ -824,9 +865,9 @@
         answer: 'C'
       },
       {
-        id: 18,
+        id: 19,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Hasil dari $\\dfrac{3}{4} \\times \\dfrac{8}{9}$ dalam bentuk paling sederhana adalah $\\dots$`,
         diagram: null,
         options: {
@@ -838,23 +879,9 @@
         answer: 'B'
       },
       {
-        id: 19,
-        topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
-        stem: `Hasil dari $\\dfrac{3}{5} \\div \\dfrac{9}{10}$ dalam bentuk paling sederhana adalah $\\dots$`,
-        diagram: null,
-        options: {
-          A: `$\\dfrac{27}{50}$`,
-          B: `$\\dfrac{3}{5}$`,
-          C: `$\\dfrac{2}{3}$`,
-          D: `$\\dfrac{3}{2}$`
-        },
-        answer: 'C'
-      },
-      {
         id: 20,
         topic: 'pecahan',
-        topicLabel: 'Topik 1: Pecahan',
+        topicLabel: 'Pecahan',
         stem: `Ayah memiliki $\\dfrac{3}{4}$ liter madu yang akan dituangkan ke dalam beberapa botol kecil berkapasitas masing-masing $\\dfrac{1}{8}$ liter hingga habis. Banyak botol kecil yang dibutuhkan Ayah adalah $\\dots$`,
         diagram: null,
         options: {
@@ -872,7 +899,7 @@
       {
         id: 21,
         topic: 'pola',
-        topicLabel: 'Topik 2: Pola Gambar & Bilangan',
+        topicLabel: 'Pola Gambar & Bilangan',
         stem: `Perhatikan pola gambar apel berikut! Pola gambar berikutnya untuk mengisi kotak keempat adalah $\\dots$`,
         diagram: `
           <svg viewBox="0 0 540 100" class="w-full max-w-xl h-auto bg-slate-50 rounded-2xl border border-slate-200 p-2">
@@ -1435,7 +1462,7 @@
       {
         id: 44,
         topic: 'pola',
-        topicLabel: 'Topik 2: Pola Gambar & Bilangan',
+        topicLabel: 'Pola Gambar & Bilangan',
         stem: `Raka menabung sebesar $\\text{Rp}15.000$ pada minggu pertama, $\\text{Rp}20.000$ pada minggu kedua, dan $\\text{Rp}25.000$ pada minggu ketiga. Jika Raka selalu menambah uang tabungannya dengan jumlah yang tetap setiap minggu, besar uang yang ditabung Raka pada minggu ke-$8$ adalah $\\dots$`,
         diagram: null,
         options: {
@@ -1449,32 +1476,48 @@
       {
         id: 45,
         topic: 'pola',
-        topicLabel: 'Topik 2: Pola Gambar & Bilangan',
-        stem: `Perhatikan pola susunan noktah berbentuk persegi di atas! Banyak noktah pada Pola ke-$6$ adalah $\\dots$`,
+        topicLabel: 'Pola Gambar & Bilangan',
+        stem: `Perhatikan pola susunan titik berbentuk segitiga di atas! Banyak titik pada Pola ke-$6$ adalah $\\dots$`,
         diagram: `
           <svg viewBox="0 0 430 100" class="w-full max-w-lg h-auto bg-slate-50 rounded-2xl border border-slate-200 p-2">
-            <!-- Pola 1: 1x1 -->
-            <circle cx="42" cy="54" r="4.5" fill="#1d4ed8"/>
+            <!-- Pola 1: 1 dot -->
+            <circle cx="42" cy="54" r="4.5" fill="#dc2626"/>
             <text x="42" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Pola 1 (1)</text>
 
-            <!-- Pola 2: 2x2 -->
-            ${[118, 134].map(x => [38, 54].map(y => `<circle cx="${x}" cy="${y}" r="4.5" fill="#1d4ed8"/>`).join('')).join('')}
-            <text x="126" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Pola 2 (4)</text>
+            <!-- Pola 2: 3 dots (triangle) -->
+            <circle cx="122" cy="38" r="4.5" fill="#dc2626"/>
+            <circle cx="113" cy="54" r="4.5" fill="#dc2626"/>
+            <circle cx="131" cy="54" r="4.5" fill="#dc2626"/>
+            <text x="122" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Pola 2 (3)</text>
 
-            <!-- Pola 3: 3x3 -->
-            ${[204, 220, 236].map(x => [22, 38, 54].map(y => `<circle cx="${x}" cy="${y}" r="4.5" fill="#1d4ed8"/>`).join('')).join('')}
-            <text x="220" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Pola 3 (9)</text>
+            <!-- Pola 3: 6 dots (triangle) -->
+            <circle cx="216" cy="24" r="4.3" fill="#dc2626"/>
+            <circle cx="207" cy="39" r="4.3" fill="#dc2626"/>
+            <circle cx="225" cy="39" r="4.3" fill="#dc2626"/>
+            <circle cx="198" cy="54" r="4.3" fill="#dc2626"/>
+            <circle cx="216" cy="54" r="4.3" fill="#dc2626"/>
+            <circle cx="234" cy="54" r="4.3" fill="#dc2626"/>
+            <text x="216" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Pola 3 (6)</text>
 
-            <!-- Pola 4: 4x4 -->
-            ${[306, 322, 338, 354].map(x => [12, 26, 40, 54].map(y => `<circle cx="${x}" cy="${y}" r="4.2" fill="#1d4ed8"/>`).join('')).join('')}
-            <text x="330" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Pola 4 (16)</text>
+            <!-- Pola 4: 10 dots (triangle) -->
+            <circle cx="330" cy="12" r="4" fill="#dc2626"/>
+            <circle cx="321" cy="26" r="4" fill="#dc2626"/>
+            <circle cx="339" cy="26" r="4" fill="#dc2626"/>
+            <circle cx="312" cy="40" r="4" fill="#dc2626"/>
+            <circle cx="330" cy="40" r="4" fill="#dc2626"/>
+            <circle cx="348" cy="40" r="4" fill="#dc2626"/>
+            <circle cx="303" cy="54" r="4" fill="#dc2626"/>
+            <circle cx="321" cy="54" r="4" fill="#dc2626"/>
+            <circle cx="339" cy="54" r="4" fill="#dc2626"/>
+            <circle cx="357" cy="54" r="4" fill="#dc2626"/>
+            <text x="330" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Pola 4 (10)</text>
           </svg>
         `,
         options: {
-          A: `$24$`,
-          B: `$25$`,
-          C: `$36$`,
-          D: `$49$`
+          A: `$15$`,
+          B: `$18$`,
+          C: `$21$`,
+          D: `$25$`
         },
         answer: 'C'
       }
@@ -1521,32 +1564,68 @@
       summaryReport: ''
     };
 
-    function renderKaTeX(targetEl) {
-      if (!targetEl) return;
-      if (typeof renderMathInElement === 'function') {
-        try {
-          renderMathInElement(targetEl, {
-            delimiters: [
-              { left: '$$', right: '$$', display: true },
-              { left: '$', right: '$', display: false },
-              { left: '\\(', right: '\\)', display: false },
-              { left: '\\[', right: '\\]', display: true }
-            ],
-            throwOnError: false
-          });
-        } catch (err) {
-          console.warn('KaTeX render notice:', err);
+    function safeRenderMath(el) {
+    if (!el || typeof renderMathInElement !== 'function') return;
+    renderMathInElement(el, {
+    delimiters: [
+      { left: '$$', right: '$$', display: true },
+      { left: '$', right: '$', display: false },
+      { left: '\\(', right: '\\)', display: false },
+      { left: '\\[', right: '\\]', display: true }
+        ],
+    throwOnError: false
+      });
+    }
+
+    function formatTimeMMSS(totalSec) {
+      const safeSec = Math.max(0, Math.floor(totalSec));
+      const mins = String(Math.floor(safeSec / 60)).padStart(2, '0');
+      const secs = String(safeSec % 60).padStart(2, '0');
+      return `${mins} : ${secs}`;
+    }
+
+    function updateTimerUI() {
+      const formatted = formatTimeMMSS(examState.remainingSeconds);
+      const pill = document.getElementById('timer-pill');
+      const pauseText = document.getElementById('pause-remaining-text');
+
+      if (pill) {
+        pill.textContent = formatted;
+        if (examState.remainingSeconds <= 60) {
+          pill.className = 'px-3 py-1.5 rounded-xl bg-rose-600 border border-rose-300 font-mono font-extrabold text-xs sm:text-base text-white tracking-wider animate-pulse';
+        } else if (examState.remainingSeconds <= 300) {
+          pill.className = 'px-3 py-1.5 rounded-xl bg-amber-500 border border-amber-200 font-mono font-extrabold text-xs sm:text-base text-slate-950 tracking-wider';
+        } else {
+          pill.className = 'px-3 py-1.5 rounded-xl bg-blue-950/75 border border-blue-400/30 font-mono font-extrabold text-xs sm:text-base text-white tracking-wider';
         }
-      } else {
-        setTimeout(() => renderKaTeX(targetEl), 120);
       }
+      if (pauseText) {
+        pauseText.textContent = formatted;
+      }
+    }
+
+    function startCountdown() {
+      if (examState.timerHandle) {
+        clearInterval(examState.timerHandle);
+      }
+      updateTimerUI();
+      examState.timerHandle = setInterval(() => {
+        if (examState.finished || examState.isPaused) return;
+        examState.remainingSeconds--;
+        updateTimerUI();
+        if (examState.remainingSeconds <= 0) {
+          clearInterval(examState.timerHandle);
+          showToast('Waktu simulasi telah habis! Jawaban dikumpulkan otomatis.', 'info');
+          finishAndGradeExam();
+        }
+      }, 1000);
     }
 
     // -------------------------------------------------------------------------
     // 4. START EXAM, TIMER, NAVIGATION & PAUSE
     // -------------------------------------------------------------------------
     function handleStartExam(event) {
-      event.preventDefault();
+      if (event) event.preventDefault();
       const rawName = document.getElementById('input-student-name').value.trim();
       const rawClass = document.getElementById('input-student-class').value.trim();
       const selectedModeEl = document.querySelector('input[name="exam-mode"]:checked');
@@ -1554,6 +1633,10 @@
       const cfg = PACKAGE_CONFIGS[mode];
 
       const activeQuestions = QUESTIONS.filter(cfg.filter);
+
+      if (examState.timerHandle) {
+        clearInterval(examState.timerHandle);
+      }
 
       examState = {
         studentName: rawName || 'Cenna',
@@ -1572,6 +1655,7 @@
         summaryReport: ''
       };
 
+      // Switch screens synchronously first so DOM layout is visible
       document.getElementById('landing-screen').classList.add('hidden');
       document.getElementById('result-screen').classList.add('hidden');
       document.getElementById('exam-screen').classList.remove('hidden');
@@ -1579,43 +1663,25 @@
       document.getElementById('header-exam-title').textContent = cfg.shortTitle;
       document.getElementById('header-participant-info').textContent = `Peserta: ${examState.studentName} (${examState.studentClass})`;
 
+      // Render navigation grid & Question #1 immediately
+      renderNavigationPanels();
+      goToQuestion(0, true);
       startCountdown();
-      goToQuestion(0);
     }
 
-    function startCountdown() {
-      clearInterval(examState.timerHandle);
-      updateTimerUI();
-      examState.timerHandle = setInterval(() => {
-        if (examState.isPaused || examState.finished) return;
-        examState.remainingSeconds--;
-        updateTimerUI();
-
-        if (examState.remainingSeconds <= 0) {
-          clearInterval(examState.timerHandle);
-          showToast('Waktu ujian telah habis! Jawaban dikumpulkan otomatis.', 'info');
-          finishAndGradeExam();
+    function scrollToQuestionTop() {
+      requestAnimationFrame(() => {
+        const card = document.getElementById('question-card');
+        if (card) {
+          const headerEl = document.querySelector('#exam-screen header');
+          const headerOffset = headerEl ? headerEl.offsetHeight + 12 : 72;
+          const rectTop = card.getBoundingClientRect().top + window.scrollY;
+          const targetY = Math.max(0, rectTop - headerOffset);
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-      }, 1000);
-    }
-
-    function updateTimerUI() {
-      const sec = Math.max(0, examState.remainingSeconds);
-      const mins = Math.floor(sec / 60);
-      const remSec = sec % 60;
-      const formatted = `${String(mins).padStart(2, '0')} : ${String(remSec).padStart(2, '0')}`;
-
-      const pill = document.getElementById('timer-pill');
-      pill.textContent = formatted;
-      document.getElementById('pause-remaining-text').textContent = formatted;
-
-      if (sec <= 300) {
-        pill.classList.remove('bg-blue-950/75', 'border-blue-400/30');
-        pill.classList.add('bg-rose-600', 'border-rose-300', 'animate-pulse');
-      } else {
-        pill.classList.add('bg-blue-950/75', 'border-blue-400/30');
-        pill.classList.remove('bg-rose-600', 'border-rose-300', 'animate-pulse');
-      }
+      });
     }
 
     function togglePauseExam() {
@@ -1644,7 +1710,7 @@
       }
     }
 
-    function goToQuestion(idx) {
+    function goToQuestion(idx, shouldScroll = true) {
       const total = examState.activeQuestions.length;
       if (idx < 0 || idx >= total) return;
       examState.currentIdx = idx;
@@ -1667,7 +1733,7 @@
       // Render Question Stem
       const stemEl = document.getElementById('q-stem-container');
       stemEl.innerHTML = q.stem;
-      renderKaTeX(stemEl);
+      safeRenderMath(stemEl);
 
       // Render SVG Diagram if present
       const diagEl = document.getElementById('q-diagram-container');
@@ -1714,7 +1780,7 @@
           <div class="math-content text-sm sm:text-base text-slate-800 font-medium flex-1 flex items-center">${q.options[letter]}</div>
         `;
         optsEl.appendChild(btn);
-        renderKaTeX(btn);
+        safeRenderMath(btn);
       });
 
       // Update Prev / Next / Flag controls
@@ -1729,16 +1795,20 @@
       }
 
       renderNavigationPanels();
+
+      if (shouldScroll) {
+        scrollToQuestionTop();
+      }
     }
 
     function selectOption(letter) {
       examState.answers[examState.currentIdx] = letter;
-      goToQuestion(examState.currentIdx);
+      goToQuestion(examState.currentIdx, false);
     }
 
     function clearCurrentAnswer() {
       delete examState.answers[examState.currentIdx];
-      goToQuestion(examState.currentIdx);
+      goToQuestion(examState.currentIdx, false);
     }
 
     function toggleFlagCurrent() {
@@ -1748,7 +1818,7 @@
       } else {
         examState.flags[idx] = true;
       }
-      goToQuestion(idx);
+      goToQuestion(idx, false);
     }
 
     function buildGroupedNavHTML() {
@@ -2041,7 +2111,7 @@
         `;
 
         container.appendChild(card);
-        renderKaTeX(card);
+        safeRenderMath(card);
       });
 
       if (shownCount === 0) {
