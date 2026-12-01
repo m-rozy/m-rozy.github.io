@@ -1,4 +1,4 @@
-2<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -57,7 +57,10 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-900">
-
+  <button id="fab-nav" onclick="document.getElementById('nav-grid-container').scrollIntoView({behavior:'smooth', block:'center'})"
+  class="lg:hidden fixed bottom-5 left-4 z-30 hidden px-4 py-2.5 rounded-full bg-[#1e3a8a] text-white text-xs font-extrabold shadow-lg">
+  ☰ Daftar Soal
+  </button>
   <!-- Toast Notification -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
@@ -240,7 +243,7 @@
 
         <!-- Question Navigation Footer -->
         <div class="bg-slate-50 border-t border-slate-200 px-5 py-4 flex flex-wrap items-center justify-between gap-2.5">
-          <button id="btn-prev-q" onclick="goToQuestion(examState.currentIdx - 1)"
+          <button id="btn-prev-q" onclick="navigateTo(examState.currentIdx - 1)"
             class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">
             ← Sebelumnya
           </button>
@@ -251,7 +254,7 @@
             <span>Ragu-ragu</span>
           </button>
 
-          <button id="btn-next-q" onclick="goToQuestion(examState.currentIdx + 1)"
+          <button id="btn-next-q" onclick="navigateTo(examState.currentIdx + 1)"
             class="px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-blue-900 disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-xs sm:text-sm transition cursor-pointer">
             Selanjutnya →
           </button>
@@ -288,14 +291,14 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SCREEN 3: RESULTS & FULL EXPLANATIONS                                 -->
+  <!-- SCREEN 3: RESULTS & ANSWER KEY REVIEW                                 -->
   <!-- ===================================================================== -->
   <div id="result-screen" class="hidden flex-1 flex flex-col">
     <header class="bg-[#1e3a8a] text-white shadow-md">
       <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-xs sm:text-sm">CBT</span>
-          <span class="font-extrabold text-sm">Hasil &amp; Pembahasan Simulasi FISO</span>
+          <span class="font-extrabold text-sm">Hasil &amp; Kunci Jawaban Simulasi FISO</span>
         </div>
         <button onclick="resetAndRetake()" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition cursor-pointer">
           Ulangi Simulasi
@@ -354,10 +357,10 @@
         </div>
       </div>
 
-      <!-- Full Solutions Section -->
+      <!-- Answer Key Review Section -->
       <div class="space-y-4">
         <div class="flex items-center justify-between px-1">
-          <h3 class="font-black text-lg text-slate-900">Pembahasan Lengkap (No. 1 – 25)</h3>
+          <h3 class="font-black text-lg text-slate-900">Tinjauan Jawaban &amp; Kunci (No. 1 – 25)</h3>
           <span class="text-xs font-semibold text-slate-500">Mr Rozy &amp; Cenna</span>
         </div>
         <div id="review-cards-container" class="space-y-4"></div>
@@ -447,17 +450,14 @@
         stem: `Tentukan nilai dari $2026 + 36 - 1346 = \\,?$`,
         diagram: null,
         options: { A: `$706$`, B: `$716$`, C: `$726$`, D: `$2026$` },
-        answer: 'B',
-        explanation: `Hitung penjumlahan terlebih dahulu: $2026 + 36 = 2062$. Selanjutnya kurangkan dengan $1346$: $2062 - 1346 = 716$.`
+        answer: 'B'
       },
       {
         num: 2,
         stem: `Hitunglah: $4123 - 423 + 4122 - 422 - 4500 = \\,?$`,
         diagram: null,
         options: { A: `$2800$`, B: `$2900$`, C: `$2938$`, D: `$3000$` },
-        answer: 'B',
-        explanation: `Kelompokkan pasangan bilangan yang mudah dihitung:
-        $$(4123 - 423) + (4122 - 422) - 4500 = 3700 + 3700 - 4500 = 7400 - 4500 = 2900.$$`
+        answer: 'B'
       },
       {
         num: 3,
@@ -471,11 +471,7 @@
           </div>
         `,
         options: { A: `$90$`, B: `$34$`, C: `$27$`, D: `$63$` },
-        answer: 'B',
-        explanation: `Dari baris pertama: $3 \\times \\text{Lingkaran} = 27 \\Rightarrow \\text{Lingkaran} = 9$.
-        Dari baris kedua: $\\text{Persegi} \\times 9 + \\text{Persegi} = 10 \\times \\text{Persegi} = 30 \\Rightarrow \\text{Persegi} = 3$.
-        Dari baris ketiga: $3 \\times \\text{Segitiga} + \\text{Segitiga} = 4 \\times \\text{Segitiga} = 28 \\Rightarrow \\text{Segitiga} = 7$.
-        Maka nilai yang ditanyakan adalah $\\text{Segitiga} + (\\text{Persegi} \\times \\text{Lingkaran}) = 7 + (3 \\times 9) = 7 + 27 = 34$.`
+        answer: 'B'
       },
       {
         num: 4,
@@ -487,16 +483,14 @@
         </ul>`,
         diagram: null,
         options: { A: `$4, 5, 8$`, B: `$4, 6, 8$`, C: `$3, 5, 8$`, D: `$4, 5, 9$` },
-        answer: 'A',
-        explanation: `Persegi memiliki $4$ sisi, segilima memiliki $5$ sisi, dan segidelapan memiliki $8$ sisi. Jadi urutannya adalah $4, 5, 8$.`
+        answer: 'A'
       },
       {
         num: 5,
         stem: `Hari ini hari Rabu. Hari apa nanti dalam $86$ hari?`,
         diagram: null,
         options: { A: `Kamis`, B: `Jumat`, C: `Sabtu`, D: `Minggu` },
-        answer: 'B',
-        explanation: `Satu minggu terdiri dari $7$ hari. Karena $86 = (7 \\times 12) + 2$, maka $86$ hari lagi bersisa $2$ hari setelah hari Rabu, yaitu hari <strong>Jumat</strong>.`
+        answer: 'B'
       },
       {
         num: 6,
@@ -511,24 +505,21 @@
           </svg>
         `,
         options: { A: `$33\\text{ cm}$`, B: `$38\\text{ cm}$`, C: `$42\\text{ cm}$`, D: `$46\\text{ cm}$` },
-        answer: 'C',
-        explanation: `Panjang sisi mendatar atas yang belum tertulis adalah $12 - 5 = 7\\text{ cm}$, sedangkan sisi tegak bagian dalam adalah $9 - 5 = 4\\text{ cm}$. Keliling total $= 12 + 9 + 5 + 4 + 7 + 5 = 42\\text{ cm}$ (sama dengan keliling persegi panjang $2 \\times (12 + 9) = 42\\text{ cm}$).`
+        answer: 'C'
       },
       {
         num: 7,
         stem: `Saya sedang memikirkan sebuah angka $3$ digit. Angka ini habis dibagi $3$ dan $5$. Berapakah angka saya?`,
         diagram: null,
         options: { A: `$140$`, B: `$215$`, C: `$285$`, D: `$350$` },
-        answer: 'C',
-        explanation: `Bilangan yang habis dibagi $5$ berakhiran $0$ atau $5$, dan habis dibagi $3$ jika jumlah digit-digitnya kelipatan $3$. Untuk $285$: berakhiran $5$ dan $2 + 8 + 5 = 15$ (habis dibagi $3$).`
+        answer: 'C'
       },
       {
         num: 8,
         stem: `Mana dari angka-angka ini yang merupakan kelipatan $9$?`,
         diagram: null,
         options: { A: `$124$`, B: `$456$`, C: `$738$`, D: `$865$` },
-        answer: 'C',
-        explanation: `Suatu bilangan merupakan kelipatan $9$ jika jumlah semua digitnya habis dibagi $9$. Pada $738$, jumlah digitnya adalah $7 + 3 + 8 = 18$, yang habis dibagi $9$ ($738 \\div 9 = 82$).`
+        answer: 'C'
       },
       {
         num: 9,
@@ -540,8 +531,7 @@
           C: `$30$ ayam dan $20$ kelinci`,
           D: `$25$ ayam dan $25$ kelinci`
         },
-        answer: 'C',
-        explanation: `Jika semua $50$ hewan adalah ayam (berkaki $2$), total kaki hanya $50 \\times 2 = 100$ kaki. Selisih kaki adalah $140 - 100 = 40$ kaki. Setiap kelinci menambah $4 - 2 = 2$ kaki, sehingga banyak kelinci $= 40 \\div 2 = 20$ ekor dan banyak ayam $= 50 - 20 = 30$ ekor.`
+        answer: 'C'
       },
       {
         num: 10,
@@ -555,17 +545,14 @@
           </svg>
         `,
         options: { A: `$13$`, B: `$14$`, C: `$15$`, D: `$16$` },
-        answer: 'C',
-        explanation: `Bangun berwarna hijau di sebelah kiri adalah segitujuh ($7$ sisi) dan bangun berwarna kuning di sebelah kanan adalah segidelapan ($8$ sisi). Total sisi seluruhnya $= 7 + 8 = 15$ sisi.`
+        answer: 'C'
       },
       {
         num: 11,
         stem: `Sebuah prisma segitiga memiliki $V$ titik sudut, $E$ rusuk, dan $F$ sisi. Berapakah $F - V + E$?`,
         diagram: null,
         options: { A: `$8$`, B: `$10$`, C: `$11$`, D: `$20$` },
-        answer: 'A',
-        explanation: `Pada bangun prisma segitiga: banyak titik sudut $V = 6$, banyak rusuk $E = 9$, dan banyak sisi $F = 5$. Maka:
-        $$F - V + E = 5 - 6 + 9 = 8.$$`
+        answer: 'A'
       },
       {
         num: 12,
@@ -584,8 +571,7 @@
           </svg>
         `,
         options: { A: `$13$`, B: `$16$`, C: `$18$`, D: `$20$` },
-        answer: 'C',
-        explanation: `Bangun tersebut adalah limas segiempat yang memiliki $5$ sisi ($1$ alas segiempat + $4$ sisi tegak segitiga), $8$ rusuk, dan $5$ titik sudut. Jumlah seluruhnya $= 5 + 8 + 5 = 18$.`
+        answer: 'C'
       },
       {
         num: 13,
@@ -613,28 +599,21 @@
           </svg>
         `,
         options: { A: `$22$`, B: `$24$`, C: `$26$`, D: `$28$` },
-        answer: 'B',
-        explanation: `Hitung banyak segmen pada tiap garis lurus:
-        1. Garis alas memiliki $4$ titik $\\Rightarrow \\frac{4 \\times 3}{2} = 6$ segmen.
-        2. Garis mendatar tengah memiliki $4$ titik $\\Rightarrow \\frac{4 \\times 3}{2} = 6$ segmen.
-        3. Empat garis miring dari puncak masing-masing memiliki $3$ titik $\\Rightarrow 4 \\times \\frac{3 \\times 2}{2} = 4 \\times 3 = 12$ segmen.
-        Total seluruhnya $= 6 + 6 + 12 = 24$ segmen garis.`
+        answer: 'B'
       },
       {
         num: 14,
         stem: `Tiara memiliki $16$ permen dan Dewi memiliki $24$ permen. Mereka ingin membagi semua permen itu ke dalam beberapa kantong dengan jumlah permen yang sama di setiap kantong, tanpa sisa. Berapa jumlah permen terbanyak yang dapat dimasukkan ke dalam setiap kantong?`,
         diagram: null,
         options: { A: `$2$`, B: `$4$`, C: `$8$`, D: `$48$` },
-        answer: 'C',
-        explanation: `Jumlah permen terbanyak yang dapat dimasukkan ke setiap kantong dengan sama rata adalah Faktor Persekutuan Terbesar (FPB) dari $16$ dan $24$, yaitu $\\text{FPB}(16, 24) = 8$ permen.`
+        answer: 'C'
       },
       {
         num: 15,
         stem: `Sebuah sekolah memiliki mobil berkapasitas $12$ tempat duduk dan bus berkapasitas $20$ tempat duduk. Berapakah jumlah siswa paling sedikit yang dapat diangkut oleh mobil saja maupun bus saja tanpa meninggalkan kursi kosong?`,
         diagram: null,
         options: { A: `$120$`, B: `$60$`, C: `$40$`, D: `$80$` },
-        answer: 'B',
-        explanation: `Jumlah siswa paling sedikit yang habis dibagi $12$ dan $20$ adalah Kelipatan Persekutuan Terkecil (KPK) dari $12$ dan $20$, yaitu $\\text{KPK}(12, 20) = 60$ siswa.`
+        answer: 'B'
       },
       {
         num: 16,
@@ -647,17 +626,14 @@
           </div>
         `,
         options: { A: `$76$`, B: `$77$`, C: `$79$`, D: `$114$` },
-        answer: 'B',
-        explanation: `Banyak batang korek api pada Pola 1 adalah $3$ batang, Pola 2 adalah $5$ batang, dan Pola 3 adalah $7$ batang. Rumus banyak batang pada pola ke-$n$ adalah $2n + 1$. Untuk pola ke-$38$: $2(38) + 1 = 76 + 1 = 77$ batang.`
+        answer: 'B'
       },
       {
         num: 17,
         stem: `Temukan pola yang ke-$11$.`,
         diagram: buildTriangularDotsSVG(),
         options: { A: `$55$`, B: `$66$`, C: `$78$`, D: `$121$` },
-        answer: 'B',
-        explanation: `Barisan $1, 3, 6, 10, 15, \\dots$ adalah barisan bilangan segitiga dengan rumus suku ke-$n$: $\\frac{n(n+1)}{2}$. Untuk $n = 11$:
-        $$\\frac{11 \\times 12}{2} = 11 \\times 6 = 66.$$`
+        answer: 'B'
       },
       {
         num: 18,
@@ -696,18 +672,14 @@
               <!-- Row 5 -->
               <div class="w-11 h-10 rounded-lg bg-white border border-slate-300 flex items-center justify-center font-extrabold">8</div>
               <span></span>
-              <div class="w-11 h-10 rounded-lg bg-white border border-slate-300 flex items-center justify-center text-slate-400"></div>
+              <div class="w-11 h-10 rounded-lg bg-white border border-slate-300 flex items-center justify-center font-extrabold">30</div>
               <span></span>
               <span></span>
             </div>
           </div>
         `,
         options: { A: `$56$`, B: `$72$`, C: `$78$`, D: `$280$` },
-        answer: 'B',
-        explanation: `Dari kolom pertama: $\\text{Bintang} + \\text{Bintang} = 8 \\Rightarrow \\text{Bintang} = 4$.
-        Dari baris pertama: $4 + \\text{Segitiga} = 20 \\Rightarrow \\text{Segitiga} = 16$.
-        Dari baris kedua: $4 + \\text{Persegi} = 18 \\Rightarrow \\text{Persegi} = 14$.
-        Maka $\\text{Persegi} \\times \\text{Bintang} + \\text{Segitiga} = 14 \\times 4 + 16 = 56 + 16 = 72$.`
+        answer: 'B'
       },
       {
         num: 19,
@@ -719,8 +691,7 @@
           C: `$11\\text{:}15$ pagi`,
           D: `$11\\text{:}45$ pagi`
         },
-        answer: 'B',
-        explanation: `Pukul $3\\text{:}20$ sore sama dengan pukul $15\\text{:}20$. Kurangi $4$ jam terlebih dahulu menjadi pukul $11\\text{:}20$, kemudian kurangi $35$ menit lagi menjadi pukul <strong>$10\\text{:}45$ pagi</strong>.`
+        answer: 'B'
       },
       {
         num: 20,
@@ -728,28 +699,21 @@
         $$\\dfrac{x}{3} = \\dfrac{y}{5}, \\qquad 4x + 3y = 54$$`,
         diagram: null,
         options: { A: `$60$`, B: `$66$`, C: `$72$`, D: `$78$` },
-        answer: 'C',
-        explanation: `Misalkan $\\frac{x}{3} = \\frac{y}{5} = k$, sehingga $x = 3k$ dan $y = 5k$. Substitusikan ke persamaan kedua:
-        $$4(3k) + 3(5k) = 54 \\Rightarrow 12k + 15k = 27k = 54 \\Rightarrow k = 2.$$
-        Diperoleh $x = 6$ dan $y = 10$, maka $2x + 6y = 2(6) + 6(10) = 12 + 60 = 72$.`
+        answer: 'C'
       },
       {
         num: 21,
-        stem: `Seorang anak perempuan menghasilkan $\$18$ dalam $45$ menit. Berapa yang dia hasilkan dalam $6$ jam?`,
+        stem: `Seorang anak perempuan menghasilkan $\\$18$ dalam $45$ menit. Berapa yang dia hasilkan dalam $6$ jam?`,
         diagram: null,
-        options: { A: `$\$108$`, B: `$\$120$`, C: `$\$144$`, D: `$\$160$` },
-        answer: 'C',
-        explanation: `Dalam $6$ jam terdapat $6 \\times 60 = 360$ menit. Banyak periode $45$ menit dalam $360$ menit adalah $360 \\div 45 = 8$ kali. Total penghasilannya $= 8 \\times \$18 = \$144$.`
+        options: { A: `$\\$108$`, B: `$\\$120$`, C: `$\\$144$`, D: `$\\$160$` },
+        answer: 'C'
       },
       {
         num: 22,
         stem: `Selesaikan persamaannya: $18 \\times (5 - 2) \\div (4 + 2) \\times 4$`,
         diagram: null,
         options: { A: `$27$`, B: `$36$`, C: `$72$`, D: `$108$` },
-        answer: 'B',
-        explanation: `Hitung operasi di dalam tanda kurung terlebih dahulu:
-        $$18 \\times 3 \\div 6 \\times 4$$
-        Kerjakan perkalian dan pembagian secara berurutan dari kiri ke kanan: $54 \\div 6 \\times 4 = 9 \\times 4 = 36$.`
+        answer: 'B'
       },
       {
         num: 23,
@@ -779,10 +743,7 @@
           </div>
         `,
         options: { A: `$14$`, B: `$28$`, C: `$42$`, D: `$70$` },
-        answer: 'B',
-        explanation: `Dari timbangan kedua (bawah), $1\\text{ Persegi} = 3\\text{ Lingkaran}$. Substitusikan ke timbangan pertama (atas):
-        $$\\text{Bintang} + 3\\text{ Lingkaran} = 5\\text{ Lingkaran} \\Rightarrow \\text{Bintang} = 2\\text{ Lingkaran}.$$
-        Karena $\\text{Lingkaran} = 14$, maka $\\text{Bintang} = 2 \\times 14 = 28$.`
+        answer: 'B'
       },
       {
         num: 24,
@@ -790,24 +751,121 @@
         $$12 \\times \\left(3 + \\dfrac{1}{4}\\right) \\div \\left(2 + \\dfrac{1}{2}\\right) \\times 10 = \\,?$$`,
         diagram: null,
         options: { A: `$78$`, B: `$117$`, C: `$156$`, D: `$195$` },
-        answer: 'C',
-        explanation: `Ubah bilangan campuran menjadi pecahan biasa:
-        $$12 \\times \\dfrac{13}{4} \\div \\dfrac{5}{2} \\times 10 = (3 \\times 13) \\times \\dfrac{2}{5} \\times 10 = 39 \\times 4 = 156.$$`
+        answer: 'C'
       },
       {
         num: 25,
         stem: `Jika $a = 4$, $b = 6$, dan $c = 5$, hitung $3a^{2} + 2b - c^{2} = \\,?$`,
         diagram: null,
         options: { A: `$25$`, B: `$35$`, C: `$59$`, D: `$85$` },
-        answer: 'B',
-        explanation: `Substitusikan $a = 4$, $b = 6$, dan $c = 5$ ke dalam bentuk aljabar:
-        $$3(4^2) + 2(6) - 5^2 = 3(16) + 12 - 25 = 48 + 12 - 25 = 35.$$`
+        answer: 'B'
       }
     ];
 
     // -------------------------------------------------------------------------
     // 3. RUNTIME EXAM STATE & KATEX HELPER
     // -------------------------------------------------------------------------
+    const STORAGE_KEY = 'fiso_cbt_g34_2026_v1';
+
+    function saveProgress() {
+      if (!examState.startTime || examState.finished) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          studentName: examState.studentName,
+          studentClass: examState.studentClass,
+          currentIdx: examState.currentIdx,
+          answers: examState.answers,
+          flags: examState.flags,
+          endTime: examState.endTime,
+          remainingSeconds: examState.remainingSeconds,
+          isPaused: examState.isPaused
+        }));
+      } catch (e) { /* localStorage tidak tersedia, abaikan */ }
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function clearProgress() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+
+    function resumeExam(saved) {
+      examState = {
+        studentName: saved.studentName,
+        studentClass: saved.studentClass,
+        currentIdx: saved.currentIdx || 0,
+        answers: saved.answers || {},
+        flags: saved.flags || {},
+        endTime: saved.endTime,
+        remainingSeconds: saved.remainingSeconds,
+        isPaused: false,
+        startTime: Date.now(),
+        timerHandle: null,
+        finished: false,
+        summaryReport: ''
+      };
+
+      document.getElementById('landing-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('exam-screen').classList.remove('hidden');
+      document.getElementById('fab-nav').classList.remove('hidden');
+      document.getElementById('header-participant-info').textContent =
+        `Peserta: ${examState.studentName} (${examState.studentClass})`;
+
+      // Hitung ulang sisa waktu agar tampilan awal tidak memakai angka lama
+      if (!saved.isPaused) {
+        examState.remainingSeconds = Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000));
+      }
+
+      if (saved.isPaused) {
+        // Dulu sedang dijeda: pulihkan dalam keadaan dijeda dengan sisa waktu yang sama
+        examState.remainingSeconds = saved.remainingSeconds;
+        examState.isPaused = true;
+        const overlay = document.getElementById('pause-overlay');
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      }
+
+      startCountdown();
+      goToQuestion(Math.min(examState.currentIdx, QUESTIONS.length - 1));
+    }
+
+    // Peringatan sebelum menutup/refresh saat ujian berlangsung
+    window.addEventListener('beforeunload', (e) => {
+      if (examState.startTime && !examState.finished) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    // Tawarkan lanjut saat halaman dibuka
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = loadProgress();
+      if (!saved || !saved.studentName) return;
+      const answered = Object.keys(saved.answers || {}).length;
+      openModal(
+        'Lanjutkan Simulasi Sebelumnya?',
+        `<p>Ditemukan ujian yang belum selesai atas nama <strong>${saved.studentName}</strong> (${answered} soal sudah dijawab). Waktu ujian tetap berjalan selama halaman tertutup, kecuali saat sedang dijeda.</p>`,
+        [
+          {
+            label: 'Mulai Baru',
+            className: 'px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer',
+            onClick: () => { clearProgress(); closeModal(); }
+          },
+          {
+            label: 'Lanjutkan',
+            className: 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer',
+            onClick: () => { closeModal(); resumeExam(saved); }
+          }
+        ]
+      );
+    });
+
     let examState = {
       studentName: '',
       studentClass: '',
@@ -858,6 +916,7 @@
         currentIdx: 0,
         answers: {},
         flags: {},
+        endTime: Date.now() + 60 * 60 * 1000,
         remainingSeconds: 60 * 60,
         isPaused: false,
         startTime: Date.now(),
@@ -869,6 +928,7 @@
       document.getElementById('landing-screen').classList.add('hidden');
       document.getElementById('result-screen').classList.add('hidden');
       document.getElementById('exam-screen').classList.remove('hidden');
+      document.getElementById('fab-nav').classList.remove('hidden');
 
       document.getElementById('header-participant-info').textContent = `Peserta: ${examState.studentName} (${examState.studentClass})`;
 
@@ -881,7 +941,7 @@
       updateTimerUI();
       examState.timerHandle = setInterval(() => {
         if (examState.isPaused || examState.finished) return;
-        examState.remainingSeconds--;
+        examState.remainingSeconds = Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000));
         updateTimerUI();
 
         if (examState.remainingSeconds <= 0) {
@@ -889,7 +949,7 @@
           showToast('Waktu 60 menit telah habis! Jawaban dikumpulkan otomatis.', 'info');
           finishAndGradeExam();
         }
-      }, 1000);
+      }, 250);
     }
 
     function updateTimerUI() {
@@ -913,16 +973,22 @@
 
     function togglePauseExam() {
       if (examState.finished) return;
-      examState.isPaused = !examState.isPaused;
       const overlay = document.getElementById('pause-overlay');
-      if (examState.isPaused) {
+      if (!examState.isPaused) {
+        // Mulai jeda: bekukan sisa waktu
+        examState.remainingSeconds = Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000));
+        examState.isPaused = true;
         updateTimerUI();
         overlay.classList.remove('hidden');
         overlay.classList.add('flex');
       } else {
+        // Lanjut: hitung ulang endTime dari sisa waktu yang dibekukan
+        examState.endTime = Date.now() + examState.remainingSeconds * 1000;
+        examState.isPaused = false;
         overlay.classList.add('hidden');
         overlay.classList.remove('flex');
       }
+      saveProgress();
     }
 
     function goToQuestion(idx) {
@@ -993,6 +1059,12 @@
       }
 
       renderNavigationGrid();
+      saveProgress();
+    }
+
+    function navigateTo(idx) {
+      goToQuestion(idx);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function toggleOption(letter) {
@@ -1032,7 +1104,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.textContent = q.num;
-        btn.onclick = () => goToQuestion(idx);
+        btn.onclick = () => navigateTo(idx);
 
         const isCurrent = idx === examState.currentIdx;
         const isFlagged = !!examState.flags[idx];
@@ -1046,7 +1118,11 @@
         }
 
         const activeRing = isCurrent ? 'ring-2 ring-offset-2 ring-[#1e3a8a]' : '';
-        btn.className = `h-10 rounded-xl border text-xs font-bold transition cursor-pointer ${style} ${activeRing}`;
+        btn.className = `relative h-10 rounded-xl border text-xs font-bold transition cursor-pointer ${style} ${activeRing}`;
+        if (isFlagged && isAnswered) {
+          btn.insertAdjacentHTML('beforeend',
+            '<span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-blue-700 border-2 border-white"></span>');
+        }
         grid.appendChild(btn);
       });
     }
@@ -1059,7 +1135,7 @@
       openModal(
         'Kumpulkan Jawaban Simulasi?',
         `
-          <p>Apakah kamu sudah yakin ingin mengakhiri simulasi dan melihat skor akhir beserta pembahasannya?</p>
+          <p>Apakah kamu sudah yakin ingin mengakhiri simulasi dan melihat skor akhir beserta kunci jawabannya?</p>
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5 text-xs font-semibold">
             <div class="flex justify-between"><span>Soal Dijawab:</span> <span class="text-blue-700 font-extrabold">${answered} soal</span></div>
             <div class="flex justify-between"><span>Soal Kosong (0 poin):</span> <span class="text-slate-700 font-extrabold">${blank} soal</span></div>
@@ -1085,14 +1161,16 @@
     }
 
     // -------------------------------------------------------------------------
-    // 5. GRADING & REVIEW RENDERING
+    // 5. GRADING & ANSWER KEY REVIEW RENDERING
     // -------------------------------------------------------------------------
     function finishAndGradeExam() {
       if (examState.finished) return;
       examState.finished = true;
       clearInterval(examState.timerHandle);
+      closeModal();      // tutup dialog "Kumpulkan?" jika waktu habis saat dialog terbuka
+      clearProgress();   // hapus simpanan karena ujian sudah selesai
 
-      const elapsedSec = Math.max(1, Math.round((Date.now() - examState.startTime) / 1000));
+      const elapsedSec = Math.max(1, 3600 - Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000)));
       const mins = Math.floor(elapsedSec / 60);
       const secs = elapsedSec % 60;
 
@@ -1115,6 +1193,7 @@
       const percentage = Math.max(0, Math.round((totalPoints / 100) * 100));
 
       document.getElementById('exam-screen').classList.add('hidden');
+      document.getElementById('fab-nav').classList.add('hidden');
       document.getElementById('result-screen').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -1193,11 +1272,6 @@
               `;
             }).join('')}
           </div>
-
-          <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-4 space-y-1">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-blue-900">Pembahasan:</div>
-            <div class="math-content text-xs sm:text-sm text-slate-700 leading-relaxed">${q.explanation}</div>
-          </div>
         `;
 
         container.appendChild(card);
@@ -1222,12 +1296,31 @@
     }
 
     function resetAndRetake() {
+      clearProgress();
       clearInterval(examState.timerHandle);
       document.getElementById('result-screen').classList.add('hidden');
       document.getElementById('exam-screen').classList.add('hidden');
+      document.getElementById('fab-nav').classList.add('hidden');
       document.getElementById('landing-screen').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    // -------------------------------------------------------------------------
+    // PINTASAN KEYBOARD
+    // -------------------------------------------------------------------------
+    document.addEventListener('keydown', (e) => {
+      const examVisible = !document.getElementById('exam-screen').classList.contains('hidden');
+      const modalOpen = !document.getElementById('modal-overlay').classList.contains('hidden');
+      if (!examVisible || modalOpen || examState.isPaused || examState.finished) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const k = e.key.toLowerCase();
+      const map = { a: 'A', b: 'B', c: 'C', d: 'D', '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
+      if (map[k]) { toggleOption(map[k]); }
+      else if (e.key === 'ArrowRight') { navigateTo(examState.currentIdx + 1); }
+      else if (e.key === 'ArrowLeft') { navigateTo(examState.currentIdx - 1); }
+      else if (k === 'f') { toggleFlagCurrent(); }
+    });
 
     // -------------------------------------------------------------------------
     // 6. TOAST & MODAL UTILITIES
