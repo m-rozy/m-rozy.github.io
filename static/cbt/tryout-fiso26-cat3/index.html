@@ -537,7 +537,7 @@
             <ul class="space-y-2 text-xs sm:text-sm text-[#57534e] dark:text-[#a8a29e] list-disc pl-5 leading-relaxed">
               <li>Total soal terdiri dari <strong class="text-[#1c1917] dark:text-[#f5f3ef]">25 soal Pilihan Ganda</strong> dengan waktu pengerjaan <strong class="text-[#1c1917] dark:text-[#f5f3ef]">50 menit</strong> (skor maksimal 100).</li>
               <li><strong class="text-[#1c1917] dark:text-[#f5f3ef]">Sistem Penilaian FISO:</strong> Jawaban Benar bernilai <span class="text-[#047857] dark:text-[#34d399] font-bold">+4 poin</span>, sedangkan Jawaban Salah maupun Tidak Dijawab (Kosong) bernilai <span class="font-bold text-[#1c1917] dark:text-[#f5f3ef]">0 poin</span> (<strong class="text-[#1c1917] dark:text-[#f5f3ef]">tidak ada pengurangan nilai</strong>).</li>
-              <li>Setiap soal ditulis dalam Bahasa Indonesia. Peserta diperbolehkan menggunakan kertas cakaran.</li>
+              <li>Setiap soal ditulis dalam dua bahasa: <strong class="text-[#1c1917] dark:text-[#f5f3ef]">English</strong> (tebal) dan Bahasa Indonesia (normal). Peserta diperbolehkan menggunakan kertas cakaran.</li>
               <li>Klik gambar/diagram pada soal jika ingin memperbesar tampilan hingga layar penuh.</li>
               <li><strong class="text-[#1c1917] dark:text-[#f5f3ef]">Catatan Penting:</strong> Tryout ini merupakan <strong class="text-[#1c1917] dark:text-[#f5f3ef]">tryout latihan non-resmi</strong> yang disusun secara mandiri oleh Mohammad Fahrurrozy (<code class="font-mono text-xs bg-[#f1ece3] dark:bg-[#292723] text-[#1c1917] dark:text-[#f5f3ef] px-1.5 py-0.5 rounded">@mrozy.math</code>) dan tidak berafiliasi dengan penyelenggara resmi FISO.</li>
             </ul>
@@ -952,14 +952,15 @@
     }
 
     // -------------------------------------------------------------------------
-    // 2. COMPLETE 25 QUESTIONS BANK (FISO MATH CATEGORY 3 GRADE 3-4)
-    //    (EXACT STEMS, DIAGRAMS, OPTIONS, AND ANSWERS PRESERVED + TOPIC TAGS)
+    // 2. COMPLETE 25 QUESTIONS BANK — FISO MATH CATEGORY 3 (GRADE 3–4)
+    //    Bilingual: English (bold) + Bahasa Indonesia (normal)
     // -------------------------------------------------------------------------
     const QUESTIONS = [
       {
         num: 1,
         topic: 'Aritmetika',
-        stem: `Tentukan nilai dari $2026 + 36 - 1346 = \\,?$`,
+        stem: `<p class="stem-en font-bold">Find the value of $2026 + 36 - 1346 = \\,?$</p>
+               <p class="stem-id font-normal not-italic">Tentukan nilai dari $2026 + 36 - 1346 = \\,?$</p>`,
         diagram: null,
         options: { A: `$706$`, B: `$716$`, C: `$726$`, D: `$2026$` },
         answer: 'B'
@@ -967,7 +968,8 @@
       {
         num: 2,
         topic: 'Aritmetika',
-        stem: `Hitunglah: $4123 - 423 + 4122 - 422 - 4500 = \\,?$`,
+        stem: `<p class="stem-en font-bold">Calculate: $4123 - 423 + 4122 - 422 - 4500 = \\,?$</p>
+               <p class="stem-id font-normal not-italic">Hitunglah: $4123 - 423 + 4122 - 422 - 4500 = \\,?$</p>`,
         diagram: null,
         options: { A: `$2800$`, B: `$2900$`, C: `$2938$`, D: `$3000$` },
         answer: 'B'
@@ -975,7 +977,8 @@
       {
         num: 3,
         topic: 'Aljabar',
-        stem: `Selesaikan sistem persamaan gambar berikut:`,
+        stem: `<p class="stem-en font-bold">Solve the following system of picture equations:</p>
+               <p class="stem-id font-normal not-italic">Selesaikan sistem persamaan gambar berikut:</p>`,
         diagram: `
           <div class="bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 inline-block font-mono text-base sm:text-lg font-bold text-slate-800 space-y-2.5">
             <div class="flex items-center gap-2">${ICON_CIRCLE} <span>+</span> ${ICON_CIRCLE} <span>+</span> ${ICON_CIRCLE} <span>= 27</span></div>
@@ -990,12 +993,24 @@
       {
         num: 4,
         topic: 'Geometri',
-        stem: `Berapa banyak sisi yang dimiliki oleh bentuk-bentuk berikut?
-        <ul class="list-disc pl-6 mt-2 space-y-1">
-          <li>Persegi</li>
-          <li>Segilima</li>
-          <li>Segidelapan</li>
-        </ul>`,
+        stem: `<div class="space-y-2">
+                 <div class="stem-en font-bold">
+                   <p>How many sides do the following shapes have?</p>
+                   <ul class="list-disc pl-6 mt-1.5 space-y-0.5">
+                     <li>Square</li>
+                     <li>Pentagon</li>
+                     <li>Octagon</li>
+                   </ul>
+                 </div>
+                 <div class="stem-id font-normal not-italic">
+                   <p>Berapa banyak sisi yang dimiliki oleh bentuk-bentuk berikut?</p>
+                   <ul class="list-disc pl-6 mt-1.5 space-y-0.5">
+                     <li>Persegi</li>
+                     <li>Segilima</li>
+                     <li>Segidelapan</li>
+                   </ul>
+                 </div>
+               </div>`,
         diagram: null,
         options: { A: `$4, 5, 8$`, B: `$4, 6, 8$`, C: `$3, 5, 8$`, D: `$4, 5, 9$` },
         answer: 'A'
@@ -1003,15 +1018,22 @@
       {
         num: 5,
         topic: 'Teori Bilangan',
-        stem: `Hari ini hari Rabu. Hari apa nanti dalam $86$ hari?`,
+        stem: `<p class="stem-en font-bold">Today is Wednesday. What day of the week will it be in $86$ days?</p>
+               <p class="stem-id font-normal not-italic">Hari ini hari Rabu. Hari apa nanti dalam $86$ hari?</p>`,
         diagram: null,
-        options: { A: `Kamis`, B: `Jumat`, C: `Sabtu`, D: `Minggu` },
+        options: {
+          A: `Thursday / Kamis`,
+          B: `Friday / Jumat`,
+          C: `Saturday / Sabtu`,
+          D: `Sunday / Minggu`
+        },
         answer: 'B'
       },
       {
         num: 6,
         topic: 'Geometri',
-        stem: `Carilah keliling bangun berikut.`,
+        stem: `<p class="stem-en font-bold">Find the perimeter of the following figure.</p>
+               <p class="stem-id font-normal not-italic">Carilah keliling bangun berikut.</p>`,
         diagram: `
           <svg viewBox="0 0 220 165" class="w-60 h-auto bg-slate-50 rounded-2xl border border-slate-200 p-2">
             <polygon points="35,140 175,140 175,30 115,30 115,80 35,80" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.5"/>
@@ -1027,7 +1049,8 @@
       {
         num: 7,
         topic: 'Teori Bilangan',
-        stem: `Saya sedang memikirkan sebuah angka $3$ digit. Angka ini habis dibagi $3$ dan $5$. Berapakah angka saya?`,
+        stem: `<p class="stem-en font-bold">I am thinking of a $3$-digit number. This number is divisible by $3$ and $5$. What is my number?</p>
+               <p class="stem-id font-normal not-italic">Saya sedang memikirkan sebuah angka $3$ digit. Angka ini habis dibagi $3$ dan $5$. Berapakah angka saya?</p>`,
         diagram: null,
         options: { A: `$140$`, B: `$215$`, C: `$285$`, D: `$350$` },
         answer: 'C'
@@ -1035,7 +1058,8 @@
       {
         num: 8,
         topic: 'Teori Bilangan',
-        stem: `Mana dari angka-angka ini yang merupakan kelipatan $9$?`,
+        stem: `<p class="stem-en font-bold">Which of these numbers is a multiple of $9$?</p>
+               <p class="stem-id font-normal not-italic">Mana dari angka-angka ini yang merupakan kelipatan $9$?</p>`,
         diagram: null,
         options: { A: `$124$`, B: `$456$`, C: `$738$`, D: `$865$` },
         answer: 'C'
@@ -1043,20 +1067,22 @@
       {
         num: 9,
         topic: 'Aljabar',
-        stem: `Seorang petani memiliki $50$ hewan. Total ada $140$ kaki. Berapa banyak ayam dan berapa banyak kelinci yang ada?`,
+        stem: `<p class="stem-en font-bold">A farmer has $50$ animals. In total, there are $140$ legs. How many chickens and how many rabbits are there?</p>
+               <p class="stem-id font-normal not-italic">Seorang petani memiliki $50$ hewan. Total ada $140$ kaki. Berapa banyak ayam dan berapa banyak kelinci yang ada?</p>`,
         diagram: null,
         options: {
-          A: `$40$ ayam dan $10$ kelinci`,
-          B: `$35$ ayam dan $15$ kelinci`,
-          C: `$30$ ayam dan $20$ kelinci`,
-          D: `$25$ ayam dan $25$ kelinci`
+          A: `$40$ chickens & $10$ rabbits / $40$ ayam dan $10$ kelinci`,
+          B: `$35$ chickens & $15$ rabbits / $35$ ayam dan $15$ kelinci`,
+          C: `$30$ chickens & $20$ rabbits / $30$ ayam dan $20$ kelinci`,
+          D: `$25$ chickens & $25$ rabbits / $25$ ayam dan $25$ kelinci`
         },
         answer: 'C'
       },
       {
         num: 10,
         topic: 'Geometri',
-        stem: `Berapa sisi yang ada?`,
+        stem: `<p class="stem-en font-bold">How many sides are there in total?</p>
+               <p class="stem-id font-normal not-italic">Berapa sisi yang ada?</p>`,
         diagram: `
           <svg viewBox="0 0 280 130" class="w-72 h-auto bg-slate-50 rounded-2xl border border-slate-200 p-2">
             <!-- Regular Heptagon (7 sides) -->
@@ -1071,7 +1097,8 @@
       {
         num: 11,
         topic: 'Geometri',
-        stem: `Sebuah prisma segitiga memiliki $V$ titik sudut, $E$ rusuk, dan $F$ sisi. Berapakah $F - V + E$?`,
+        stem: `<p class="stem-en font-bold">A triangular prism has $V$ vertices, $E$ edges, and $F$ faces. What is $F - V + E$?</p>
+               <p class="stem-id font-normal not-italic">Sebuah prisma segitiga memiliki $V$ titik sudut, $E$ rusuk, dan $F$ sisi. Berapakah $F - V + E$?</p>`,
         diagram: null,
         options: { A: `$8$`, B: `$10$`, C: `$11$`, D: `$20$` },
         answer: 'A'
@@ -1079,7 +1106,8 @@
       {
         num: 12,
         topic: 'Geometri',
-        stem: `Temukan jumlah sisi, rusuk, dan titik sudut dari bangun ini.`,
+        stem: `<p class="stem-en font-bold">Find the total number of faces, edges, and vertices of this solid.</p>
+               <p class="stem-id font-normal not-italic">Temukan jumlah sisi, rusuk, dan titik sudut dari bangun ini.</p>`,
         diagram: `
           <svg viewBox="0 0 180 150" class="w-48 h-auto bg-slate-50 rounded-2xl border border-slate-200 p-2">
             <!-- Dashed back edges -->
@@ -1099,7 +1127,8 @@
       {
         num: 13,
         topic: 'Kombinatorika',
-        stem: `Berapa jumlah segmen garis yang ada pada gambar di bawah ini?`,
+        stem: `<p class="stem-en font-bold">How many line segments are there in the figure below?</p>
+               <p class="stem-id font-normal not-italic">Berapa jumlah segmen garis yang ada pada gambar di bawah ini?</p>`,
         diagram: `
           <svg viewBox="0 0 240 165" class="w-64 h-auto bg-slate-50 rounded-2xl border border-slate-200 p-2">
             <!-- Triangle PAD & internal rays -->
@@ -1128,7 +1157,8 @@
       {
         num: 14,
         topic: 'Teori Bilangan',
-        stem: `Tiara memiliki $16$ permen dan Dewi memiliki $24$ permen. Mereka ingin membagi semua permen itu ke dalam beberapa kantong dengan jumlah permen yang sama di setiap kantong, tanpa sisa. Berapa jumlah permen terbanyak yang dapat dimasukkan ke dalam setiap kantong?`,
+        stem: `<p class="stem-en font-bold">Tiara has $16$ candies and Dewi has $24$ candies. They want to divide all the candies into several bags with the same number of candies in each bag, with none left over. What is the greatest number of candies that can be put into each bag?</p>
+               <p class="stem-id font-normal not-italic">Tiara memiliki $16$ permen dan Dewi memiliki $24$ permen. Mereka ingin membagi semua permen itu ke dalam beberapa kantong dengan jumlah permen yang sama di setiap kantong, tanpa sisa. Berapa jumlah permen terbanyak yang dapat dimasukkan ke dalam setiap kantong?</p>`,
         diagram: null,
         options: { A: `$2$`, B: `$4$`, C: `$8$`, D: `$48$` },
         answer: 'C'
@@ -1136,7 +1166,8 @@
       {
         num: 15,
         topic: 'Teori Bilangan',
-        stem: `Sebuah sekolah memiliki mobil berkapasitas $12$ tempat duduk dan bus berkapasitas $20$ tempat duduk. Berapakah jumlah siswa paling sedikit yang dapat diangkut oleh mobil saja maupun bus saja tanpa meninggalkan kursi kosong?`,
+        stem: `<p class="stem-en font-bold">A school has cars with a capacity of $12$ seats and buses with a capacity of $20$ seats. What is the least number of students that can be transported by cars alone or by buses alone without leaving any empty seats?</p>
+               <p class="stem-id font-normal not-italic">Sebuah sekolah memiliki mobil berkapasitas $12$ tempat duduk dan bus berkapasitas $20$ tempat duduk. Berapakah jumlah siswa paling sedikit yang dapat diangkut oleh mobil saja maupun bus saja tanpa meninggalkan kursi kosong?</p>`,
         diagram: null,
         options: { A: `$120$`, B: `$60$`, C: `$40$`, D: `$80$` },
         answer: 'B'
@@ -1144,12 +1175,13 @@
       {
         num: 16,
         topic: 'Kombinatorika',
-        stem: `Temukan pola ke-$38$.`,
+        stem: `<p class="stem-en font-bold">Find the $38\\text{th}$ pattern.</p>
+               <p class="stem-id font-normal not-italic">Temukan pola ke-$38$.</p>`,
         diagram: `
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-center gap-6">
-            ${buildMatchstickSVG(1, 'Pola 1')}
-            ${buildMatchstickSVG(2, 'Pola 2')}
-            ${buildMatchstickSVG(3, 'Pola 3')}
+            ${buildMatchstickSVG(1, 'Pattern 1 / Pola 1')}
+            ${buildMatchstickSVG(2, 'Pattern 2 / Pola 2')}
+            ${buildMatchstickSVG(3, 'Pattern 3 / Pola 3')}
           </div>
         `,
         options: { A: `$76$`, B: `$77$`, C: `$79$`, D: `$114$` },
@@ -1158,7 +1190,8 @@
       {
         num: 17,
         topic: 'Kombinatorika',
-        stem: `Temukan pola yang ke-$11$.`,
+        stem: `<p class="stem-en font-bold">Find the $11\\text{th}$ pattern.</p>
+               <p class="stem-id font-normal not-italic">Temukan pola yang ke-$11$.</p>`,
         diagram: buildTriangularDotsSVG(),
         options: { A: `$55$`, B: `$66$`, C: `$78$`, D: `$121$` },
         answer: 'B'
@@ -1166,7 +1199,8 @@
       {
         num: 18,
         topic: 'Aljabar',
-        stem: `Pecahkan teka-teki gambar berikut untuk menemukan nilai dari ${ICON_SQUARE} $\\times$ ${ICON_STAR} $+$ ${ICON_TRIANGLE} $= \\,?$`,
+        stem: `<p class="stem-en font-bold">Solve the following picture puzzle to find the value of ${ICON_SQUARE} $\\times$ ${ICON_STAR} $+$ ${ICON_TRIANGLE} $= \\,?$</p>
+               <p class="stem-id font-normal not-italic">Pecahkan teka-teki gambar berikut untuk menemukan nilai dari ${ICON_SQUARE} $\\times$ ${ICON_STAR} $+$ ${ICON_TRIANGLE} $= \\,?$</p>`,
         diagram: `
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 inline-block">
             <div class="grid grid-cols-5 gap-1.5 items-center justify-items-center font-bold text-slate-800 text-sm sm:text-base">
@@ -1213,21 +1247,25 @@
       {
         num: 19,
         topic: 'Aritmetika',
-        stem: `Saat ini pukul $3\\text{:}20$ sore. Dika menyelesaikan tugasnya $4$ jam $35$ menit yang lalu. Jam berapa dia menyelesaikan tugasnya?`,
+        stem: `<p class="stem-en font-bold">The current time is $3\\text{:}20$ p.m. Dika finished his homework $4$ hours and $35$ minutes ago. At what time did he finish his homework?</p>
+               <p class="stem-id font-normal not-italic">Saat ini pukul $3\\text{:}20$ sore. Dika menyelesaikan tugasnya $4$ jam $35$ menit yang lalu. Jam berapa dia menyelesaikan tugasnya?</p>`,
         diagram: null,
         options: {
-          A: `$10\\text{:}15$ pagi`,
-          B: `$10\\text{:}45$ pagi`,
-          C: `$11\\text{:}15$ pagi`,
-          D: `$11\\text{:}45$ pagi`
+          A: `$10\\text{:}15$ a.m. / pagi`,
+          B: `$10\\text{:}45$ a.m. / pagi`,
+          C: `$11\\text{:}15$ a.m. / pagi`,
+          D: `$11\\text{:}45$ a.m. / pagi`
         },
         answer: 'B'
       },
       {
         num: 20,
         topic: 'Aljabar',
-        stem: `Carilah nilai dari $2x + 6y = \\,?$
-        $$\\dfrac{x}{3} = \\dfrac{y}{5}, \\qquad 4x + 3y = 54$$`,
+        stem: `<div class="space-y-2">
+                 <p class="stem-en font-bold">Find the value of $2x + 6y = \\,?$</p>
+                 <p class="stem-id font-normal not-italic">Carilah nilai dari $2x + 6y = \\,?$</p>
+                 <div>$$\\dfrac{x}{3} = \\dfrac{y}{5}, \\qquad 4x + 3y = 54$$</div>
+               </div>`,
         diagram: null,
         options: { A: `$60$`, B: `$66$`, C: `$72$`, D: `$78$` },
         answer: 'C'
@@ -1235,7 +1273,8 @@
       {
         num: 21,
         topic: 'Aritmetika',
-        stem: `Seorang anak perempuan menghasilkan $\\$18$ dalam $45$ menit. Berapa yang dia hasilkan dalam $6$ jam?`,
+        stem: `<p class="stem-en font-bold">A girl earns $\\$18$ in $45$ minutes. How much does she earn in $6$ hours?</p>
+               <p class="stem-id font-normal not-italic">Seorang anak perempuan menghasilkan $\\$18$ dalam $45$ menit. Berapa yang dia hasilkan dalam $6$ jam?</p>`,
         diagram: null,
         options: { A: `$\\$108$`, B: `$\\$120$`, C: `$\\$144$`, D: `$\\$160$` },
         answer: 'C'
@@ -1243,7 +1282,8 @@
       {
         num: 22,
         topic: 'Aritmetika',
-        stem: `Selesaikan persamaannya: $18 \\times (5 - 2) \\div (4 + 2) \\times 4$`,
+        stem: `<p class="stem-en font-bold">Evaluate the expression: $18 \\times (5 - 2) \\div (4 + 2) \\times 4$</p>
+               <p class="stem-id font-normal not-italic">Selesaikan persamaannya: $18 \\times (5 - 2) \\div (4 + 2) \\times 4$</p>`,
         diagram: null,
         options: { A: `$27$`, B: `$36$`, C: `$72$`, D: `$108$` },
         answer: 'B'
@@ -1251,7 +1291,8 @@
       {
         num: 23,
         topic: 'Aljabar',
-        stem: `Pada timbangan dengan informasi yang diberikan, temukan nilai bintang. Diketahui ${ICON_CIRCLE} $= 14$. Tentukan nilai ${ICON_STAR}.`,
+        stem: `<p class="stem-en font-bold">On the balance scales with the given information, find the value of the star. Given ${ICON_CIRCLE} $= 14$. Find the value of ${ICON_STAR}.</p>
+               <p class="stem-id font-normal not-italic">Pada timbangan dengan informasi yang diberikan, temukan nilai bintang. Diketahui ${ICON_CIRCLE} $= 14$. Tentukan nilai ${ICON_STAR}.</p>`,
         diagram: `
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-4 w-full max-w-md">
             <!-- Scale 1 -->
@@ -1282,8 +1323,11 @@
       {
         num: 24,
         topic: 'Aritmetika',
-        stem: `Selesaikan:
-        $$12 \\times \\left(3 + \\dfrac{1}{4}\\right) \\div \\left(2 + \\dfrac{1}{2}\\right) \\times 10 = \\,?$$`,
+        stem: `<div class="space-y-2">
+                 <p class="stem-en font-bold">Evaluate:</p>
+                 <p class="stem-id font-normal not-italic">Selesaikan:</p>
+                 <div>$$12 \\times \\left(3 + \\dfrac{1}{4}\\right) \\div \\left(2 + \\dfrac{1}{2}\\right) \\times 10 = \\,?$$</div>
+               </div>`,
         diagram: null,
         options: { A: `$78$`, B: `$117$`, C: `$156$`, D: `$195$` },
         answer: 'C'
@@ -1291,7 +1335,8 @@
       {
         num: 25,
         topic: 'Aljabar',
-        stem: `Jika $a = 4$, $b = 6$, dan $c = 5$, hitung $3a^{2} + 2b - c^{2} = \\,?$`,
+        stem: `<p class="stem-en font-bold">If $a = 4$, $b = 6$, and $c = 5$, evaluate $3a^{2} + 2b - c^{2} = \\,?$</p>
+               <p class="stem-id font-normal not-italic">Jika $a = 4$, $b = 6$, dan $c = 5$, hitung $3a^{2} + 2b - c^{2} = \\,?$</p>`,
         diagram: null,
         options: { A: `$25$`, B: `$35$`, C: `$59$`, D: `$85$` },
         answer: 'B'
