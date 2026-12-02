@@ -89,7 +89,7 @@
         <p class="text-sm text-slate-600">Waktu ujian sementara dihentikan dan tampilan soal disembunyikan. Klik tombol di bawah untuk melanjutkan mengerjakan.</p>
       </div>
       <div class="bg-slate-100 rounded-xl py-2.5 px-4 font-mono text-lg font-bold text-slate-800">
-        Sisa Waktu: <span id="pause-remaining-text">60:00</span>
+        Sisa Waktu: <span id="pause-remaining-text">50:00</span>
       </div>
       <button onclick="togglePauseExam()" class="w-full py-3.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-bold text-sm shadow-lg transition cursor-pointer">
         ▶ Lanjutkan Mengerjakan
@@ -129,7 +129,7 @@
             Simulasi Paper FISO Math Category 3 (Grade 3–4)
           </h1>
           <p class="text-blue-100 text-xs sm:text-sm font-medium">
-            25 Butir Pilihan Ganda (A, B, C, D) • Waktu: 60 Menit • Penyusun: Mr Rozy &amp; Cenna
+            25 Butir Pilihan Ganda (A, B, C, D) • Waktu: 50 Menit • Penyusun: Mr Rozy &amp; Cenna
           </p>
         </div>
 
@@ -157,10 +157,10 @@
           <div class="space-y-2.5">
             <h2 class="font-extrabold text-sm text-slate-900">Petunjuk Pengerjaan Simulasi CBT:</h2>
             <ul class="space-y-2 text-xs sm:text-sm text-slate-600 list-disc pl-5 leading-relaxed">
-              <li>Total soal terdiri dari <strong>25 soal Pilihan Ganda</strong> dengan waktu pengerjaan <strong>60 menit</strong>.</li>
-              <li><strong>Sistem Penilaian Olimpiade FISO:</strong> Jawaban Benar bernilai <span class="text-emerald-700 font-bold">+4 poin</span>, Jawaban Salah bernilai <span class="text-rose-700 font-bold">-1 poin</span>, dan Tidak Dijawab (Kosong) bernilai <span class="font-bold text-slate-800">0 poin</span>.</li>
-              <li>Karena terdapat pengurangan poin untuk jawaban salah, kamu dapat membatalkan pilihan dengan mengklik ulang opsi atau menekan tombol <strong>Kosongkan Jawaban</strong>.</li>
-              <li>Gunakan tombol <strong>Ragu-ragu</strong> untuk menandai soal yang ingin diperiksa kembali sebelum waktu berakhir.</li>
+              <li>Total soal terdiri dari <strong>25 soal Pilihan Ganda</strong> dengan waktu pengerjaan <strong>50 menit</strong> (skor maksimal 100).</li>
+              <li><strong>Sistem Penilaian FISO:</strong> Jawaban Benar bernilai <span class="text-emerald-700 font-bold">+4 poin</span>, sedangkan Jawaban Salah maupun Tidak Dijawab (Kosong) bernilai <span class="font-bold text-slate-800">0 poin</span> (<strong>tidak ada pengurangan nilai</strong>).</li>
+              <li>Dilarang menggunakan kalkulator selama mengerjakan; peserta diperbolehkan menggunakan kertas cakaran.</li>
+              <li>Gunakan tombol <strong>Kosongkan Jawaban</strong> untuk membatalkan pilihan atau tombol <strong>Ragu-ragu</strong> untuk menandai soal yang ingin diperiksa kembali.</li>
             </ul>
           </div>
 
@@ -193,7 +193,7 @@
         <div class="flex items-center gap-2 sm:gap-2.5 ml-auto">
           <!-- Countdown Timer -->
           <div id="timer-pill" class="px-3.5 py-1.5 rounded-xl bg-blue-950/70 border border-blue-400/30 font-mono font-extrabold text-sm sm:text-base text-white tracking-wider">
-            60 : 00
+            50 : 00
           </div>
 
           <!-- Pause Button -->
@@ -333,7 +333,7 @@
             <div id="res-count-correct" class="text-2xl sm:text-3xl font-black text-emerald-700 mt-0.5">0</div>
           </div>
           <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3.5">
-            <div class="text-xs font-extrabold text-rose-700 uppercase">Salah (-1)</div>
+            <div class="text-xs font-extrabold text-rose-700 uppercase">Salah (0)</div>
             <div id="res-count-wrong" class="text-2xl sm:text-3xl font-black text-rose-700 mt-0.5">0</div>
           </div>
           <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3.5">
@@ -766,6 +766,7 @@
     // 3. RUNTIME EXAM STATE & KATEX HELPER
     // -------------------------------------------------------------------------
     const STORAGE_KEY = 'fiso_cbt_g34_2026_v1';
+    const EXAM_DURATION_SEC = 50 * 60;
 
     function saveProgress() {
       if (!examState.startTime || examState.finished) return;
@@ -817,13 +818,11 @@
       document.getElementById('header-participant-info').textContent =
         `Peserta: ${examState.studentName} (${examState.studentClass})`;
 
-      // Hitung ulang sisa waktu agar tampilan awal tidak memakai angka lama
       if (!saved.isPaused) {
         examState.remainingSeconds = Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000));
       }
 
       if (saved.isPaused) {
-        // Dulu sedang dijeda: pulihkan dalam keadaan dijeda dengan sisa waktu yang sama
         examState.remainingSeconds = saved.remainingSeconds;
         examState.isPaused = true;
         const overlay = document.getElementById('pause-overlay');
@@ -872,7 +871,7 @@
       currentIdx: 0,
       answers: {}, // { index: 'A' | 'B' | 'C' | 'D' }
       flags: {},   // { index: true }
-      remainingSeconds: 60 * 60,
+      remainingSeconds: EXAM_DURATION_SEC,
       isPaused: false,
       startTime: null,
       timerHandle: null,
@@ -916,8 +915,8 @@
         currentIdx: 0,
         answers: {},
         flags: {},
-        endTime: Date.now() + 60 * 60 * 1000,
-        remainingSeconds: 60 * 60,
+        endTime: Date.now() + EXAM_DURATION_SEC * 1000,
+        remainingSeconds: EXAM_DURATION_SEC,
         isPaused: false,
         startTime: Date.now(),
         timerHandle: null,
@@ -946,7 +945,7 @@
 
         if (examState.remainingSeconds <= 0) {
           clearInterval(examState.timerHandle);
-          showToast('Waktu 60 menit telah habis! Jawaban dikumpulkan otomatis.', 'info');
+          showToast('Waktu 50 menit telah habis! Jawaban dikumpulkan otomatis.', 'info');
           finishAndGradeExam();
         }
       }, 250);
@@ -975,14 +974,12 @@
       if (examState.finished) return;
       const overlay = document.getElementById('pause-overlay');
       if (!examState.isPaused) {
-        // Mulai jeda: bekukan sisa waktu
         examState.remainingSeconds = Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000));
         examState.isPaused = true;
         updateTimerUI();
         overlay.classList.remove('hidden');
         overlay.classList.add('flex');
       } else {
-        // Lanjut: hitung ulang endTime dari sisa waktu yang dibekukan
         examState.endTime = Date.now() + examState.remainingSeconds * 1000;
         examState.isPaused = false;
         overlay.classList.add('hidden');
@@ -1069,7 +1066,6 @@
 
     function toggleOption(letter) {
       const idx = examState.currentIdx;
-      // Clicking the already selected option unselects it (helpful for +4 / -1 / 0 scoring)
       if (examState.answers[idx] === letter) {
         delete examState.answers[idx];
       } else {
@@ -1161,16 +1157,16 @@
     }
 
     // -------------------------------------------------------------------------
-    // 5. GRADING & ANSWER KEY REVIEW RENDERING
+    // 5. GRADING & ANSWER KEY REVIEW RENDERING (NO NEGATIVE MARKING)
     // -------------------------------------------------------------------------
     function finishAndGradeExam() {
       if (examState.finished) return;
       examState.finished = true;
       clearInterval(examState.timerHandle);
-      closeModal();      // tutup dialog "Kumpulkan?" jika waktu habis saat dialog terbuka
-      clearProgress();   // hapus simpanan karena ujian sudah selesai
+      closeModal();
+      clearProgress();
 
-      const elapsedSec = Math.max(1, 3600 - Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000)));
+      const elapsedSec = Math.max(1, EXAM_DURATION_SEC - Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000)));
       const mins = Math.floor(elapsedSec / 60);
       const secs = elapsedSec % 60;
 
@@ -1189,8 +1185,8 @@
         }
       });
 
-      const totalPoints = correct * 4 + wrong * -1 + blank * 0;
-      const percentage = Math.max(0, Math.round((totalPoints / 100) * 100));
+      const totalPoints = correct * 4;
+      const percentage = Math.round((totalPoints / 100) * 100);
 
       document.getElementById('exam-screen').classList.add('hidden');
       document.getElementById('fab-nav').classList.add('hidden');
@@ -1212,7 +1208,7 @@
         `Penyusun Soal: Mr Rozy & Cenna`,
         `------------------------------------`,
         `Total Poin Olimpiade: *${totalPoints} / 100* (${percentage}%)`,
-        `Benar (+4): ${correct} | Salah (-1): ${wrong} | Kosong (0): ${blank}`,
+        `Benar (+4): ${correct} | Salah (0): ${wrong} | Kosong (0): ${blank}`,
         `Waktu Pengerjaan: ${mins} menit ${secs} detik`
       ].join('\n');
 
@@ -1237,7 +1233,7 @@
           statusBadge = '<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✓ Benar (+4)</span>';
           cardBorder = 'border-emerald-300';
         } else {
-          statusBadge = '<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Salah (-1)</span>';
+          statusBadge = '<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Salah (0)</span>';
           cardBorder = 'border-rose-300';
         }
 
