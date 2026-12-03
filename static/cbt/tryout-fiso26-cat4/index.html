@@ -784,7 +784,13 @@
             </span>
             <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1c1917] dark:text-[#f5f3ef]">Tryout FISO Math Category 4 (Grade 5–6)</h2>
             <p id="res-participant-label" class="text-sm text-[#1c1917] dark:text-[#f5f3ef] font-semibold">Peserta • Kelas</p>
+            <div class="pt-1 flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3.5">
             <p id="res-duration-label" class="text-xs text-[#57534e] dark:text-[#a8a29e] font-mono">Waktu pengerjaan: 0 menit 0 detik</p>
+            <button onclick="downloadResultPDF()" class="no-print px-3.5 py-1.5 rounded-xl bg-[#0f766e] hover:bg-[#115e59] dark:bg-[#2dd4bf] dark:hover:bg-[#0d9488] text-white dark:text-[#141311] text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>Download Hasil PDF</span>
+            </button>
+          </div>
             <p class="print-only hidden text-xs font-semibold pt-1">Disusun oleh Mohammad Fahrurrozy (@mrozy.math)</p>
           </div>
 
@@ -812,18 +818,6 @@
         </div>
 
         <!-- Download PDF & Retake Action Bar -->
-        <div class="no-print p-5 bg-[#f7f4ef] dark:bg-[#292723] flex flex-wrap items-center justify-between gap-3">
-          <p class="text-xs text-[#57534e] dark:text-[#a8a29e] font-medium">Unduh laporan skor lengkap beserta rincian topik &amp; kunci jawaban dalam format PDF:</p>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="downloadResultPDF()" class="px-4 py-2.5 rounded-xl bg-[#0f766e] hover:bg-[#115e59] dark:bg-[#2dd4bf] dark:hover:bg-[#0d9488] text-white dark:text-[#141311] text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a22 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span>Download Hasil PDF</span>
-            </button>
-            <button onclick="resetAndRetake()" class="px-4 py-2.5 rounded-xl bg-[#fffdf9] hover:bg-[#f1ece3] dark:bg-[#1f1e1b] dark:hover:bg-[#36332e] border border-[#d6cfc2] dark:border-[#46423a] text-[#1c1917] dark:text-[#f5f3ef] text-xs sm:text-sm font-semibold transition cursor-pointer">
-              Ulangi Tryout
-            </button>
-          </div>
-        </div>
       </div>
 
       <!-- Topic Mastery Analytics Card -->
@@ -1677,7 +1671,7 @@
       }, 150);
     }
 
-    function resetAndRetake() {
+    function executeResetAndRetake() {
       clearProgress();
       clearInterval(examState.timerHandle);
       closeDiagramLightbox();
@@ -1685,6 +1679,28 @@
       document.getElementById('exam-screen').classList.add('hidden');
       document.getElementById('landing-screen').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetAndRetake() {
+      openModal(
+        'Ulangi Tryout?',
+        `<p>Skor dan tinjauan jawaban saat ini akan dihapus. Pastikan kamu sudah mengunduh <strong class="text-[#1c1917] dark:text-[#f5f3ef]">Hasil PDF</strong> jika masih diperlukan. Yakin ingin mengulang dari awal?</p>`,
+        [
+          {
+            label: 'Batal',
+            className: 'px-4 py-2 rounded-xl bg-[#f7f4ef] dark:bg-[#292723] hover:bg-[#f1ece3] dark:hover:bg-[#36332e] border border-[#d6cfc2] dark:border-[#46423a] text-[#1c1917] dark:text-[#f5f3ef] text-xs font-bold cursor-pointer',
+            onClick: closeModal
+          },
+          {
+            label: 'Ya, Ulangi Tryout',
+            className: 'px-4 py-2 rounded-xl bg-[#be123c] hover:bg-[#9f1239] text-white text-xs font-bold cursor-pointer',
+            onClick: () => {
+              closeModal();
+              executeResetAndRetake();
+            }
+          }
+        ]
+      );
     }
 
     // -------------------------------------------------------------------------
