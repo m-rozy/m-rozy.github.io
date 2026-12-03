@@ -22,6 +22,9 @@
             sans: ['Inter', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
+          gridTemplateColumns: {
+            '13': 'repeat(13, minmax(0, 1fr))',
+          },
         },
       },
     };
@@ -174,6 +177,18 @@
     }
     .math-watermark {
       color: var(--watermark-color);
+    }
+
+    /* Subtle Horizontal Ribbon Scrollbar */
+    .ribbon-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .ribbon-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .ribbon-scroll::-webkit-scrollbar-thumb {
+      background: rgba(120, 113, 108, 0.35);
+      border-radius: 9999px;
     }
 
     .fade-in {
@@ -435,12 +450,12 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SCREEN 1: LANDING / IDENTITAS PESERTA                                 -->
+  <!-- SCREEN 1: LANDING / IDENTITAS PESERTA (2-COLUMN EDITORIAL SPLIT)      -->
   <!-- ===================================================================== -->
   <div id="landing-screen" class="flex-1 flex flex-col">
     <!-- Top Editorial Masthead -->
     <header class="bg-[#1c1917] dark:bg-[#0f0e0c] text-[#fffdf9] border-b border-stone-800">
-      <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <span class="px-2.5 py-1 rounded-lg bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] font-mono font-bold text-xs tracking-wider shrink-0">CBT</span>
           <div class="min-w-0">
@@ -463,42 +478,30 @@
       </div>
     </header>
 
-    <!-- Main Centered Editorial Card -->
-    <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-6 sm:pt-9 pb-2.5 sm:pb-3">
-      <div class="bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] shadow-sm overflow-hidden fade-in">
-        <!-- Warm Millimeter Paper Hero with Faint Math Watermarks -->
-        <div class="bg-grid-paper relative overflow-hidden px-6 pt-6 pb-4 sm:px-8 sm:pt-7 sm:pb-4.5 border-b border-[#e5dfd3] dark:border-[#36332e]">
+    <!-- Main 2-Column Split Editorial Card -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-6 sm:pt-10 pb-3 flex items-center">
+      <form onsubmit="handleStartExam(event)" class="w-full bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] shadow-sm overflow-hidden fade-in grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- Left Column (6 cols): Warm Millimeter Paper + Title + Author + Identity Inputs -->
+        <div class="lg:col-span-6 bg-grid-paper relative overflow-hidden p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#e5dfd3] dark:border-[#36332e] flex flex-col justify-between gap-6">
           <!-- Faint Mathematical Watermark Symbols -->
           <div aria-hidden="true" class="math-watermark pointer-events-none select-none absolute inset-0 overflow-hidden font-editorial">
             <span class="absolute -top-4 right-5 text-7xl sm:text-8xl font-bold">∑</span>
-            <span class="absolute bottom-2 right-24 text-6xl sm:text-7xl italic">π</span>
-            <span class="absolute top-12 right-36 text-6xl">∫</span>
+            <span class="absolute bottom-3 right-20 text-6xl sm:text-7xl italic">π</span>
+            <span class="absolute top-14 right-32 text-6xl">∫</span>
             <span class="absolute -bottom-3 right-3 text-6xl">△</span>
           </div>
 
           <div class="relative z-10 space-y-3">
-            
-            <div class="space-y-1.5">
-              <h1 class="font-editorial text-2xl sm:text-4xl font-bold text-[#1c1917] dark:text-[#f5f3ef] leading-tight tracking-tight">
-                Tryout FISO Math Category 4 (Grade 5–6)
-              </h1>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fffdf9]/90 dark:bg-[#292723]/90 border border-[#d6cfc2] dark:border-[#46423a] text-[11px] font-mono font-bold uppercase tracking-wider text-[#0f766e] dark:text-[#2dd4bf]">
+              Naskah Latihan Olimpiade • 2026
             </div>
 
-            <!-- Concise Summary Chips -->
-            <div class="flex flex-wrap gap-2 pt-0.5">
-              <span class="px-3 py-1 rounded-lg bg-[#fffdf9] dark:bg-[#292723] border border-[#e5dfd3] dark:border-[#36332e] text-[#1c1917] dark:text-[#f5f3ef] text-xs font-semibold">
-                25 Soal Pilihan Ganda
-              </span>
-              <span class="px-3 py-1 rounded-lg bg-[#fffdf9] dark:bg-[#292723] border border-[#e5dfd3] dark:border-[#36332e] text-[#1c1917] dark:text-[#f5f3ef] text-xs font-semibold font-mono">
-                50 Menit
-              </span>
-              <span class="px-3 py-1 rounded-lg bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] text-xs font-semibold">
-                Benar +4 • Salah/Kosong 0
-              </span>
-            </div>
+            <h1 class="font-editorial text-2xl sm:text-4xl font-bold text-[#1c1917] dark:text-[#f5f3ef] leading-tight tracking-tight">
+              Tryout FISO Math Category 4 (Grade 5–6)
+            </h1>
 
-            <!-- Author Identity & Threads Link in Hero (Tighter Spacing Above) -->
-<div class="mt-2.5 pt-1 flex flex-wrap items-center justify-between gap-2">
+            <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
               <div class="text-xs text-[#57534e] dark:text-[#a8a29e]">
                 Disusun oleh <strong class="text-[#1c1917] dark:text-[#f5f3ef] font-bold">Mohammad Fahrurrozy</strong>
               </div>
@@ -509,17 +512,15 @@
               </a>
             </div>
           </div>
-        </div>
 
-        <!-- Participant Form & Instructions -->
-        <form onsubmit="handleStartExam(event)" class="p-6 sm:p-8 space-y-6">
-          <div class="bg-[#f7f4ef] dark:bg-[#292723] border border-[#e5dfd3] dark:border-[#36332e] rounded-xl p-4 sm:p-5 space-y-4">
+          <!-- Participant Identity Box (Immediately accessible at top on mobile) -->
+          <div class="relative z-10 bg-[#fffdf9]/95 dark:bg-[#1f1e1b]/95 border border-[#d6cfc2] dark:border-[#46423a] rounded-xl p-4 sm:p-5 space-y-4 shadow-2xs">
             <div>
               <label for="input-student-name" class="block text-xs font-bold uppercase tracking-wider text-[#1c1917] dark:text-[#f5f3ef] mb-1.5">
                 Nama Peserta <span class="text-[#be123c] dark:text-[#fb7185]">*</span>
               </label>
-              <input type="text" id="input-student-name" required
-                class="w-full px-4 py-3 rounded-xl bg-[#fffdf9] dark:bg-[#1f1e1b] border border-[#d6cfc2] dark:border-[#46423a] focus:border-[#0f766e] dark:focus:border-[#2dd4bf] focus:ring-2 focus:ring-[#0f766e]/15 dark:focus:ring-[#2dd4bf]/20 outline-none text-sm font-medium text-[#1c1917] dark:text-[#f5f3ef] placeholder-[#78716c] transition" />
+              <input type="text" id="input-student-name" required placeholder="Masukkan nama lengkap"
+                class="w-full px-4 py-3 rounded-xl bg-[#f7f4ef] dark:bg-[#292723] border border-[#d6cfc2] dark:border-[#46423a] focus:border-[#0f766e] dark:focus:border-[#2dd4bf] focus:ring-2 focus:ring-[#0f766e]/15 dark:focus:ring-[#2dd4bf]/20 outline-none text-sm font-medium text-[#1c1917] dark:text-[#f5f3ef] placeholder-[#78716c] transition" />
             </div>
 
             <div>
@@ -527,31 +528,49 @@
                 Kelas <span class="text-[#78716c] dark:text-[#a8a29e] font-normal">(Opsional)</span>
               </label>
               <input type="text" id="input-student-class" placeholder="Contoh: Kelas 5"
-                class="w-full px-4 py-3 rounded-xl bg-[#fffdf9] dark:bg-[#1f1e1b] border border-[#d6cfc2] dark:border-[#46423a] focus:border-[#0f766e] dark:focus:border-[#2dd4bf] focus:ring-2 focus:ring-[#0f766e]/15 dark:focus:ring-[#2dd4bf]/20 outline-none text-sm font-medium text-[#1c1917] dark:text-[#f5f3ef] placeholder-[#78716c] transition" />
+                class="w-full px-4 py-3 rounded-xl bg-[#f7f4ef] dark:bg-[#292723] border border-[#d6cfc2] dark:border-[#46423a] focus:border-[#0f766e] dark:focus:border-[#2dd4bf] focus:ring-2 focus:ring-[#0f766e]/15 dark:focus:ring-[#2dd4bf]/20 outline-none text-sm font-medium text-[#1c1917] dark:text-[#f5f3ef] placeholder-[#78716c] transition" />
             </div>
           </div>
+        </div>
 
-          <!-- Instructions Box -->
-          <div class="space-y-2.5">
-            <h2 class="font-editorial font-bold text-base text-[#1c1917] dark:text-[#f5f3ef]">Petunjuk Pengerjaan Tryout CBT:</h2>
-            <ul class="space-y-2 text-xs sm:text-sm text-[#57534e] dark:text-[#a8a29e] list-disc pl-5 leading-relaxed">
-              <li>Total soal terdiri dari <strong class="text-[#1c1917] dark:text-[#f5f3ef]">25 soal Pilihan Ganda</strong> dengan waktu pengerjaan <strong class="text-[#1c1917] dark:text-[#f5f3ef]">50 menit</strong> (skor maksimal 100).</li>
-              <li><strong class="text-[#1c1917] dark:text-[#f5f3ef]">Sistem Penilaian FISO:</strong> Jawaban Benar bernilai <span class="text-[#047857] dark:text-[#34d399] font-bold">+4 poin</span>, sedangkan Jawaban Salah maupun Tidak Dijawab (Kosong) bernilai <span class="font-bold text-[#1c1917] dark:text-[#f5f3ef]">0 poin</span> (<strong class="text-[#1c1917] dark:text-[#f5f3ef]">tidak ada pengurangan nilai</strong>).</li>
-              <li>Setiap soal ditulis dalam dua bahasa: <strong class="text-[#1c1917] dark:text-[#f5f3ef]">English</strong> (tebal) dan Bahasa Indonesia (normal). Peserta diperbolehkan menggunakan kertas cakaran.</li>
-              <li>Klik gambar/diagram pada soal jika ingin memperbesar tampilan hingga layar penuh.</li>
-              <li><strong class="text-[#1c1917] dark:text-[#f5f3ef]">Catatan Penting:</strong> Tryout ini merupakan <strong class="text-[#1c1917] dark:text-[#f5f3ef]">tryout latihan non-resmi</strong> yang disusun secara mandiri oleh Mohammad Fahrurrozy (<code class="font-mono text-xs bg-[#f1ece3] dark:bg-[#292723] text-[#1c1917] dark:text-[#f5f3ef] px-1.5 py-0.5 rounded">@mrozy.math</code>) dan tidak berafiliasi dengan penyelenggara resmi FISO.</li>
-            </ul>
+        <!-- Right Column (6 cols): Summary Chips, Instructions & Start Action -->
+        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-5">
+            <!-- Concise Summary Chips -->
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-[#f7f4ef] dark:bg-[#292723] border border-[#e5dfd3] dark:border-[#36332e] text-[#1c1917] dark:text-[#f5f3ef] text-xs font-semibold">
+                25 Soal Pilihan Ganda
+              </span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#f7f4ef] dark:bg-[#292723] border border-[#e5dfd3] dark:border-[#36332e] text-[#1c1917] dark:text-[#f5f3ef] text-xs font-semibold font-mono">
+                50 Menit
+              </span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] text-xs font-semibold">
+                Benar +4 • Salah/Kosong 0
+              </span>
+            </div>
+
+            <!-- Instructions Box -->
+            <div class="space-y-2.5 border-t border-[#e5dfd3] dark:border-[#36332e] pt-4">
+              <h2 class="font-editorial font-bold text-lg text-[#1c1917] dark:text-[#f5f3ef]">Petunjuk Pengerjaan Tryout CBT:</h2>
+              <ul class="space-y-2 text-xs sm:text-sm text-[#57534e] dark:text-[#a8a29e] list-disc pl-5 leading-relaxed">
+                <li>Total soal terdiri dari <strong class="text-[#1c1917] dark:text-[#f5f3ef]">25 soal Pilihan Ganda</strong> dengan waktu pengerjaan <strong class="text-[#1c1917] dark:text-[#f5f3ef]">50 menit</strong> (skor maksimal 100).</li>
+                <li><strong class="text-[#1c1917] dark:text-[#f5f3ef]">Sistem Penilaian FISO:</strong> Jawaban Benar bernilai <span class="text-[#047857] dark:text-[#34d399] font-bold">+4 poin</span>, sedangkan Jawaban Salah maupun Tidak Dijawab (Kosong) bernilai <span class="font-bold text-[#1c1917] dark:text-[#f5f3ef]">0 poin</span> (<strong class="text-[#1c1917] dark:text-[#f5f3ef]">tidak ada pengurangan nilai</strong>).</li>
+                <li>Setiap soal ditulis dalam dua bahasa: <strong class="text-[#1c1917] dark:text-[#f5f3ef]">English</strong> (tebal) dan Bahasa Indonesia (normal). Peserta diperbolehkan menggunakan kertas cakaran.</li>
+                <li>Klik gambar/diagram pada soal jika ingin memperbesar tampilan hingga layar penuh.</li>
+                <li><strong class="text-[#1c1917] dark:text-[#f5f3ef]">Catatan Penting:</strong> Tryout ini merupakan <strong class="text-[#1c1917] dark:text-[#f5f3ef]">tryout latihan non-resmi</strong> yang disusun secara mandiri oleh Mohammad Fahrurrozy (<code class="font-mono text-xs bg-[#f1ece3] dark:bg-[#292723] text-[#1c1917] dark:text-[#f5f3ef] px-1.5 py-0.5 rounded">@mrozy.math</code>) dan tidak berafiliasi dengan penyelenggara resmi FISO.</li>
+              </ul>
+            </div>
           </div>
 
           <button type="submit" class="w-full py-4 rounded-xl bg-[#0f766e] hover:bg-[#115e59] dark:bg-[#2dd4bf] dark:hover:bg-[#0d9488] text-white dark:text-[#141311] font-bold text-base shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
             <span>Mulai Tryout Sekarang</span>
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
           </button>
-        </form>
-      </div>
+        </div>
+      </form>
     </main>
 
-    <footer class="max-w-2xl w-full mx-auto px-4 pt-1.5 pb-6 text-center">
+    <footer class="max-w-5xl w-full mx-auto px-4 pt-2 pb-6 text-center">
       <p class="text-xs text-[#57534e] dark:text-[#a8a29e] font-semibold flex flex-wrap items-center justify-center gap-2">
         <span>Disusun oleh Mohammad Fahrurrozy</span>
         <a href="https://www.threads.com/@mrozy.math" target="_blank" rel="noopener"
@@ -564,12 +583,12 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SCREEN 2: ACTIVE CBT EXAM INTERFACE                                   -->
+  <!-- SCREEN 2: ACTIVE CBT EXAM INTERFACE (TOP RIBBON + 2x2 OLYMPIAD GRID)  -->
   <!-- ===================================================================== -->
   <div id="exam-screen" class="hidden flex-1 flex flex-col pb-20 lg:pb-0">
     <!-- Sticky Top Header + Thin Progress Bar -->
     <header class="bg-[#1c1917] dark:bg-[#0f0e0c] text-[#fffdf9] sticky top-0 z-30 shadow-xs border-b border-stone-800">
-      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <!-- Brand & Student Info -->
         <div class="flex items-center gap-3 min-w-0">
           <span class="px-2.5 py-1.5 rounded-lg bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] font-mono font-bold text-xs tracking-wider shrink-0">CBT</span>
@@ -616,18 +635,47 @@
       </div>
     </header>
 
-    <!-- Main Exam Workspace -->
-    <main class="max-w-7xl w-full mx-auto px-4 py-5 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-start">
+    <!-- Main Single-Column Olympiad Exam Workspace (max-w-4xl) -->
+    <main class="max-w-4xl w-full mx-auto px-4 py-4 sm:py-6 flex-1 flex flex-col gap-4 sm:gap-5">
 
-      <!-- Left Column: Question Card (8 cols) -->
-      <section class="lg:col-span-8 bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] overflow-hidden flex flex-col">
-        <!-- Question Top Bar with Font Size Controls (A- / A+) -->
-        <div class="bg-[#f7f4ef] dark:bg-[#292723] border-b border-[#e5dfd3] dark:border-[#36332e] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <!-- Top Horizontal Number Navigation Ribbon -->
+      <section id="nav-panel-aside" aria-label="Pita navigasi nomor soal" class="bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] px-4 py-3.5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <span class="px-3 py-1 rounded-lg bg-[#1c1917] dark:bg-[#f5f3ef] text-[#fffdf9] dark:text-[#141311] font-mono font-bold text-xs sm:text-sm">
-              Soal No. <span id="q-current-number">1</span>
+            <span class="font-editorial font-bold text-[#1c1917] dark:text-[#f5f3ef] text-sm sm:text-base">Lembar Nomor Soal</span>
+            <span id="nav-progress-badge" class="px-2.5 py-0.5 rounded-full bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] font-mono text-[11px] font-bold">0 / 25 Dijawab</span>
+          </div>
+
+          <!-- Compact Legend -->
+          <div class="flex items-center gap-3 text-[11px] font-semibold text-[#57534e] dark:text-[#a8a29e]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-[#0f766e] dark:bg-[#2dd4bf] inline-block shrink-0"></span>
+              <span>Dijawab</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-[#fef3c7] dark:bg-[#78350f]/60 border border-[#f59e0b] inline-block shrink-0"></span>
+              <span>Ragu</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-[#fffdf9] dark:bg-[#292723] border border-[#d6cfc2] dark:border-[#46423a] inline-block shrink-0"></span>
+              <span>Kosong</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile: 1-row swipeable horizontal strip | Desktop (sm+): 2-row 13-col grid -->
+        <div id="nav-grid-container" class="ribbon-scroll flex sm:grid sm:grid-cols-13 gap-1.5 overflow-x-auto py-2 px-2"></div>
+      </section>
+
+      <!-- Full-Width Olympiad Question Sheet Card -->
+      <section class="bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] overflow-hidden flex flex-col">
+        <!-- Kop Naskah Ujian (Printed Exam Sheet Double-Rule Header) -->
+        <div class="bg-[#f7f4ef] dark:bg-[#292723] border-b-4 border-double border-[#d6cfc2] dark:border-[#46423a] px-4 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-baseline gap-2.5">
+            <span id="q-current-number" class="font-editorial text-3xl sm:text-4xl font-extrabold text-[#1c1917] dark:text-[#f5f3ef] leading-none tracking-tight">01</span>
+            <span class="font-mono text-xs sm:text-sm font-bold text-[#57534e] dark:text-[#a8a29e]">/ 25</span>
+            <span class="hidden sm:inline-block ml-1.5 pl-3 border-l border-[#d6cfc2] dark:border-[#46423a] text-[11px] font-mono font-bold uppercase tracking-widest text-[#0f766e] dark:text-[#2dd4bf]">
             </span>
-            <span class="text-xs text-[#57534e] dark:text-[#a8a29e] font-medium">dari 25 soal</span>
           </div>
 
           <div class="flex items-center gap-2">
@@ -652,20 +700,20 @@
           </div>
         </div>
 
-        <!-- Question Body & Diagram & Options -->
-        <div class="p-5 sm:p-7 space-y-6 flex-1">
+        <!-- Question Body & Diagram & 2x2 Olympiad Options -->
+        <div class="p-5 sm:p-8 space-y-6 flex-1">
           <!-- Question Stem -->
           <div id="q-stem-container" class="math-content scalable-stem"></div>
 
           <!-- Optional Custom SVG Diagram (Clickable Lightbox) -->
           <div id="q-diagram-container" class="hidden py-2 flex justify-center"></div>
 
-          <!-- Multiple Choice Options A, B, C, D -->
-          <div id="q-options-container" class="space-y-3 pt-1"></div>
+          <!-- Multiple Choice Options: 1-col on mobile, 2x2 (A C top / B D bottom) on sm+ -->
+          <div id="q-options-container" class="grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-2 sm:grid-flow-col gap-3 pt-1"></div>
         </div>
 
         <!-- Question Navigation Footer (Desktop / Tablet) -->
-        <div class="bg-[#f7f4ef] dark:bg-[#292723] border-t border-[#e5dfd3] dark:border-[#36332e] px-5 py-3.5 hidden sm:flex flex-wrap items-center justify-between gap-2.5">
+        <div class="bg-[#f7f4ef] dark:bg-[#292723] border-t border-[#e5dfd3] dark:border-[#36332e] px-5 sm:px-7 py-3.5 hidden sm:flex flex-wrap items-center justify-between gap-2.5">
           <button id="btn-prev-q" onclick="navigateTo(examState.currentIdx - 1)"
             class="px-4 py-2.5 rounded-xl bg-[#fffdf9] dark:bg-[#1f1e1b] border border-[#d6cfc2] dark:border-[#46423a] hover:bg-[#f1ece3] dark:hover:bg-[#36332e] disabled:opacity-40 disabled:pointer-events-none text-[#1c1917] dark:text-[#f5f3ef] font-semibold text-xs sm:text-sm transition cursor-pointer">
             ← Sebelumnya
@@ -683,33 +731,6 @@
           </button>
         </div>
       </section>
-
-      <!-- Right Column: Number Matrix Panel (4 cols) -->
-      <aside id="nav-panel-aside" class="lg:col-span-4 bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] p-5 space-y-4 lg:sticky lg:top-20">
-        <div class="flex items-center justify-between border-b border-[#e5dfd3] dark:border-[#36332e] pb-3">
-          <h3 class="font-editorial font-bold text-[#1c1917] dark:text-[#f5f3ef] text-base">Navigasi Nomor Soal</h3>
-          <span id="nav-progress-badge" class="px-2.5 py-0.5 rounded-full bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] font-mono text-xs font-bold">0 / 25 Dijawab</span>
-        </div>
-
-        <!-- 5x5 Grid for 25 Questions -->
-        <div id="nav-grid-container" class="grid grid-cols-5 gap-2"></div>
-
-        <!-- Legend -->
-        <div class="pt-3 border-t border-[#e5dfd3] dark:border-[#36332e] grid grid-cols-3 gap-2 text-[11px] font-semibold text-[#57534e] dark:text-[#a8a29e]">
-          <div class="flex items-center gap-1.5">
-            <span class="w-3.5 h-3.5 rounded bg-[#0f766e] dark:bg-[#2dd4bf] inline-block shrink-0"></span>
-            <span>Dijawab</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-3.5 h-3.5 rounded bg-[#fef3c7] dark:bg-[#78350f]/60 border border-[#f59e0b] inline-block shrink-0"></span>
-            <span>Ragu</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="w-3.5 h-3.5 rounded bg-[#fffdf9] dark:bg-[#292723] border border-[#d6cfc2] dark:border-[#46423a] inline-block shrink-0"></span>
-            <span>Kosong</span>
-          </div>
-        </div>
-      </aside>
     </main>
 
     <!-- Mobile Sticky Bottom Navigation Bar (lg:hidden) -->
@@ -829,10 +850,6 @@
 
       <!-- Answer Key Review Section -->
       <div class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-          <h3 class="font-editorial font-bold text-xl text-[#1c1917] dark:text-[#f5f3ef]">Tinjauan Jawaban &amp; Kunci (No. 1 – 25)</h3>
-          <span class="text-xs font-semibold text-[#57534e] dark:text-[#a8a29e]">Disusun oleh Mohammad Fahrurrozy (@mrozy.math)</span>
-        </div>
         <div id="review-cards-container" class="space-y-4"></div>
       </div>
     </main>
@@ -883,73 +900,12 @@
     }
 
     // -------------------------------------------------------------------------
-    // 1. INLINE SVG ICON HELPERS FOR SHAPE EQUATIONS (Q3, Q18, Q23)
+    // 1. INLINE SVG ICON HELPERS
     // -------------------------------------------------------------------------
     const ICON_CIRCLE = `<svg class="inline-block w-5 h-5 align-middle mx-0.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#b91c1c"/></svg>`;
     const ICON_SQUARE = `<svg class="inline-block w-5 h-5 align-middle mx-0.5" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="2" fill="#1d4ed8"/></svg>`;
     const ICON_TRIANGLE = `<svg class="inline-block w-5 h-5 align-middle mx-0.5" viewBox="0 0 24 24"><polygon points="12,2.5 22,20.5 2,20.5" fill="#15803d"/></svg>`;
     const ICON_STAR = `<svg class="inline-block w-5 h-5 align-middle mx-0.5" viewBox="0 0 24 24"><polygon points="12,1.8 14.9,8.2 21.8,9.0 16.6,13.8 18.0,20.7 12,17.2 6.0,20.7 7.4,13.8 2.2,9.0 9.1,8.2" fill="#c2410c"/></svg>`;
-
-    // Helper to build matchstick triangle pattern for Q16
-    function buildMatchstickSVG(n, label) {
-      const unit = 38;
-      const h = 33;
-      const pad = 10;
-      const totalWidth = (n + 1) * (unit / 2) + pad * 2;
-      const totalHeight = h + pad * 2 + 18;
-
-      const pts = [];
-      for (let i = 0; i <= n + 1; i++) {
-        const x = pad + (unit / 2) * i;
-        const y = pad + (i % 2 === 1 ? 0 : h);
-        pts.push({ x, y });
-      }
-
-      let lines = '';
-      for (let i = 0; i <= n; i++) {
-        lines += `<line x1="${pts[i].x}" y1="${pts[i].y}" x2="${pts[i + 1].x}" y2="${pts[i + 1].y}" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>`;
-      }
-      for (let i = 0; i <= n - 1; i++) {
-        lines += `<line x1="${pts[i].x}" y1="${pts[i].y}" x2="${pts[i + 2].x}" y2="${pts[i + 2].y}" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>`;
-      }
-      let dots = pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="2.5" fill="#7c2d12"/>`).join('');
-
-      return `
-        <svg viewBox="0 0 ${totalWidth} ${totalHeight}" class="h-24 w-auto">
-          ${lines}
-          ${dots}
-          <text x="${totalWidth / 2}" y="${totalHeight - 3}" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">${label}</text>
-        </svg>
-      `;
-    }
-
-    // Helper to build triangular dot pattern for Q17
-    function buildTriangularDotsSVG() {
-      const configs = [
-        { n: 1, cx: 22, label: '1' },
-        { n: 2, cx: 68, label: '3' },
-        { n: 3, cx: 124, label: '6' },
-        { n: 4, cx: 192, label: '10' },
-        { n: 5, cx: 272, label: '15' }
-      ];
-      const baseY = 74;
-      const dx = 12;
-      const dy = 11;
-      let svgContent = '';
-
-      configs.forEach(cfg => {
-        for (let r = 1; r <= cfg.n; r++) {
-          for (let c = 1; c <= r; c++) {
-            const x = cfg.cx + (c - (r + 1) / 2) * dx;
-            const y = baseY - (cfg.n - r) * dy;
-            svgContent += `<circle cx="${x}" cy="${y}" r="2.8" fill="#b91c1c"/>`;
-          }
-        }
-        svgContent += `<text x="${cfg.cx}" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${cfg.label}</text>`;
-      });
-
-      return `<svg viewBox="0 0 315 106" class="w-full max-w-md h-auto bg-slate-50 rounded-2xl border border-slate-200 p-2">${svgContent}</svg>`;
-    }
 
     // -------------------------------------------------------------------------
     // 2. COMPLETE 25 QUESTIONS BANK — FISO MATH CATEGORY 4 (GRADE 5–6)
@@ -1343,7 +1299,8 @@
       examState.currentIdx = idx;
       const q = QUESTIONS[idx];
 
-      document.getElementById('q-current-number').textContent = q.num;
+      // Zero-padded editorial number (01 - 25) for printed Olympiad header
+      document.getElementById('q-current-number').textContent = String(q.num).padStart(2, '0');
 
       const stemEl = document.getElementById('q-stem-container');
       stemEl.innerHTML = q.stem;
@@ -1370,22 +1327,24 @@
         clearBtn.classList.add('hidden');
       }
 
+      // Render A, B, C, D in column-flow 2x2 grid (A & C top row, B & D bottom row on sm+)
       ['A', 'B', 'C', 'D'].forEach(letter => {
         const isSelected = chosen === letter;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.onclick = () => toggleOption(letter);
-        btn.className = `w-full text-left p-4 rounded-xl border transition flex items-center gap-3.5 cursor-pointer ${
+        btn.className = `w-full h-full text-left p-3.5 sm:p-4 rounded-xl border transition flex items-center gap-3.5 cursor-pointer ${
           isSelected
             ? 'border-[#0f766e] dark:border-[#2dd4bf] bg-[#f0fdfa] dark:bg-[#2dd4bf]/15 ring-1 ring-[#0f766e] dark:ring-[#2dd4bf]'
             : 'border-[#e5dfd3] dark:border-[#36332e] hover:border-[#0f766e]/50 dark:hover:border-[#2dd4bf]/50 hover:bg-[#f7f4ef] dark:hover:bg-[#292723] bg-[#fffdf9] dark:bg-[#1f1e1b]'
         }`;
 
+        // Circular LJK / Bubble-Sheet Indicator
         btn.innerHTML = `
-          <span class="w-9 h-9 rounded-lg flex items-center justify-center font-mono font-bold text-sm shrink-0 transition ${
+          <span class="w-9 h-9 rounded-full border-2 flex items-center justify-center font-mono font-bold text-sm shrink-0 transition ${
             isSelected
-              ? 'bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311]'
-              : 'bg-[#f1ece3] dark:bg-[#292723] text-[#1c1917] dark:text-[#f5f3ef]'
+              ? 'bg-[#0f766e] dark:bg-[#2dd4bf] border-[#0f766e] dark:border-[#2dd4bf] text-white dark:text-[#141311]'
+              : 'bg-[#fffdf9] dark:bg-[#292723] border-[#a8a29e] dark:border-[#57534e] text-[#1c1917] dark:text-[#f5f3ef]'
           }">${letter}</span>
           <div class="math-content scalable-option option-text font-medium flex-1">${q.options[letter]}</div>
         `;
@@ -1456,6 +1415,8 @@
       document.getElementById('mob-progress-text').textContent = `${answeredCount}/25`;
       document.getElementById('exam-progress-bar').style.width = `${pct}%`;
 
+      let activeBtn = null;
+
       QUESTIONS.forEach((q, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -1473,14 +1434,21 @@
           style = 'bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] border-[#115e59] dark:border-[#0d9488] font-bold';
         }
 
-        const activeRing = isCurrent ? 'ring-2 ring-offset-2 ring-[#1c1917] dark:ring-[#f5f3ef] dark:ring-offset-[#1f1e1b]' : '';
-        btn.className = `relative h-10 rounded-xl border font-mono text-xs font-semibold transition cursor-pointer ${style} ${activeRing}`;
+        const activeRing = isCurrent ? 'ring-2 ring-offset-1 ring-[#1c1917] dark:ring-[#f5f3ef] dark:ring-offset-[#1f1e1b]' : '';
+        btn.className = `relative shrink-0 w-9 h-9 sm:w-auto sm:h-9 rounded-full border font-mono text-xs font-semibold transition cursor-pointer flex items-center justify-center ${style} ${activeRing}`;
         if (isFlagged && isAnswered) {
           btn.insertAdjacentHTML('beforeend',
-            '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#0f766e] dark:bg-[#2dd4bf] border-2 border-[#fffdf9] dark:border-[#1f1e1b]"></span>');
+            '<span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#0f766e] dark:bg-[#2dd4bf] border-2 border-[#fffdf9] dark:border-[#1f1e1b]"></span>');
+        }
+        if (isCurrent) {
+          activeBtn = btn;
         }
         grid.appendChild(btn);
       });
+
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
     }
 
     function confirmFinishExam() {
@@ -1669,7 +1637,7 @@
 
           ${q.diagram ? `<div class="py-1 flex justify-center">${wrapZoomableDiagram(q.diagram, idx)}</div>` : ''}
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-2 sm:grid-flow-col gap-2.5 text-xs sm:text-sm">
             ${['A', 'B', 'C', 'D'].map(letter => {
               const isKey = q.answer === letter;
               const isUserPick = picked === letter;
@@ -1678,11 +1646,11 @@
               else if (isUserPick && !isKey) boxClass = 'review-option-wrong bg-rose-50/80 dark:bg-rose-950/35 border-rose-400 dark:border-rose-700 option-text font-semibold';
 
               return `
-                <div class="p-3 rounded-xl border ${boxClass} flex items-center gap-2">
-                  <span class="font-mono font-bold">${letter}.</span>
+                <div class="h-full p-3 rounded-xl border ${boxClass} flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full border border-current flex items-center justify-center font-mono font-bold text-xs shrink-0">${letter}</span>
                   <div class="math-content option-text flex-1">${q.options[letter]}</div>
-                  ${isKey ? '<span class="px-1.5 py-0.5 rounded bg-[#047857] text-white text-[10px] font-bold uppercase">Kunci</span>' : ''}
-                  ${isUserPick && !isKey ? '<span class="px-1.5 py-0.5 rounded bg-[#be123c] text-white text-[10px] font-bold uppercase">Pilihanmu</span>' : ''}
+                  ${isKey ? '<span class="px-1.5 py-0.5 rounded bg-[#047857] text-white text-[10px] font-bold uppercase shrink-0">Kunci</span>' : ''}
+                  ${isUserPick && !isKey ? '<span class="px-1.5 py-0.5 rounded bg-[#be123c] text-white text-[10px] font-bold uppercase shrink-0">Pilihanmu</span>' : ''}
                 </div>
               `;
             }).join('')}
