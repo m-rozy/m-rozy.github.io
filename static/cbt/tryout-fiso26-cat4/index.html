@@ -747,7 +747,7 @@
       <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <span class="px-2.5 py-1 rounded-lg bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] font-mono font-bold text-xs shrink-0">HASIL</span>
-          <span class="font-bold text-xs sm:text-sm truncate">Hasil &amp; Kunci Jawaban Tryout FISO Cat. 3</span>
+          <span class="font-bold text-xs sm:text-sm truncate">Hasil &amp; Kunci Jawaban Tryout FISO Cat. 4</span>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" onclick="toggleTheme()" aria-label="Ganti tema gelap atau terang"
@@ -819,7 +819,7 @@
         <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#e5dfd3] dark:border-[#36332e] pb-4">
           <div>
             <h3 class="font-editorial text-xl font-bold text-[#1c1917] dark:text-[#f5f3ef]">Rincian Akurasi per Topik</h3>
-            <p class="text-xs text-[#57534e] dark:text-[#a8a29e] mt-0.5">Pemetaan ketepatan jawaban berdasarkan 5 cabang materi olimpiade pada tryout ini</p>
+            <p class="text-xs text-[#57534e] dark:text-[#a8a29e] mt-0.5">Pemetaan ketepatan jawaban berdasarkan 7 cabang materi olimpiade pada tryout ini</p>
           </div>
           <div id="topic-highlights-badges" class="flex flex-wrap gap-2"></div>
         </div>
@@ -1535,7 +1535,7 @@
       let wrong = 0;
       let blank = 0;
 
-      const topicOrder = ['Aritmetika', 'Aljabar', 'Geometri', 'Teori Bilangan', 'Kombinatorika'];
+      const topicOrder = ['Aritmetika', 'Soal Cerita', 'Aljabar', 'Geometri', 'Teori Bilangan', 'Kombinatorika & Peluang', 'Pola & Deret'];
       const topicStats = {};
       topicOrder.forEach(t => {
         topicStats[t] = { topic: t, total: 0, correct: 0, wrong: 0, blank: 0 };
@@ -1701,7 +1701,7 @@
         .replace(/[^a-zA-Z0-9_-]+/g, '_')
         .replace(/^_+|_+$/g, '') || 'Peserta';
 
-      document.title = `Hasil_Tryout_FISO_Cat3_${cleanStudentName}_2026`;
+      document.title = `Hasil_Tryout_FISO_Cat4_${cleanStudentName}_2026`;
       showToast("Pilih 'Simpan sebagai PDF' (Save as PDF) pada jendela cetak untuk mengunduh file PDF.", 'info');
 
       setTimeout(() => {
