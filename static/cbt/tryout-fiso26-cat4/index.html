@@ -1367,7 +1367,13 @@
 
     function navigateTo(idx) {
       goToQuestion(idx);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const qCard = document.getElementById('q-current-number')?.closest('section');
+      const header = document.querySelector('#exam-screen header');
+      if (qCard) {
+        const headerHeight = header ? header.offsetHeight : 0;
+        const targetY = qCard.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+      }
     }
 
     function toggleOption(letter) {
