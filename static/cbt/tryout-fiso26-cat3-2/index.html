@@ -544,7 +544,7 @@
   <!-- ===================================================================== -->
   <div id="exam-screen" class="hidden flex-1 flex flex-col pb-20 lg:pb-0">
     <header class="bg-[#1c1917] dark:bg-[#0f0e0c] text-[#fffdf9] sticky top-0 z-30 shadow-xs border-b border-stone-800">
-      <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="max-w-4xl lg:max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <span class="px-2.5 py-1.5 rounded-lg bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] font-mono font-bold text-xs tracking-wider shrink-0">CBT</span>
           <div class="min-w-0">
@@ -585,16 +585,16 @@
       </div>
     </header>
 
-    <main class="max-w-4xl w-full mx-auto px-4 py-4 sm:py-6 flex-1 flex flex-col gap-4 sm:gap-5">
-      <!-- Top Horizontal Number Navigation Ribbon -->
-      <section id="nav-panel-aside" aria-label="Pita navigasi nomor soal" class="bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] px-4 py-3.5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
+    <main class="max-w-4xl lg:max-w-6xl w-full mx-auto px-4 py-4 sm:py-6 flex-1 flex flex-col gap-4 sm:gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start lg:gap-6">
+      <!-- Number Navigation: Top Ribbon (HP / Tablet Portrait) | Sticky Right Sidebar (Tablet Landscape / Laptop) -->
+      <aside id="nav-panel-aside" aria-label="Navigasi nomor soal" class="lg:order-2 lg:sticky lg:top-[5.25rem] bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] px-4 py-3.5 lg:p-5 space-y-3 lg:space-y-4">
+        <div class="flex flex-wrap lg:flex-col lg:items-stretch items-center justify-between gap-2 lg:gap-3">
+          <div class="flex items-center justify-between gap-2.5">
             <span class="font-editorial font-bold text-[#1c1917] dark:text-[#f5f3ef] text-sm sm:text-base">Lembar Nomor Soal</span>
-            <span id="nav-progress-badge" class="px-2.5 py-0.5 rounded-full bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] font-mono text-[11px] font-bold">0 / 25 Dijawab</span>
+            <span id="nav-progress-badge" class="px-2.5 py-0.5 rounded-full bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] font-mono text-[11px] font-bold shrink-0">0 / 25 Dijawab</span>
           </div>
 
-          <div class="flex items-center gap-3 text-[11px] font-semibold text-[#57534e] dark:text-[#a8a29e]">
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-[#57534e] dark:text-[#a8a29e]">
             <div class="flex items-center gap-1.5">
               <span class="w-3 h-3 rounded-full bg-[#0f766e] dark:bg-[#2dd4bf] inline-block shrink-0"></span>
               <span>Dijawab</span>
@@ -610,12 +610,18 @@
           </div>
         </div>
 
-        <!-- Mobile: 1-row swipeable strip | Desktop (sm+): 2-row 13-col grid -->
-        <div id="nav-grid-container" class="ribbon-scroll flex sm:grid sm:grid-cols-13 gap-1.5 overflow-x-auto py-2 px-2"></div>
-      </section>
+        <!-- Mobile: 1-row swipeable strip | Tablet Portrait: 2x13 | Tablet Landscape & Laptop (lg+): 5x5 sidebar grid -->
+        <div id="nav-grid-container" class="ribbon-scroll flex sm:grid sm:grid-cols-13 lg:grid-cols-5 gap-1.5 lg:gap-2 overflow-x-auto lg:overflow-visible py-2 px-2 lg:p-0.5"></div>
 
-      <!-- Full-Width Olympiad Question Sheet Card -->
-      <section class="bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] overflow-hidden flex flex-col">
+        <div class="hidden lg:block pt-3 border-t border-[#e5dfd3] dark:border-[#36332e]">
+          <button type="button" onclick="confirmFinishExam()" class="w-full py-2.5 px-4 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white text-xs font-bold transition cursor-pointer">
+            Selesai &amp; Kumpulkan
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Olympiad Question Sheet Card (Left Column on Tablet Landscape & Laptop) -->
+      <section class="lg:order-1 min-w-0 bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] overflow-hidden flex flex-col">
         <!-- Kop Naskah Ujian -->
         <div class="bg-[#f7f4ef] dark:bg-[#292723] border-b-4 border-double border-[#d6cfc2] dark:border-[#46423a] px-4 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-baseline gap-2.5 flex-wrap">
@@ -1846,7 +1852,7 @@
         grid.appendChild(btn);
       });
 
-      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+      if (window.innerWidth < 1024 && activeBtn && typeof activeBtn.scrollIntoView === 'function') {
         activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
     }
