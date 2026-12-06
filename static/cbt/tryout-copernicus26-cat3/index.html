@@ -418,7 +418,7 @@
           <span class="px-2.5 py-1 rounded-lg bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] font-mono font-bold text-xs tracking-wider shrink-0">CBT</span>
           <div class="min-w-0">
             <div class="font-bold text-xs sm:text-sm tracking-wide uppercase truncate">TRYOUT COPERNICUS MATHEMATICS OLYMPIAD — CATEGORY III</div>
-            <div class="text-[11px] text-stone-300 truncate">Grades 7–8 • English Paper • Disusun oleh Mohammad Fahrurrozy</div>
+            <div class="text-[11px] text-stone-300 truncate">Grades 7–8 • EN / ID Switch • Disusun oleh Mohammad Fahrurrozy</div>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -450,7 +450,7 @@
 
           <div class="relative z-10 space-y-3">
             <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] text-[11px] font-bold uppercase tracking-wider">
-              Category III (Grades 7–8) • English Paper
+              Category III (Grades 7–8) • EN / ID Switch
             </span>
 
             <h1 class="font-editorial text-2xl sm:text-4xl font-bold text-[#1c1917] dark:text-[#f5f3ef] leading-tight tracking-tight">
@@ -507,7 +507,7 @@
             <div class="space-y-2.5 border-t border-[#e5dfd3] dark:border-[#36332e] pt-4">
               <h2 class="font-editorial font-bold text-lg text-[#1c1917] dark:text-[#f5f3ef]">Petunjuk &amp; Sistem Penilaian Copernicus:</h2>
               <ul class="space-y-2 text-xs sm:text-sm text-[#57534e] dark:text-[#a8a29e] list-disc pl-5 leading-relaxed">
-                <li>Total soal terdiri dari <strong class="text-[#1c1917] dark:text-[#f5f3ef]">20 soal Pilihan Ganda (A–D)</strong> berbahasa Inggris dengan durasi pengerjaan <strong class="text-[#1c1917] dark:text-[#f5f3ef]">75 menit</strong> (skor maksimal <strong class="text-[#1c1917] dark:text-[#f5f3ef]">100</strong>).</li>
+                <li>Total soal terdiri dari <strong class="text-[#1c1917] dark:text-[#f5f3ef]">20 soal Pilihan Ganda (A–D)</strong> dengan durasi pengerjaan <strong class="text-[#1c1917] dark:text-[#f5f3ef]">75 menit</strong> (skor maksimal <strong class="text-[#1c1917] dark:text-[#f5f3ef]">100</strong>). Tersedia tombol switch bahasa <strong class="text-[#1c1917] dark:text-[#f5f3ef]">EN / ID</strong> di setiap soal.</li>
                 <li><strong class="text-[#1c1917] dark:text-[#f5f3ef]">Bobot Skor Bertingkat:</strong>
                   <div class="mt-1.5 grid grid-cols-3 gap-1.5 text-[11px] font-mono">
                     <span class="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-[#047857] dark:text-[#34d399] font-bold text-center">No. 1–5: +4</span>
@@ -646,7 +646,19 @@
             </span>
           </div>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <!-- Question Language Switch (EN | ID) -->
+            <div class="inline-flex items-center rounded-lg border border-[#e5dfd3] dark:border-[#46423a] bg-[#fffdf9] dark:bg-[#1f1e1b] overflow-hidden" role="group" aria-label="Bahasa soal">
+              <button type="button" onclick="setQuestionLang('en')" data-lang-btn="en" title="Tampilkan soal dalam bahasa Inggris"
+                class="lang-toggle-btn px-2.5 py-1 text-xs font-mono font-bold transition cursor-pointer">
+                EN
+              </button>
+              <button type="button" onclick="setQuestionLang('id')" data-lang-btn="id" title="Tampilkan soal dalam bahasa Indonesia"
+                class="lang-toggle-btn px-2.5 py-1 text-xs font-mono font-bold border-l border-[#e5dfd3] dark:border-[#46423a] transition cursor-pointer">
+                ID
+              </button>
+            </div>
+
             <!-- Font Size Controls (A- / A+) -->
             <div class="inline-flex items-center rounded-lg border border-[#e5dfd3] dark:border-[#46423a] bg-[#fffdf9] dark:bg-[#1f1e1b] overflow-hidden" role="group" aria-label="Ukuran huruf soal">
               <button type="button" id="btn-font-dec" onclick="changeQuestionFontScale(-1)" title="Perkecil ukuran huruf"
@@ -825,7 +837,19 @@
 
       <!-- Answer Key Review Section -->
       <div class="space-y-4">
-        <h3 class="font-editorial text-xl font-bold text-[#1c1917] dark:text-[#f5f3ef]">Kunci Jawaban</h3>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-editorial text-xl font-bold text-[#1c1917] dark:text-[#f5f3ef]">Kunci Jawaban</h3>
+          <div class="no-print inline-flex items-center rounded-lg border border-[#d6cfc2] dark:border-[#46423a] bg-[#fffdf9] dark:bg-[#1f1e1b] overflow-hidden" role="group" aria-label="Bahasa soal review">
+            <button type="button" onclick="setQuestionLang('en')" data-lang-btn="en"
+              class="lang-toggle-btn px-3 py-1 text-xs font-mono font-bold transition cursor-pointer">
+              EN
+            </button>
+            <button type="button" onclick="setQuestionLang('id')" data-lang-btn="id"
+              class="lang-toggle-btn px-3 py-1 text-xs font-mono font-bold border-l border-[#d6cfc2] dark:border-[#46423a] transition cursor-pointer">
+              ID
+            </button>
+          </div>
+        </div>
         <div id="review-cards-container" class="space-y-4"></div>
       </div>
     </main>
@@ -1093,6 +1117,7 @@
         difficulty: 'Easy',
         points: 4,
         stem: '<p>In an intergalactic research academy, every cadet specializes in exactly one science track. One-fourth of the cadets study Astrophysics, two-fifths study Robotics, and the remaining $28$ cadets study Astrobiology. How many cadets are in the academy in total?</p>',
+        stemId: '<p>Di sebuah akademi riset antargalaksi, setiap taruna memilih tepat satu bidang sains. Seperempat dari seluruh taruna mempelajari Astrofisika, dua perlima mempelajari Robotika, dan sisanya sebanyak $28$ taruna mempelajari Astrobiologi. Berapa total jumlah taruna di akademi tersebut?</p>',
         diagram: null,
         options: { A: '$60$', B: '$75$', C: '$80$', D: '$100$' },
         answer: 'C'
@@ -1103,6 +1128,7 @@
         difficulty: 'Easy',
         points: 4,
         stem: '<p>Alex divides a rectangular solar deck into four triangular zones by connecting an interior control point $P$ to all four corners of the rectangle. The areas of the top, right, and bottom triangular zones are $19\\text{ m}^2$, $26\\text{ m}^2$, and $31\\text{ m}^2$, respectively, as shown in the figure. What is the area of the left triangular zone (marked with a question mark)?</p>',
+        stemId: '<p>Alex membagi sebuah dek surya berbentuk persegi panjang menjadi empat zona segitiga dengan menghubungkan satu titik kontrol $P$ di dalam persegi panjang ke keempat titik sudutnya. Luas zona segitiga bagian atas, kanan, dan bawah berturut-turut adalah $19\\text{ m}^2$, $26\\text{ m}^2$, dan $31\\text{ m}^2$, seperti pada gambar. Berapakah luas zona segitiga bagian kiri (yang bertanda tanya)?</p>',
         diagram: SVG_Q2_RECT_TRIANGLES,
         options: { A: '$22\\text{ m}^2$', B: '$24\\text{ m}^2$', C: '$28\\text{ m}^2$', D: '$34\\text{ m}^2$' },
         answer: 'B'
@@ -1113,6 +1139,7 @@
         difficulty: 'Easy',
         points: 4,
         stem: '<p>Which of the following polynomials is a multiple of $(x + 1)$?</p>',
+        stemId: '<p>Polinomial manakah di antara berikut ini yang merupakan kelipatan dari $(x + 1)$?</p>',
         diagram: null,
         options: {
           A: '$2x^{2026} - 3x^5 + 4x^2 - 7$',
@@ -1128,6 +1155,7 @@
         difficulty: 'Easy',
         points: 4,
         stem: '<p>Alex places two identical rectangular alloy plates, each measuring $10\\text{ cm}$ long and $4\\text{ cm}$ wide, on a workbench. He places the first plate horizontally and the second plate vertically on top of it so that their exact center points coincide, forming a symmetrical cross. What is the total outer perimeter of this composite figure?</p>',
+        stemId: '<p>Alex meletakkan dua pelat logam berbentuk persegi panjang yang identik, masing-masing berukuran panjang $10\\text{ cm}$ dan lebar $4\\text{ cm}$, di atas meja kerja. Ia meletakkan pelat pertama secara mendatar dan pelat kedua secara tegak tepat di atasnya sehingga titik pusat keduanya berimpit membentuk tanda silang simetris. Berapakah keliling terluar dari bangun gabungan tersebut?</p>',
         diagram: SVG_Q4_CROSS,
         options: { A: '$40\\text{ cm}$', B: '$36\\text{ cm}$', C: '$44\\text{ cm}$', D: '$56\\text{ cm}$' },
         answer: 'A'
@@ -1138,6 +1166,7 @@
         difficulty: 'Easy',
         points: 4,
         stem: '<p>How many subsets of the set $\\{S, T, A, R, I, O\\}$ contain at least one vowel? (The vowels in this set are $A$, $I$, and $O$.)</p>',
+        stemId: '<p>Berapa banyak himpunan bagian dari himpunan $\\{S, T, A, R, I, O\\}$ yang memuat sedikitnya satu huruf vokal? (Huruf vokal pada himpunan ini adalah $A$, $I$, dan $O$.)</p>',
         diagram: null,
         options: { A: '$48$', B: '$54$', C: '$56$', D: '$60$' },
         answer: 'C'
@@ -1150,6 +1179,7 @@
         difficulty: 'Medium',
         points: 5,
         stem: '<p>To balance his starship&rsquo;s dual thrusters, Alex evaluates two quantities:</p><p>$$P = \\dfrac{2026^3 + 8}{2026^2 - 4052 + 4} \\qquad \\text{and} \\qquad Q = \\dfrac{2026^3 - 8}{2026^2 + 4052 + 4}.$$</p><p>What is the exact value of $P - Q$?</p>',
+        stemId: '<p>Untuk menyeimbangkan pendorong ganda pesawat luar angkasanya, Alex menghitung dua nilai berikut:</p><p>$$P = \\dfrac{2026^3 + 8}{2026^2 - 4052 + 4} \\qquad \\text{dan} \\qquad Q = \\dfrac{2026^3 - 8}{2026^2 + 4052 + 4}.$$</p><p>Berapakah nilai tepat dari $P - Q$?</p>',
         diagram: null,
         options: { A: '$2$', B: '$4$', C: '$8$', D: '$2026$' },
         answer: 'B'
@@ -1160,6 +1190,7 @@
         difficulty: 'Medium',
         points: 5,
         stem: '<p>Alex has $6$ special navigation cards showing the letters <strong>P, L, A, N, E, T</strong>. He shuffles the cards randomly and places them face up in a straight row. What is the probability that the two vowel cards (<strong>A</strong> and <strong>E</strong>) are placed directly next to each other?</p>',
+        stemId: '<p>Alex memiliki $6$ kartu navigasi khusus bertuliskan huruf <strong>P, L, A, N, E, T</strong>. Ia mengocok kartu-kartu tersebut secara acak lalu meletakkannya terbuka dalam satu baris lurus. Berapakah peluang kedua kartu huruf vokal (<strong>A</strong> dan <strong>E</strong>) terletak tepat bersebelahan?</p>',
         diagram: SVG_Q7_CARDS,
         options: { A: '$\\dfrac{1}{3}$', B: '$\\dfrac{1}{6}$', C: '$\\dfrac{2}{5}$', D: '$\\dfrac{1}{2}$' },
         answer: 'A'
@@ -1170,6 +1201,7 @@
         difficulty: 'Medium',
         points: 5,
         stem: '<p>Let $m$ and $n$ be real numbers such that</p><p>$$3^{m + 2n} = 27^3 \\qquad \\text{and} \\qquad 2^{2m - 1} \\cdot 4^n = 2^{13}.$$</p><p>Determine the value of $m - n$.</p>',
+        stemId: '<p>Misalkan $m$ dan $n$ adalah bilangan real yang memenuhi</p><p>$$3^{m + 2n} = 27^3 \\qquad \\text{dan} \\qquad 2^{2m - 1} \\cdot 4^n = 2^{13}.$$</p><p>Tentukan nilai dari $m - n$.</p>',
         diagram: null,
         options: { A: '$1$', B: '$2$', C: '$3$', D: '$5$' },
         answer: 'C'
@@ -1180,8 +1212,10 @@
         difficulty: 'Medium',
         points: 5,
         stem: '<p>Alex is designing a flat heat shield using regular polygonal tiles that fit together around a single vertex without any gaps or overlaps. He places an equilateral triangle and a regular octagon sharing that vertex. To complete the full $360^\\circ$ around the vertex, he fits a third regular polygonal tile into the remaining gap. How many sides must this third tile have?</p>',
+        stemId: '<p>Alex sedang merancang perisai panas datar menggunakan ubin poligon beraturan yang saling bertemu di satu titik sudut tanpa celah dan tanpa tumpang tindih. Ia menempatkan sebuah segitiga sama sisi dan sebuah segidelapan beraturan pada titik sudut tersebut. Untuk melengkapi sudut penuh $360^\\circ$ di sekitar titik sudut itu, ia memasang ubin poligon beraturan ketiga pada celah yang tersisa. Berapa banyak sisi yang harus dimiliki ubin ketiga tersebut?</p>',
         diagram: SVG_Q9_TILING,
         options: { A: '$12$ sides', B: '$18$ sides', C: '$20$ sides', D: '$24$ sides' },
+        optionsId: { A: '$12$ sisi', B: '$18$ sisi', C: '$20$ sisi', D: '$24$ sisi' },
         answer: 'D'
       },
       {
@@ -1190,6 +1224,7 @@
         difficulty: 'Medium',
         points: 5,
         stem: '<p>What is the sum of all positive divisors of the number $2^4 \\times 3^2 \\times 7$?</p>',
+        stemId: '<p>Berapakah jumlah seluruh pembagi (faktor) positif dari bilangan $2^4 \\times 3^2 \\times 7$?</p>',
         diagram: null,
         options: { A: '$3024$', B: '$3124$', C: '$3224$', D: '$3324$' },
         answer: 'C'
@@ -1200,6 +1235,7 @@
         difficulty: 'Medium',
         points: 5,
         stem: '<p>Alex designs a new solar sail on a square dot grid where the distance between any two adjacent dots is exactly $1\\text{ cm}$ horizontally and vertically. He connects four dots on the grid to form the shaded quadrilateral shown below. What is the exact area of this solar sail?</p>',
+        stemId: '<p>Alex merancang layar surya baru pada grid titik persegi di mana jarak antara dua titik yang berdekatan tepat $1\\text{ cm}$ secara mendatar maupun tegak. Ia menghubungkan empat titik pada grid sehingga membentuk segiempat yang diarsir seperti pada gambar. Berapakah luas tepat dari layar surya tersebut?</p>',
         diagram: SVG_Q11_GRID_AREA,
         options: { A: '$10\\text{ cm}^2$', B: '$12\\text{ cm}^2$', C: '$13\\text{ cm}^2$', D: '$14\\text{ cm}^2$' },
         answer: 'B'
@@ -1210,6 +1246,7 @@
         difficulty: 'Medium',
         points: 5,
         stem: '<p>Alex writes one or more positive integers whose sum equals $8$. Writing the same numbers in a different order counts as a different way (for example, $1 + 3 + 4$ and $4 + 3 + 1$ are considered different). In how many different ways can Alex do this?</p>',
+        stemId: '<p>Alex menuliskan satu atau lebih bilangan bulat positif yang jumlahnya sama dengan $8$. Menulis bilangan yang sama dengan urutan berbeda dihitung sebagai cara yang berbeda (misalnya, $1 + 3 + 4$ dan $4 + 3 + 1$ dianggap berbeda). Ada berapa banyak cara Alex dapat melakukannya?</p>',
         diagram: null,
         options: { A: '$64$', B: '$96$', C: '$120$', D: '$128$' },
         answer: 'D'
@@ -1220,6 +1257,7 @@
         difficulty: 'Medium',
         points: 5,
         stem: '<p>While plotting a safe path through an asteroid belt, Alex&rsquo;s lateral coordinate $x$ must satisfy the absolute value inequality:</p><p>$$4 \\le |2x - 3| \\le 12.$$</p><p>If the navigation computer only accepts integer values of $x$, how many valid integer coordinates are available?</p>',
+        stemId: '<p>Saat memetakan jalur aman melewati sabuk asteroid, koordinat lateral $x$ pesawat Alex harus memenuhi pertidaksamaan nilai mutlak:</p><p>$$4 \\le |2x - 3| \\le 12.$$</p><p>Jika komputer navigasi hanya menerima nilai bilangan bulat untuk $x$, berapa banyak koordinat bilangan bulat yang memenuhi?</p>',
         diagram: null,
         options: { A: '$6$', B: '$8$', C: '$9$', D: '$10$' },
         answer: 'B'
@@ -1230,6 +1268,7 @@
         difficulty: 'Medium',
         points: 5,
         stem: '<p>Alex needs to transmit a data packet across a $4 \\times 3$ network grid from Start node $S$ (bottom-left) to Receiver node $R$ (top-right). The packet can only move <strong>Right</strong> and <strong>Up</strong> along the grid lines. However, a cosmic anomaly blocks node $C$, so the packet cannot pass through $C$. How many different safe paths can the packet take from $S$ to $R$?</p>',
+        stemId: '<p>Alex perlu mengirim paket data melewati jaringan grid $4 \\times 3$ dari titik awal $S$ (kiri bawah) menuju titik penerima $R$ (kanan atas). Paket hanya dapat bergerak ke <strong>Kanan</strong> dan ke <strong>Atas</strong> sepanjang garis grid. Namun, terdapat anomali kosmik yang memblokir titik $C$ sehingga paket tidak boleh melewati $C$. Berapa banyak jalur aman berbeda yang dapat ditempuh dari $S$ ke $R$?</p>',
         diagram: SVG_Q14_LATTICE,
         options: { A: '$17$', B: '$18$', C: '$21$', D: '$35$' },
         answer: 'A'
@@ -1240,6 +1279,7 @@
         difficulty: 'Medium',
         points: 5,
         stem: '<p>How many different regular polygons with integer side lengths have a perimeter equal to $180$?</p>',
+        stemId: '<p>Ada berapa banyak poligon beraturan berbeda dengan panjang sisi bilangan bulat yang memiliki keliling sama dengan $180$?</p>',
         diagram: null,
         options: { A: '$10$', B: '$12$', C: '$14$', D: '$16$' },
         answer: 'D'
@@ -1252,6 +1292,7 @@
         difficulty: 'Hard',
         points: 6,
         stem: '<p>To stabilize his lunar probe, Alex adjusts two real-valued parameters $x$ and $y$. The probe&rsquo;s instability score is modeled by:</p><p>$$E(x, y) = 3(x - 1)^2 + 5(y + 2)^2 - (x - 5)^2.$$</p><p>If $x$ and $y$ are real numbers, what is the <strong>least possible value</strong> of $E(x, y)$?</p>',
+        stemId: '<p>Untuk menstabilkan wahana bulannya, Alex mengatur dua parameter real $x$ dan $y$. Skor ketidakstabilan wahana dimodelkan oleh:</p><p>$$E(x, y) = 3(x - 1)^2 + 5(y + 2)^2 - (x - 5)^2.$$</p><p>Jika $x$ dan $y$ adalah bilangan real, berapakah <strong>nilai terkecil yang mungkin</strong> dari $E(x, y)$?</p>',
         diagram: null,
         options: { A: '$-28$', B: '$-24$', C: '$-22$', D: '$-16$' },
         answer: 'B'
@@ -1262,6 +1303,7 @@
         difficulty: 'Hard',
         points: 6,
         stem: '<p>Find the remainder when the $2026$-digit number formed by repeating the digit $5$:</p><p>$$\\underbrace{555\\ldots 555}_{2026\\text{ digits}}$$</p><p>is divided by $13$.</p>',
+        stemId: '<p>Tentukan sisa pembagian ketika bilangan $2026$ digit yang dibentuk dari pengulangan angka $5$ berikut:</p><p>$$\\underbrace{555\\ldots 555}_{2026\\text{ digit}}$$</p><p>dibagi oleh $13$.</p>',
         diagram: null,
         options: { A: '$4$', B: '$6$', C: '$8$', D: '$9$' },
         answer: 'A'
@@ -1272,6 +1314,7 @@
         difficulty: 'Hard',
         points: 6,
         stem: '<p>On Alex&rsquo;s Cartesian star map, Warp Portal $A$ is at $(2, 1)$ and Warp Portal $B$ is at $(10, 7)$. A galactic highway runs along the perpendicular bisector of segment $AB$. A refueling station lies on this highway at a distance of exactly $10$ units from the midpoint $M$ of $AB$, and its $y$-coordinate is greater than $7$. What are the exact coordinates of the refueling station?</p>',
+        stemId: '<p>Pada peta bintang Kartesius milik Alex, Portal Warp $A$ berada di $(2, 1)$ dan Portal Warp $B$ berada di $(10, 7)$. Jalur utama galaksi dibangun tepat di sepanjang garis sumbu (garis tegak lurus melalui titik tengah) segmen $AB$. Sebuah stasiun pengisian bahan bakar berada pada jalur ini dengan jarak tepat $10$ satuan dari titik tengah $M$ segmen $AB$, dan koordinat $y$-nya lebih besar dari $7$. Berapakah koordinat tepat stasiun tersebut?</p>',
         diagram: SVG_Q18_COORDINATE,
         options: { A: '$(12, -4)$', B: '$(2, 10)$', C: '$(0, 12)$', D: '$(-2, 10)$' },
         answer: 'C'
@@ -1282,6 +1325,7 @@
         difficulty: 'Hard',
         points: 6,
         stem: '<p>Alex&rsquo;s lunar observatory has $7$ satellite dishes arranged in a circle (regular heptagon), numbered $1$ through $7$. Each dish can be turned <strong>ON</strong> or <strong>OFF</strong>. To avoid a power overload, no two adjacent dishes may be turned <strong>ON</strong> at the same time, and they cannot all be <strong>OFF</strong>. In how many different valid ways can the observatory be activated?</p>',
+        stemId: '<p>Observatorium bulan milik Alex memiliki $7$ antena satelit yang tersusun melingkar (segitujuh beraturan), bernomor $1$ sampai $7$. Setiap antena dapat diatur <strong>NYALA</strong> atau <strong>MATI</strong>. Untuk menghindari kelebihan daya, tidak boleh ada dua antena yang bersebelahan menyala bersamaan, dan tidak boleh semuanya mati. Ada berapa banyak cara berbeda yang sah untuk mengaktifkan observatorium tersebut?</p>',
         diagram: SVG_Q19_HEPTAGON,
         options: { A: '$21$', B: '$26$', C: '$27$', D: '$28$' },
         answer: 'D'
@@ -1292,6 +1336,7 @@
         difficulty: 'Hard',
         points: 6,
         stem: '<p>Alex has the six digits $1, 2, 4, 5, 7, 8$. He must use each digit <strong>exactly once</strong> to build two three-digit numbers. What is the smallest possible positive difference between the two three-digit numbers?</p>',
+        stemId: '<p>Alex memiliki enam angka $1, 2, 4, 5, 7, 8$. Ia harus menggunakan setiap angka <strong>tepat satu kali</strong> untuk membentuk dua bilangan tiga digit. Berapakah selisih positif terkecil yang mungkin antara kedua bilangan tiga digit tersebut?</p>',
         diagram: null,
         options: { A: '$25$', B: '$35$', C: '$47$', D: '$58$' },
         answer: 'A'
@@ -1305,6 +1350,53 @@
       'Combinatorics & Logic',
       'Number Theory'
     ];
+
+    // -------------------------------------------------------------------------
+    // QUESTION LANGUAGE SWITCH (EN | ID)
+    // -------------------------------------------------------------------------
+    const LANG_STORAGE_KEY = 'copernicus26_cbt_lang';
+    let questionLang = 'en';
+    try {
+      const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+      if (savedLang === 'id' || savedLang === 'en') questionLang = savedLang;
+    } catch (e) {}
+
+    function getQuestionStem(q) {
+      return questionLang === 'id' && q.stemId ? q.stemId : q.stem;
+    }
+
+    function getQuestionOptions(q) {
+      return questionLang === 'id' && q.optionsId ? q.optionsId : q.options;
+    }
+
+    function syncLangButtons() {
+      document.querySelectorAll('.lang-toggle-btn').forEach(btn => {
+        const active = btn.dataset.langBtn === questionLang;
+        btn.classList.toggle('bg-[#0f766e]', active);
+        btn.classList.toggle('dark:bg-[#2dd4bf]', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('dark:text-[#141311]', active);
+        btn.classList.toggle('text-[#57534e]', !active);
+        btn.classList.toggle('dark:text-[#a8a29e]', !active);
+        btn.classList.toggle('hover:bg-[#f1ece3]', !active);
+        btn.classList.toggle('dark:hover:bg-[#36332e]', !active);
+      });
+    }
+
+    function setQuestionLang(lang) {
+      if (lang !== 'en' && lang !== 'id') return;
+      questionLang = lang;
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
+      syncLangButtons();
+
+      const examVisible = !document.getElementById('exam-screen').classList.contains('hidden');
+      const resultVisible = !document.getElementById('result-screen').classList.contains('hidden');
+      if (examVisible) {
+        goToQuestion(examState.currentIdx);
+      } else if (resultVisible) {
+        renderReviewList();
+      }
+    }
 
     // -------------------------------------------------------------------------
     // ACCESSIBILITY FONT SCALE CONTROLS (A- / A+)
@@ -1493,6 +1585,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       syncThemeButtons();
+      syncLangButtons();
       const saved = loadProgress();
       if (!saved || !saved.studentName) return;
       const answered = Object.keys(saved.answers || {}).length;
@@ -1643,7 +1736,7 @@
       tierBadge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border ${getTierBadgeClass(q.difficulty)}`;
 
       const stemEl = document.getElementById('q-stem-container');
-      stemEl.innerHTML = q.stem;
+      stemEl.innerHTML = getQuestionStem(q);
       renderKaTeX(stemEl);
 
       const diagEl = document.getElementById('q-diagram-container');
@@ -1662,6 +1755,7 @@
 
       document.getElementById('btn-clear-answer').classList.toggle('hidden', !chosen);
 
+      const optsData = getQuestionOptions(q);
       OPTION_KEYS.forEach((letter) => {
         const isSelected = chosen === letter;
         const btn = document.createElement('button');
@@ -1677,7 +1771,7 @@
 
         btn.innerHTML = `
           <span class="${badgeClass}">${letter}</span>
-          <span class="math-content option-text scalable-option font-medium flex-1">${q.options[letter]}</span>
+          <span class="math-content option-text scalable-option font-medium flex-1">${optsData[letter]}</span>
         `;
         optsEl.appendChild(btn);
       });
@@ -1981,6 +2075,7 @@
           cardBorder = 'border-rose-300 dark:border-rose-800/70';
         }
 
+        const optsData = getQuestionOptions(q);
         const optionsHtml = OPTION_KEYS.map(letter => {
           const isKey = letter === q.answer;
           const isPickedWrong = letter === picked && !isKey;
@@ -2000,7 +2095,7 @@
           return `
             <div class="px-3.5 py-2.5 rounded-xl border ${optClass} flex items-center gap-2.5 text-xs sm:text-sm option-text">
               <span class="font-mono font-bold shrink-0">${letter}.</span>
-              <span class="math-content flex-1">${q.options[letter]}</span>
+              <span class="math-content flex-1">${optsData[letter]}</span>
               ${tag}
             </div>
           `;
@@ -2019,7 +2114,7 @@
             ${statusBadge}
           </div>
 
-          <div class="math-content review-stem text-sm sm:text-base">${q.stem}</div>
+          <div class="math-content review-stem text-sm sm:text-base">${getQuestionStem(q)}</div>
 
           ${q.diagram ? `<div class="py-1 flex justify-center">${wrapZoomableDiagram(q.diagram, idx)}</div>` : ''}
 
