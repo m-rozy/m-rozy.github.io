@@ -62,11 +62,8 @@
       --accent-hover: #115e59;
       --accent-tint: #f0fdfa;
       --accent-border: #99f6e4;
-      --grid-major: rgba(15, 118, 110, 0.065);
-      --grid-minor: rgba(15, 118, 110, 0.03);
       --watermark-color: rgba(15, 118, 110, 0.065);
-      --stem-en-color: #000000;
-      --stem-id-color: #000000;
+      --stem-color: #000000;
       --option-text-color: #000000;
     }
 
@@ -83,11 +80,8 @@
       --accent-hover: #0d9488;
       --accent-tint: rgba(45, 212, 191, 0.12);
       --accent-border: rgba(45, 212, 191, 0.35);
-      --grid-major: rgba(45, 212, 191, 0.07);
-      --grid-minor: rgba(45, 212, 191, 0.03);
       --watermark-color: rgba(45, 212, 191, 0.07);
-      --stem-en-color: #ffffff;
-      --stem-id-color: #fafafa;
+      --stem-color: #fafafa;
       --option-text-color: #fafafa;
     }
 
@@ -109,13 +103,12 @@
     .math-content {
       word-wrap: break-word;
       overflow-wrap: break-word;
-      line-height: 1.7;
+      line-height: 1.72;
     }
 
-    /* High-Contrast Stem Typography (Light: #000000, Dark: #fafafa) */
     #q-stem-container,
     .review-stem {
-      color: var(--stem-id-color);
+      color: var(--stem-color);
     }
     #q-stem-container p,
     .review-stem p {
@@ -123,24 +116,9 @@
     }
     #q-stem-container p + p,
     .review-stem p + p {
-      margin-top: 0.45rem;
-    }
-    .stem-en,
-    #q-stem-container p.stem-en,
-    .review-stem p.stem-en {
-      font-weight: 700;
-      font-style: normal;
-      color: var(--stem-en-color);
-    }
-    .stem-id,
-    #q-stem-container p.stem-id,
-    .review-stem p.stem-id {
-      font-weight: 400;
-      font-style: normal;
-      color: var(--stem-id-color);
+      margin-top: 0.5rem;
     }
 
-    /* High-Contrast Multiple-Choice Option Text */
     .option-text {
       color: var(--option-text-color);
     }
@@ -148,11 +126,11 @@
     /* Scalable Question Typography Controlled by A- / A+ */
     .scalable-stem {
       font-size: calc(1.03rem * var(--q-font-scale));
-      line-height: 1.72;
+      line-height: 1.74;
     }
     @media (min-width: 640px) {
       .scalable-stem {
-        font-size: calc(1.1rem * var(--q-font-scale));
+        font-size: calc(1.09rem * var(--q-font-scale));
       }
     }
     .scalable-option {
@@ -165,15 +143,13 @@
       }
     }
 
-    /* Millimeter Graph Paper Pattern for Landing & Result Hero */
     .bg-grid-paper {
-   background-color: var(--bg-card);
+      background-color: var(--bg-card);
     }
     .math-watermark {
       color: var(--watermark-color);
     }
 
-    /* Subtle Horizontal Ribbon Scrollbar */
     .ribbon-scroll::-webkit-scrollbar {
       height: 5px;
     }
@@ -207,6 +183,11 @@
       border: 1px solid #d6cfc2;
       box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.12);
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      max-width: 100%;
+    }
+    .diagram-zoomable svg {
+      max-width: 100%;
+      height: auto;
     }
     .diagram-zoomable:hover {
       transform: translateY(-1px);
@@ -214,7 +195,7 @@
       box-shadow: 0 10px 24px -6px rgba(15, 118, 110, 0.22);
     }
     .diagram-zoom-badge {
-      margin-top: 0.45rem;
+      margin-top: 0.5rem;
       font-size: 11px;
       font-weight: 700;
       color: #0f766e;
@@ -247,10 +228,6 @@
       width: clamp(420px, 95vw, 930px) !important;
       max-width: none !important;
       max-height: none !important;
-    }
-    #lightbox-content-stage.zoomed-15x > div {
-      transform: scale(1.25);
-      transform-origin: center;
     }
 
     /* =========================================================================
@@ -298,7 +275,6 @@
         background-color: #ffffff !important;
       }
 
-      /* Force crisp white paper & black ink across cards, stems, and options */
       #result-screen article,
       #result-screen section,
       #result-screen .rounded-2xl,
@@ -313,8 +289,6 @@
       #result-screen .text-\[\#57534e\],
       #result-screen .dark\:text-\[\#f5f3ef\],
       #result-screen .dark\:text-\[\#a8a29e\],
-      .stem-en,
-      .stem-id,
       #q-stem-container,
       .review-stem,
       #q-stem-container p,
@@ -323,7 +297,6 @@
         color: #000000 !important;
       }
 
-      /* Score badge in print */
       #res-score-box {
         background-color: #f4f4f5 !important;
         color: #000000 !important;
@@ -333,7 +306,6 @@
         color: #000000 !important;
       }
 
-      /* Preserve topic progress bar colors & status highlights */
       .topic-bar-track {
         background-color: #e4e4e7 !important;
         border-color: #a1a1aa !important;
@@ -361,7 +333,6 @@
         background-color: #ffffff !important;
       }
 
-      /* Prevent question cards & topic summary from splitting across PDF pages */
       .print-avoid-break {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
@@ -369,7 +340,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-[#ccfbf1] selection:text-[#115e59] dark:selection:bg-[#2dd4bf]/25 dark:selection:text-[#5eead4]">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#ccfbf1] selection:text-[#115e59] dark:selection:bg-[#2dd4bf]/15 dark:selection:text-[#5eead4]">
 
   <!-- Toast Notification -->
   <div id="toast-container" class="no-print fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-2 sm:px-0"></div>
@@ -410,14 +381,13 @@
   <!-- Fullscreen / Enlarged Image Lightbox Modal -->
   <div id="image-lightbox" onclick="closeDiagramLightbox(event)" class="no-print fixed inset-0 bg-[#1c1917]/85 dark:bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
     <div id="lightbox-dialog" onclick="event.stopPropagation()" class="bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl shadow-2xl border border-[#e5dfd3] dark:border-[#36332e] w-full max-w-4xl max-h-[94vh] flex flex-col overflow-hidden fade-in">
-      <!-- Lightbox Header -->
       <div class="px-4 sm:px-6 py-3.5 bg-[#f7f4ef] dark:bg-[#292723] border-b border-[#e5dfd3] dark:border-[#36332e] flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <span class="px-2.5 py-0.5 rounded-md bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] text-xs font-bold tracking-wider">ZOOM</span>
           <span id="lightbox-title" class="font-editorial font-bold text-base text-[#1c1917] dark:text-[#f5f3ef]">Pratinjau Gambar Soal</span>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" id="btn-toggle-zoom-scale" onclick="toggleLightboxZoomScale()" class="px-3 py-1.5 rounded-xl bg-[#f0fdfa] hover:bg-[#ccfbf1] dark:bg-[#2dd4bf]/15 dark:hover:bg-[#2dd4bf]/25 text-[#0f766e] dark:text-[#2dd4bf] border border-[#99f6e4] dark:border-[#2dd4bf]/35 text-xs font-bold transition cursor-pointer">
+          <button type="button" id="btn-toggle-zoom-scale" onclick="toggleLightboxZoomScale()" class="px-3 py-1.5 rounded-xl bg-[#f0fdfa] hover:bg-[#ccfbf1] dark:bg-[#2dd4bf]/15 dark:hover:bg-[#2dd4bf]/20 text-[#0f766e] dark:text-[#2dd4bf] border border-[#99f6e4] dark:border-[#2dd4bf]/35 text-xs font-bold transition cursor-pointer">
             🔍 Perbesar 1.5×
           </button>
           <button type="button" id="btn-native-fullscreen" onclick="toggleNativeFullscreen()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#f1ece3] dark:bg-[#1f1e1b] dark:hover:bg-[#36332e] text-[#1c1917] dark:text-[#f5f3ef] border border-[#e5dfd3] dark:border-[#46423a] text-xs font-bold transition cursor-pointer">
@@ -429,14 +399,12 @@
         </div>
       </div>
 
-      <!-- Lightbox Body — Crisp Light Canvas so SVG Strokes & Labels Remain 100% Legible -->
       <div class="flex-1 overflow-auto p-5 sm:p-8 flex items-center justify-center bg-[#f7f4ef] dark:bg-[#141311] min-h-[280px]">
         <div class="bg-[#fffdf9] border border-[#d6cfc2] rounded-2xl p-5 sm:p-7 shadow-sm flex items-center justify-center m-auto">
           <div id="lightbox-content-stage" class="transition-all duration-200 flex flex-wrap items-center justify-center gap-4"></div>
         </div>
       </div>
 
-      <!-- Lightbox Footer Hint -->
       <div class="px-5 py-2.5 bg-[#f7f4ef] dark:bg-[#292723] border-t border-[#e5dfd3] dark:border-[#36332e] text-center text-[11px] font-medium text-[#57534e] dark:text-[#a8a29e]">
         Klik area gelap di luar kotak atau tekan <kbd class="px-1.5 py-0.5 bg-white dark:bg-[#1f1e1b] border border-[#e5dfd3] dark:border-[#46423a] rounded text-[#1c1917] dark:text-[#f5f3ef] font-mono">Esc</kbd> untuk menutup
       </div>
@@ -447,14 +415,13 @@
   <!-- SCREEN 1: LANDING / IDENTITAS PESERTA (2-COLUMN EDITORIAL SPLIT)      -->
   <!-- ===================================================================== -->
   <div id="landing-screen" class="flex-1 flex flex-col">
-    <!-- Top Editorial Masthead -->
     <header class="bg-[#1c1917] dark:bg-[#0f0e0c] text-[#fffdf9] border-b border-stone-800">
       <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <span class="px-2.5 py-1 rounded-lg bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] font-mono font-bold text-xs tracking-wider shrink-0">CBT</span>
           <div class="min-w-0">
             <div class="font-bold text-xs sm:text-sm tracking-wide uppercase truncate">TRYOUT FISO MATH CATEGORY 4 (GRADE 5–6)</div>
-            <div class="text-[11px] text-stone-300 truncate">Tryout Latihan • Disusun oleh Mohammad Fahrurrozy</div>
+            <div class="text-[11px] text-stone-300 truncate">EN / ID Switch • Tryout Latihan • Disusun oleh Mohammad Fahrurrozy</div>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -472,13 +439,11 @@
       </div>
     </header>
 
-    <!-- Main 2-Column Split Editorial Card -->
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-6 sm:pt-10 pb-3 flex items-center">
       <form onsubmit="handleStartExam(event)" class="w-full bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] shadow-sm overflow-hidden fade-in grid grid-cols-1 lg:grid-cols-12">
 
-        <!-- Left Column (6 cols): Warm Millimeter Paper + Title + Author + Identity Inputs -->
+        <!-- Left Column -->
         <div class="lg:col-span-6 bg-grid-paper relative overflow-hidden p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#e5dfd3] dark:border-[#36332e] flex flex-col justify-between gap-6">
-          <!-- Faint Mathematical Watermark Symbols -->
           <div aria-hidden="true" class="math-watermark pointer-events-none select-none absolute inset-0 overflow-hidden font-editorial">
             <span class="absolute -top-4 right-5 text-7xl sm:text-8xl font-bold">∑</span>
             <span class="absolute bottom-3 right-20 text-6xl sm:text-7xl italic">π</span>
@@ -487,6 +452,9 @@
           </div>
 
           <div class="relative z-10 space-y-3">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] text-[11px] font-bold uppercase tracking-wider">
+              Category 4 (Grades 5–6) • EN / ID Switch
+            </span>
 
             <h1 class="font-editorial text-2xl sm:text-4xl font-bold text-[#1c1917] dark:text-[#f5f3ef] leading-tight tracking-tight">
               Tryout FISO Math Category 4 (Grade 5–6)
@@ -504,7 +472,7 @@
             </div>
           </div>
 
-          <!-- Participant Identity Box (Immediately accessible at top on mobile) -->
+          <!-- Participant Identity Box -->
           <div class="relative z-10 bg-[#fffdf9]/95 dark:bg-[#1f1e1b]/95 border border-[#d6cfc2] dark:border-[#46423a] rounded-xl p-4 sm:p-5 space-y-4 shadow-2xs">
             <div>
               <label for="input-student-name" class="block text-xs font-bold uppercase tracking-wider text-[#1c1917] dark:text-[#f5f3ef] mb-1.5">
@@ -524,36 +492,33 @@
           </div>
         </div>
 
-        <!-- Right Column (6 cols): Summary Chips, Instructions & Start Action -->
-        <div class="lg:col-span-6 p-6 sm:p-8 lg:justify-center gap-6 lg:gap-8 gap-6">
+        <!-- Right Column -->
+        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
           <div class="space-y-5">
-            <!-- Concise Summary Chips -->
             <div class="flex flex-wrap gap-2">
               <span class="px-3 py-1.5 rounded-lg bg-[#f7f4ef] dark:bg-[#292723] border border-[#e5dfd3] dark:border-[#36332e] text-[#1c1917] dark:text-[#f5f3ef] text-xs font-semibold">
-                25 Soal Pilihan Ganda
+                25 Soal Pilihan Ganda (A–D)
               </span>
               <span class="px-3 py-1.5 rounded-lg bg-[#f7f4ef] dark:bg-[#292723] border border-[#e5dfd3] dark:border-[#36332e] text-[#1c1917] dark:text-[#f5f3ef] text-xs font-semibold font-mono">
                 50 Menit
               </span>
               <span class="px-3 py-1.5 rounded-lg bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] text-xs font-semibold">
-                Benar +4 • Salah/Kosong 0
+                Maks 100 • Benar +4 • Tanpa Minus
               </span>
             </div>
 
-            <!-- Instructions Box -->
             <div class="space-y-2.5 border-t border-[#e5dfd3] dark:border-[#36332e] pt-4">
               <h2 class="font-editorial font-bold text-lg text-[#1c1917] dark:text-[#f5f3ef]">Petunjuk Pengerjaan Tryout CBT:</h2>
               <ul class="space-y-2 text-xs sm:text-sm text-[#57534e] dark:text-[#a8a29e] list-disc pl-5 leading-relaxed">
-                <li>Total soal terdiri dari <strong class="text-[#1c1917] dark:text-[#f5f3ef]">25 soal Pilihan Ganda</strong> dengan waktu pengerjaan <strong class="text-[#1c1917] dark:text-[#f5f3ef]">50 menit</strong> (skor maksimal 100).</li>
+                <li>Total soal terdiri dari <strong class="text-[#1c1917] dark:text-[#f5f3ef]">25 soal Pilihan Ganda (A–D)</strong> dengan waktu pengerjaan <strong class="text-[#1c1917] dark:text-[#f5f3ef]">50 menit</strong> (skor maksimal <strong class="text-[#1c1917] dark:text-[#f5f3ef]">100</strong>). Tersedia tombol switch bahasa <strong class="text-[#1c1917] dark:text-[#f5f3ef]">EN / ID</strong> di setiap soal.</li>
                 <li><strong class="text-[#1c1917] dark:text-[#f5f3ef]">Sistem Penilaian FISO:</strong> Jawaban Benar bernilai <span class="text-[#047857] dark:text-[#34d399] font-bold">+4 poin</span>, sedangkan Jawaban Salah maupun Tidak Dijawab (Kosong) bernilai <span class="font-bold text-[#1c1917] dark:text-[#f5f3ef]">0 poin</span> (<strong class="text-[#1c1917] dark:text-[#f5f3ef]">tidak ada pengurangan nilai</strong>).</li>
-                <li>Setiap soal ditulis dalam dua bahasa: <strong class="text-[#1c1917] dark:text-[#f5f3ef]">English</strong> (tebal) dan Bahasa Indonesia (normal). Peserta diperbolehkan menggunakan kertas cakaran.</li>
-                <li>Klik gambar/diagram pada soal jika ingin memperbesar tampilan hingga layar penuh.</li>
+                <li>Dilarang menggunakan kalkulator. Peserta diperbolehkan menggunakan kertas cakaran. Klik gambar/diagram pada soal untuk memperbesar tampilan hingga layar penuh.</li>
                 <li><strong class="text-[#1c1917] dark:text-[#f5f3ef]">Catatan Penting:</strong> Tryout ini merupakan <strong class="text-[#1c1917] dark:text-[#f5f3ef]">tryout latihan non-resmi</strong> yang disusun secara mandiri oleh Mohammad Fahrurrozy (<code class="font-mono text-xs bg-[#f1ece3] dark:bg-[#292723] text-[#1c1917] dark:text-[#f5f3ef] px-1.5 py-0.5 rounded">@mrozy.math</code>) dan tidak berafiliasi dengan penyelenggara resmi FISO.</li>
               </ul>
             </div>
           </div>
 
-          <button type="submit" class="mt-6 w-full py-4 rounded-xl bg-[#0f766e] hover:bg-[#115e59] dark:bg-[#2dd4bf] dark:hover:bg-[#0d9488] text-white dark:text-[#141311] font-bold text-base shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+          <button type="submit" class="w-full py-4 rounded-xl bg-[#0f766e] hover:bg-[#115e59] dark:bg-[#2dd4bf] dark:hover:bg-[#0d9488] text-white dark:text-[#141311] font-bold text-base shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
             <span>Mulai Tryout Sekarang</span>
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
           </button>
@@ -574,71 +539,61 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SCREEN 2: ACTIVE CBT EXAM INTERFACE (TOP RIBBON + 2x2 OLYMPIAD GRID)  -->
+  <!-- SCREEN 2: ACTIVE CBT EXAM INTERFACE                                   -->
   <!-- ===================================================================== -->
   <div id="exam-screen" class="hidden flex-1 flex flex-col pb-20 lg:pb-0">
-    <!-- Sticky Top Header + Thin Progress Bar -->
     <header class="bg-[#1c1917] dark:bg-[#0f0e0c] text-[#fffdf9] sticky top-0 z-30 shadow-xs border-b border-stone-800">
-      <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <!-- Brand & Student Info -->
+      <div class="max-w-4xl lg:max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <span class="px-2.5 py-1.5 rounded-lg bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] font-mono font-bold text-xs tracking-wider shrink-0">CBT</span>
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <h2 class="font-bold text-xs sm:text-sm uppercase tracking-wide truncate">TRYOUT FISO MATH CATEGORY 4 (G5–6)</h2>
+              <h2 class="font-bold text-xs sm:text-sm uppercase tracking-wide truncate">FISO MATH — CATEGORY 4 (G5–6)</h2>
               <span class="hidden md:inline-block px-2 py-0.5 rounded bg-white/10 text-stone-300 text-[10px] font-semibold">
                 Tryout Latihan • @mrozy.math
               </span>
             </div>
-            <p id="header-participant-info" class="text-[11px] sm:text-xs text-stone-300 truncate">Peserta: Fauzan (Kelas 5)</p>
+            <p id="header-participant-info" class="text-[11px] sm:text-xs text-stone-300 truncate">Peserta: Nama (Kelas 5)</p>
           </div>
         </div>
 
-        <!-- Theme Toggle, Timer, Pause & Finish Controls -->
         <div class="flex items-center gap-2 sm:gap-2.5 ml-auto">
           <button type="button" onclick="toggleTheme()" aria-label="Ganti tema gelap atau terang"
             class="theme-toggle-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-100 text-xs font-semibold border border-stone-700 transition cursor-pointer whitespace-nowrap">
             <span class="theme-icon">🌙</span>
-            <span class="theme-label">Mode Gelap</span>
+            <span class="theme-label hidden sm:inline">Mode Gelap</span>
           </button>
 
-          <!-- Countdown Timer -->
           <div id="timer-pill" class="px-3.5 py-1.5 rounded-xl bg-stone-800 border border-stone-700 font-mono font-bold text-sm sm:text-base text-[#fffdf9] tracking-wider transition-colors">
             50 : 00
           </div>
 
-          <!-- Pause Button -->
           <button onclick="togglePauseExam()" class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-100 text-xs font-semibold border border-stone-700 transition flex items-center gap-1.5 cursor-pointer">
             <span class="w-4 h-4 rounded bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] inline-flex items-center justify-center text-[9px] font-black">❚❚</span>
-            <span>Jeda</span>
+            <span class="hidden sm:inline">Jeda</span>
           </button>
 
-          <!-- Finish & Submit Button -->
           <button onclick="confirmFinishExam()" class="px-3.5 py-1.5 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
-            Selesai &amp; Kumpulkan
+            Selesai
           </button>
         </div>
       </div>
 
-      <!-- Thin Teal Progress Bar Directly Beneath Sticky Header -->
       <div class="w-full h-1 bg-stone-800 overflow-hidden">
         <div id="exam-progress-bar" class="h-full bg-[#14b8a6] dark:bg-[#2dd4bf] transition-all duration-300 ease-out" style="width: 0%;"></div>
       </div>
     </header>
 
-    <!-- Main Single-Column Olympiad Exam Workspace (max-w-4xl) -->
-    <main class="max-w-4xl w-full mx-auto px-4 py-4 sm:py-6 flex-1 flex flex-col gap-4 sm:gap-5">
-
-      <!-- Top Horizontal Number Navigation Ribbon -->
-      <section id="nav-panel-aside" aria-label="Pita navigasi nomor soal" class="bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] px-4 py-3.5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
+    <main class="max-w-4xl lg:max-w-6xl w-full mx-auto px-4 py-4 sm:py-6 flex-1 flex flex-col gap-4 sm:gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start lg:gap-6">
+      <!-- Number Navigation: Top Ribbon (HP / Tablet Portrait) | Sticky Right Sidebar (Tablet Landscape / Laptop) -->
+      <aside id="nav-panel-aside" aria-label="Navigasi nomor soal" class="lg:order-2 lg:sticky lg:top-[5.25rem] bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] px-4 py-3.5 lg:p-5 space-y-3 lg:space-y-4">
+        <div class="flex flex-wrap lg:flex-col lg:items-stretch items-center justify-between gap-2 lg:gap-3">
+          <div class="flex items-center justify-between gap-2.5">
             <span class="font-editorial font-bold text-[#1c1917] dark:text-[#f5f3ef] text-sm sm:text-base">Lembar Nomor Soal</span>
-            <span id="nav-progress-badge" class="px-2.5 py-0.5 rounded-full bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] font-mono text-[11px] font-bold">0 / 25 Dijawab</span>
+            <span id="nav-progress-badge" class="px-2.5 py-0.5 rounded-full bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] font-mono text-[11px] font-bold shrink-0">0 / 25 Dijawab</span>
           </div>
 
-          <!-- Compact Legend -->
-          <div class="flex items-center gap-3 text-[11px] font-semibold text-[#57534e] dark:text-[#a8a29e]">
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-[#57534e] dark:text-[#a8a29e]">
             <div class="flex items-center gap-1.5">
               <span class="w-3 h-3 rounded-full bg-[#0f766e] dark:bg-[#2dd4bf] inline-block shrink-0"></span>
               <span>Dijawab</span>
@@ -654,22 +609,48 @@
           </div>
         </div>
 
-        <!-- Mobile: 1-row swipeable horizontal strip | Desktop (sm+): 2-row 13-col grid -->
-        <div id="nav-grid-container" class="ribbon-scroll flex sm:grid sm:grid-cols-13 gap-1.5 overflow-x-auto py-2 px-2"></div>
-      </section>
+        <!-- Mobile: 1-row swipeable strip | Tablet Portrait: 2x13 | Tablet Landscape & Laptop (lg+): 5x5 sidebar grid -->
+        <div id="nav-grid-container" class="ribbon-scroll flex sm:grid sm:grid-cols-13 lg:grid-cols-5 gap-1.5 lg:gap-2 overflow-x-auto lg:overflow-visible py-2 px-2 lg:p-0.5"></div>
 
-      <!-- Full-Width Olympiad Question Sheet Card -->
-      <section class="bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] overflow-hidden flex flex-col">
-        <!-- Kop Naskah Ujian (Printed Exam Sheet Double-Rule Header) -->
+        <!-- Compact Scoring Guide & Finish Action in Desktop Sidebar -->
+        <div class="hidden lg:block pt-3 border-t border-[#e5dfd3] dark:border-[#36332e] space-y-3">
+          <div class="text-[11px] font-mono text-[#57534e] dark:text-[#a8a29e] space-y-1">
+            <div class="flex justify-between"><span>Benar</span><span class="font-bold text-[#047857] dark:text-[#34d399]">+4 poin</span></div>
+            <div class="flex justify-between"><span>Salah / Kosong</span><span class="font-bold text-[#1c1917] dark:text-[#f5f3ef]">0 poin</span></div>
+          </div>
+          <button type="button" onclick="confirmFinishExam()" class="w-full py-2.5 px-4 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white text-xs font-bold transition cursor-pointer">
+            Selesai &amp; Kumpulkan
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Olympiad Question Sheet Card (Left Column on Tablet Landscape & Laptop) -->
+      <section class="lg:order-1 min-w-0 bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] overflow-hidden flex flex-col">
+        <!-- Kop Naskah Ujian -->
         <div class="bg-[#f7f4ef] dark:bg-[#292723] border-b-4 border-double border-[#d6cfc2] dark:border-[#46423a] px-4 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-baseline gap-2.5">
-            <span id="q-current-number" class="font-editorial text-3xl sm:text-4xl font-extrabold text-[#1c1917] dark:text-[#f5f3ef] leading-none tracking-tight">01</span>
-            <span class="font-mono text-xs sm:text-sm font-bold text-[#57534e] dark:text-[#a8a29e]">/ 25</span>
-            <span class="hidden sm:inline-block ml-1.5 pl-3 border-l border-[#d6cfc2] dark:border-[#46423a] text-[11px] font-mono font-bold uppercase tracking-widest text-[#0f766e] dark:text-[#2dd4bf]">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <div class="flex items-baseline gap-1.5">
+              <span id="q-current-number" class="font-editorial text-3xl sm:text-4xl font-extrabold text-[#1c1917] dark:text-[#f5f3ef] leading-none tracking-tight">01</span>
+              <span class="font-mono text-xs sm:text-sm font-bold text-[#57534e] dark:text-[#a8a29e]">/ 25</span>
+            </div>
+            <span id="q-topic-label" class="pl-2.5 border-l border-[#d6cfc2] dark:border-[#46423a] text-[11px] font-mono font-bold uppercase tracking-wider text-[#0f766e] dark:text-[#2dd4bf]">
+              Aritmetika
             </span>
           </div>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <!-- Question Language Switch (EN | ID) -->
+            <div class="inline-flex items-center rounded-lg border border-[#e5dfd3] dark:border-[#46423a] bg-[#fffdf9] dark:bg-[#1f1e1b] overflow-hidden" role="group" aria-label="Bahasa soal">
+              <button type="button" onclick="setQuestionLang('en')" data-lang-btn="en" title="Tampilkan soal dalam bahasa Inggris"
+                class="lang-toggle-btn px-2.5 py-1 text-xs font-mono font-bold transition cursor-pointer">
+                EN
+              </button>
+              <button type="button" onclick="setQuestionLang('id')" data-lang-btn="id" title="Tampilkan soal dalam bahasa Indonesia"
+                class="lang-toggle-btn px-2.5 py-1 text-xs font-mono font-bold border-l border-[#e5dfd3] dark:border-[#46423a] transition cursor-pointer">
+                ID
+              </button>
+            </div>
+
             <!-- Font Size Controls (A- / A+) -->
             <div class="inline-flex items-center rounded-lg border border-[#e5dfd3] dark:border-[#46423a] bg-[#fffdf9] dark:bg-[#1f1e1b] overflow-hidden" role="group" aria-label="Ukuran huruf soal">
               <button type="button" id="btn-font-dec" onclick="changeQuestionFontScale(-1)" title="Perkecil ukuran huruf"
@@ -686,21 +667,20 @@
             </div>
 
             <button id="btn-clear-answer" onclick="clearCurrentAnswer()" class="hidden text-xs font-semibold text-[#57534e] dark:text-[#a8a29e] hover:text-[#1c1917] dark:hover:text-[#f5f3ef] hover:bg-[#f1ece3] dark:hover:bg-[#36332e] px-2.5 py-1 rounded-lg border border-[#e5dfd3] dark:border-[#46423a] transition cursor-pointer">
-              ✕ Kosongkan Jawaban
+              ✕ Kosongkan
             </button>
           </div>
         </div>
 
-        <!-- Question Body & Diagram & 2x2 Olympiad Options -->
+        <!-- Question Body, Diagram & 2x2 Options (A-D) -->
         <div class="p-5 sm:p-8 space-y-6 flex-1">
-          <!-- Question Stem -->
           <div id="q-stem-container" class="math-content scalable-stem"></div>
 
           <!-- Optional Custom SVG Diagram (Clickable Lightbox) -->
           <div id="q-diagram-container" class="hidden py-2 flex justify-center"></div>
 
-          <!-- Multiple Choice Options: 1-col on mobile, 2x2 (A C top / B D bottom) on sm+ -->
-          <div id="q-options-container" class="grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-2 sm:grid-flow-col gap-3 pt-1"></div>
+          <!-- Multiple Choice Options: 1-col on mobile, 2x2 on sm+ -->
+          <div id="q-options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
         </div>
 
         <!-- Question Navigation Footer (Desktop / Tablet) -->
@@ -729,7 +709,7 @@
       <div class="max-w-lg mx-auto grid grid-cols-4 gap-1.5">
         <button id="mob-btn-prev" onclick="navigateTo(examState.currentIdx - 1)"
           class="py-2.5 px-2 rounded-xl bg-[#f7f4ef] dark:bg-[#292723] border border-[#e5dfd3] dark:border-[#36332e] disabled:opacity-40 text-[#1c1917] dark:text-[#f5f3ef] font-bold text-xs transition cursor-pointer">
-          ← Sebelumnya
+          ← Prev
         </button>
 
         <button id="mob-btn-flag" onclick="toggleFlagCurrent()"
@@ -740,12 +720,12 @@
 
         <button onclick="document.getElementById('nav-panel-aside').scrollIntoView({behavior:'smooth', block:'center'})"
           class="py-2.5 px-2 rounded-xl bg-[#f0fdfa] dark:bg-[#2dd4bf]/15 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] font-mono font-bold text-xs transition cursor-pointer">
-          ☰ Soal (<span id="mob-progress-text">0/25</span>)
+          ☰ <span id="mob-progress-text">0/25</span>
         </button>
 
         <button id="mob-btn-next" onclick="navigateTo(examState.currentIdx + 1)"
           class="py-2.5 px-2 rounded-xl bg-[#0f766e] dark:bg-[#2dd4bf] disabled:opacity-40 text-white dark:text-[#141311] font-bold text-xs transition cursor-pointer">
-          Selanjutnya →
+          Next →
         </button>
       </div>
     </nav>
@@ -765,7 +745,7 @@
           <button type="button" onclick="toggleTheme()" aria-label="Ganti tema gelap atau terang"
             class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#fffdf9] border border-white/15 text-xs font-semibold transition cursor-pointer whitespace-nowrap">
             <span class="theme-icon">🌙</span>
-            <span class="theme-label">Mode Gelap</span>
+            <span class="theme-label hidden sm:inline">Mode Gelap</span>
           </button>
           <button onclick="resetAndRetake()" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#fffdf9] text-xs font-semibold transition cursor-pointer">
             Ulangi Tryout
@@ -774,7 +754,7 @@
       </div>
     </header>
 
-    <main class="max-w-4xl w-full mx-auto px-4 pt-7 pb-2.5 sm:pb-3 space-y-6 flex-1 fade-in">
+    <main class="max-w-4xl w-full mx-auto px-4 pt-7 pb-4 space-y-6 flex-1 fade-in">
       <!-- Score Card -->
       <div class="print-avoid-break bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] shadow-sm overflow-hidden">
         <div class="bg-grid-paper p-6 sm:p-8 border-b border-[#e5dfd3] dark:border-[#36332e] flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -785,24 +765,24 @@
             <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1c1917] dark:text-[#f5f3ef]">Tryout FISO Math Category 4 (Grade 5–6)</h2>
             <p id="res-participant-label" class="text-sm text-[#1c1917] dark:text-[#f5f3ef] font-semibold">Peserta • Kelas</p>
             <div class="pt-1 flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3.5">
-            <p id="res-duration-label" class="text-xs text-[#57534e] dark:text-[#a8a29e] font-mono">Waktu pengerjaan: 0 menit 0 detik</p>
-            <button onclick="downloadResultPDF()" class="no-print px-3.5 py-1.5 rounded-xl bg-[#0f766e] hover:bg-[#115e59] dark:bg-[#2dd4bf] dark:hover:bg-[#0d9488] text-white dark:text-[#141311] text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer shrink-0">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span>Download Hasil PDF</span>
-            </button>
-          </div>
+              <p id="res-duration-label" class="text-xs text-[#57534e] dark:text-[#a8a29e] font-mono">Waktu pengerjaan: 0 menit 0 detik</p>
+              <button onclick="downloadResultPDF()" class="no-print px-3.5 py-1.5 rounded-xl bg-[#0f766e] hover:bg-[#115e59] dark:bg-[#2dd4bf] dark:hover:bg-[#0d9488] text-white dark:text-[#141311] text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Download Hasil PDF</span>
+              </button>
+            </div>
             <p class="print-only hidden text-xs font-semibold pt-1">Disusun oleh Mohammad Fahrurrozy (@mrozy.math)</p>
           </div>
 
           <div id="res-score-box" class="bg-[#1c1917] dark:bg-[#141311] text-[#fffdf9] rounded-2xl px-7 py-5 text-center shrink-0 border border-stone-800 dark:border-[#36332e]">
-            <div class="text-[11px] uppercase tracking-widest font-bold text-[#5eead4] dark:text-[#2dd4bf]">Total Poin Olimpiade</div>
+            <div class="text-[11px] uppercase tracking-widest font-bold text-[#5eead4] dark:text-[#2dd4bf]">Total Skor</div>
             <div id="res-total-points" class="font-mono text-4xl sm:text-5xl font-bold text-white mt-1">0</div>
-            <div id="res-percentage-label" class="text-xs text-stone-300 mt-1 font-medium">Maksimal 100 Poin (0%)</div>
+            <div id="res-percentage-label" class="text-xs text-stone-300 mt-1 font-medium">Maksimal 100 Poin (0 / 25 Benar)</div>
           </div>
         </div>
 
         <!-- Correct / Wrong / Blank Breakdown -->
-        <div class="p-5 sm:p-6 grid grid-cols-3 gap-3 sm:gap-4 border-b border-[#e5dfd3] dark:border-[#36332e] text-center">
+        <div class="p-5 sm:p-6 grid grid-cols-3 gap-3 sm:gap-4 text-center">
           <div class="bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/60 rounded-xl p-3.5">
             <div class="text-xs font-bold text-[#047857] dark:text-[#34d399] uppercase">Benar (+4)</div>
             <div id="res-count-correct" class="font-mono text-2xl sm:text-3xl font-bold text-[#047857] dark:text-[#34d399] mt-0.5">0</div>
@@ -816,8 +796,6 @@
             <div id="res-count-blank" class="font-mono text-2xl sm:text-3xl font-bold text-[#1c1917] dark:text-[#f5f3ef] mt-0.5">0</div>
           </div>
         </div>
-
-        <!-- Download PDF & Retake Action Bar -->
       </div>
 
       <!-- Topic Mastery Analytics Card -->
@@ -835,6 +813,19 @@
 
       <!-- Answer Key Review Section -->
       <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-editorial text-xl font-bold text-[#1c1917] dark:text-[#f5f3ef]">Kunci Jawaban</h3>
+          <div class="no-print inline-flex items-center rounded-lg border border-[#d6cfc2] dark:border-[#46423a] bg-[#fffdf9] dark:bg-[#1f1e1b] overflow-hidden" role="group" aria-label="Bahasa soal review">
+            <button type="button" onclick="setQuestionLang('en')" data-lang-btn="en"
+              class="lang-toggle-btn px-3 py-1 text-xs font-mono font-bold transition cursor-pointer">
+              EN
+            </button>
+            <button type="button" onclick="setQuestionLang('id')" data-lang-btn="id"
+              class="lang-toggle-btn px-3 py-1 text-xs font-mono font-bold border-l border-[#d6cfc2] dark:border-[#46423a] transition cursor-pointer">
+              ID
+            </button>
+          </div>
+        </div>
         <div id="review-cards-container" class="space-y-4"></div>
       </div>
     </main>
@@ -852,7 +843,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: 25 GRADE 5–6 QUESTIONS DATA, SVG DIAGRAMS & CBT ENGINE    -->
+  <!-- JAVASCRIPT: 25 GRADE 5–6 QUESTIONS (EN/ID SWITCH), SVG & CBT ENGINE   -->
   <!-- ===================================================================== -->
   <script>
     // -------------------------------------------------------------------------
@@ -873,92 +864,271 @@
     function toggleTheme() {
       const root = document.documentElement;
       const willBeDark = !root.classList.contains('dark');
-      if (willBeDark) {
-        root.classList.add('dark');
-      } else {
-        root.classList.remove('dark');
-      }
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, willBeDark ? 'dark' : 'light');
-      } catch (e) {}
+      if (willBeDark) root.classList.add('dark');
+      else root.classList.remove('dark');
+      try { localStorage.setItem(THEME_STORAGE_KEY, willBeDark ? 'dark' : 'light'); } catch (e) {}
       syncThemeButtons();
     }
 
     // -------------------------------------------------------------------------
-    // 1. INLINE SVG ICON HELPERS
-    // -------------------------------------------------------------------------
-    const ICON_CIRCLE = `<svg class="inline-block w-5 h-5 align-middle mx-0.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#b91c1c"/></svg>`;
-    const ICON_SQUARE = `<svg class="inline-block w-5 h-5 align-middle mx-0.5" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="2" fill="#1d4ed8"/></svg>`;
-    const ICON_TRIANGLE = `<svg class="inline-block w-5 h-5 align-middle mx-0.5" viewBox="0 0 24 24"><polygon points="12,2.5 22,20.5 2,20.5" fill="#15803d"/></svg>`;
-    const ICON_STAR = `<svg class="inline-block w-5 h-5 align-middle mx-0.5" viewBox="0 0 24 24"><polygon points="12,1.8 14.9,8.2 21.8,9.0 16.6,13.8 18.0,20.7 12,17.2 6.0,20.7 7.4,13.8 2.2,9.0 9.1,8.2" fill="#c2410c"/></svg>`;
-
-    // -------------------------------------------------------------------------
-    // 2. COMPLETE 25 QUESTIONS BANK — FISO MATH CATEGORY 4 (GRADE 5–6)
-    //    Bilingual: English (bold) + Bahasa Indonesia (normal)
+    // COMPLETE 25 QUESTIONS BANK — FISO MATH CATEGORY 4 (GRADE 5–6)
+    // Supports EN / ID language switch for stems & text options
     // -------------------------------------------------------------------------
     const QUESTIONS = (() => {
       const o = (a, b, c, d) => ({ A: a, B: b, C: c, D: d });
       const SRC = {
-        1: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2024 No. 1)</p>`,
-        2: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 4)</p>`,
-        3: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 5)</p>`,
-        4: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 19)</p>`,
-        5: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 1)</p>`,
-        6: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 2)</p>`,
-        7: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 3)</p>`,
-        8: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 7)</p>`,
-        9: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 14)</p>`,
-        10: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 10)</p>`,
-        11: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2024 No. 12)</p>`,
-        12: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 20)</p>`,
-        13: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2024 No. 17)</p>`,
-        14: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 25)</p>`,
-        15: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 6)</p>`,
-        16: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 9)</p>`,
-        17: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2024 No. 23)</p>`,
-        18: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2024 No. 10)</p>`,
-        19: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 17)</p>`,
-        20: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 23)</p>`,
-        21: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 11)</p>`,
-        22: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 13)</p>`,
-        23: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 8)</p>`,
-        24: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 18)</p>`,
-        25: `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1">(Modifikasi FISO NR 2025 No. 24)</p>`
+        1: '(Modifikasi FISO NR 2024 No. 1)',
+        2: '(Modifikasi FISO NR 2025 No. 4)',
+        3: '(Modifikasi FISO NR 2025 No. 5)',
+        4: '(Modifikasi FISO NR 2025 No. 19)',
+        5: '(Modifikasi FISO NR 2025 No. 1)',
+        6: '(Modifikasi FISO NR 2025 No. 2)',
+        7: '(Modifikasi FISO NR 2025 No. 3)',
+        8: '(Modifikasi FISO NR 2025 No. 7)',
+        9: '(Modifikasi FISO NR 2025 No. 14)',
+        10: '(Modifikasi FISO NR 2025 No. 10)',
+        11: '(Modifikasi FISO NR 2024 No. 12)',
+        12: '(Modifikasi FISO NR 2025 No. 20)',
+        13: '(Modifikasi FISO NR 2024 No. 17)',
+        14: '(Modifikasi FISO NR 2025 No. 25)',
+        15: '(Modifikasi FISO NR 2025 No. 6)',
+        16: '(Modifikasi FISO NR 2025 No. 9)',
+        17: '(Modifikasi FISO NR 2024 No. 23)',
+        18: '(Modifikasi FISO NR 2024 No. 10)',
+        19: '(Modifikasi FISO NR 2025 No. 17)',
+        20: '(Modifikasi FISO NR 2025 No. 23)',
+        21: '(Modifikasi FISO NR 2025 No. 11)',
+        22: '(Modifikasi FISO NR 2025 No. 13)',
+        23: '(Modifikasi FISO NR 2025 No. 8)',
+        24: '(Modifikasi FISO NR 2025 No. 18)',
+        25: '(Modifikasi FISO NR 2025 No. 24)'
       };
-      const mk = (num, topic, en, id, options, answer, diagram = null) => ({
-        num, topic,
-        stem: `${SRC[num] || ''}<p class="stem-en font-bold">${en}</p><p class="stem-id font-normal not-italic">${id}</p>`,
-        diagram, options, answer
-      });
-      const fig15 = `<svg viewBox="0 0 270 160" class="w-full max-w-xs h-auto bg-slate-50 rounded-2xl border border-slate-200 p-2"><polygon points="30,20 192,20 192,74 246,74 246,146 30,146" fill="#fecaca" stroke="#1e293b" stroke-width="2.5"/><text x="138" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">12 cm</text><text x="14" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">7 cm</text><text x="219" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">3 cm</text><text x="203" y="52" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">3 cm</text></svg>`;
+
+      const mk = (num, topic, en, id, options, answer, diagram = null, optionsId = null) => {
+        const srcHtml = SRC[num]
+          ? `<p class="text-[11px] font-normal not-italic text-stone-500 dark:text-stone-400 mb-1.5">${SRC[num]}</p>`
+          : '';
+        return {
+          num,
+          topic,
+          stem: `${srcHtml}<p>${en}</p>`,
+          stemId: `${srcHtml}<p>${id}</p>`,
+          diagram,
+          options,
+          optionsId,
+          answer
+        };
+      };
+
+      const fig15 = `
+        <svg viewBox="0 0 320 195" width="310" height="189" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <polygon points="56,28 218,28 218,82 272,82 272,154 56,154" fill="#fecaca" fill-opacity="0.72" stroke="#1c1917" stroke-width="2.8" stroke-linejoin="round"/>
+          <!-- Right-angle markers -->
+          <polyline points="56,40 68,40 68,28" fill="none" stroke="#991b1b" stroke-width="1.5"/>
+          <polyline points="206,28 206,40 218,40" fill="none" stroke="#991b1b" stroke-width="1.5"/>
+          <polyline points="218,70 230,70 230,82" fill="none" stroke="#991b1b" stroke-width="1.5"/>
+          <polyline points="260,82 260,94 272,94" fill="none" stroke="#991b1b" stroke-width="1.5"/>
+          <polyline points="260,154 260,142 272,142" fill="none" stroke="#991b1b" stroke-width="1.5"/>
+          <polyline points="56,142 68,142 68,154" fill="none" stroke="#991b1b" stroke-width="1.5"/>
+
+          <text x="164" y="180" text-anchor="middle" font-size="15" font-weight="800" fill="#1c1917">12 cm</text>
+          <text x="26" y="96" text-anchor="middle" font-size="15" font-weight="800" fill="#1c1917">7 cm</text>
+          <text x="247" y="72" text-anchor="middle" font-size="14" font-weight="800" fill="#1c1917">3 cm</text>
+          <text x="228" y="56" text-anchor="start" font-size="14" font-weight="800" fill="#1c1917">3 cm</text>
+        </svg>
+      `;
+
       return [
-        mk(1, 'Aritmetika', 'Find the value of $2026 + 206 + 20 - 6$.', 'Tentukan nilai dari $2026 + 206 + 20 - 6$.', o('$2236$', '$2246$', '$2256$', '$2146$'), 'B'),
-        mk(2, 'Aritmetika', 'Calculate: $31.40 - 8.25 + 14.9 - 17.6 - 3.45$.', 'Hitunglah: $31.40 - 8.25 + 14.9 - 17.6 - 3.45$.', o('$15.5$', '$18.5$', '$19$', '$17$'), 'D'),
-        mk(3, 'Aritmetika', 'Find $\\frac{3}{5}$ of $135$.', 'Tentukan $\\frac{3}{5}$ dari $135$.', o('$75$', '$81$', '$85$', '$90$'), 'B'),
-        mk(4, 'Aritmetika', 'Calculate: $24 \\times \\left(7 - \\frac{1}{3}\\right) \\div \\left(2 + \\frac{2}{3}\\right) \\times 4$.', 'Hitunglah: $24 \\times \\left(7 - \\frac{1}{3}\\right) \\div \\left(2 + \\frac{2}{3}\\right) \\times 4$.', o('$60$', '$180$', '$240$', '$320$'), 'C'),
-        mk(5, 'Soal Cerita', 'A farmer has 40 animals in his barn, all chickens and rabbits. He counts 112 legs in total. How many chickens and rabbits are there?', 'Seorang petani memiliki 40 hewan di kandangnya, semuanya ayam dan kelinci. Ia menghitung total 112 kaki. Berapa banyak ayam dan kelinci?', o('20 chickens and 20 rabbits / 20 ayam dan 20 kelinci', '28 chickens and 12 rabbits / 28 ayam dan 12 kelinci', '24 chickens and 16 rabbits / 24 ayam dan 16 kelinci', '16 chickens and 24 rabbits / 16 ayam dan 24 kelinci'), 'C'),
-        mk(6, 'Soal Cerita', 'A pump fills a tank at a rate of 4 gallons every 8 seconds. If fuel costs $\\$2.50$ per gallon, how long does it take to fill the tank with $\\$60$ worth of fuel?', 'Sebuah pompa mengisi tangki dengan kecepatan 4 galon setiap 8 detik. Jika bahan bakar berharga $\\$2,50$ per galon, berapa lama waktu untuk mengisi tangki dengan bahan bakar senilai $\\$60$?', o('48 seconds / 48 detik', '40 seconds / 40 detik', '60 seconds / 60 detik', '24 seconds / 24 detik'), 'A'),
-        mk(7, 'Soal Cerita', 'Dina fell asleep at 9:50 PM and woke up to her alarm at 5:15 AM the next morning. How long did she sleep?', 'Dina tertidur pukul 21.50 dan terbangun oleh alarm pukul 05.15 keesokan paginya. Berapa lama ia tidur?', o('7 h 15 min / 7 jam 15 menit', '7 h 35 min / 7 jam 35 menit', '8 h 25 min / 8 jam 25 menit', '7 h 25 min / 7 jam 25 menit'), 'D'),
-        mk(8, 'Soal Cerita', 'Mrs. Rina wants to give candies to her students. If she gives each student 8 candies, she has 5 candies left. If she gives each student 10 candies, she is short of 11 candies. How many students are there?', 'Bu Rina ingin membagikan permen kepada murid-muridnya. Jika setiap murid diberi 8 permen, tersisa 5 permen. Jika setiap murid diberi 10 permen, kurang 11 permen. Berapa banyak murid?', o('$6$', '$8$', '$11$', '$16$'), 'B'),
-        mk(9, 'Soal Cerita', 'Mr. Anton gave stickers to his students. If he gave 12 stickers to each student, he would be short of 8 stickers. If he gave 9 stickers to each student, 22 stickers would be left. How many stickers does Mr. Anton have?', 'Pak Anton membagikan stiker kepada murid-muridnya. Jika tiap murid diberi 12 stiker, kurang 8 stiker. Jika tiap murid diberi 9 stiker, tersisa 22 stiker. Berapa banyak stiker yang dimiliki Pak Anton?', o('$98$', '$104$', '$112$', '$118$'), 'C'),
-        mk(10, 'Soal Cerita', '$a$ and $b$ are natural numbers. $a + 8$ is three times $b$, and the sum of $a$ and $b$ is $60$. Find $a - b$.', '$a$ dan $b$ adalah bilangan asli. $a + 8$ adalah tiga kali $b$, dan jumlah $a$ dan $b$ adalah $60$. Tentukan $a - b$.', o('$26$', '$34$', '$43$', '$60$'), 'A'),
-        mk(11, 'Aljabar', 'If $\\frac{x}{3} + \\frac{x+3}{6} = \\frac{7}{2}$, find the value of $4x - 3$.', 'Jika $\\frac{x}{3} + \\frac{x+3}{6} = \\frac{7}{2}$, tentukan nilai dari $4x - 3$.', o('$15$', '$18$', '$24$', '$21$'), 'D'),
-        mk(12, 'Aljabar', 'Find the value of $n$ if $\\left(\\frac{1}{2}\\right)^{-3n} = 64$.', 'Tentukan nilai $n$ jika $\\left(\\frac{1}{2}\\right)^{-3n} = 64$.', o('$1$', '$2$', '$3$', '$6$'), 'B'),
-        mk(13, 'Aljabar', 'What is the product of $x$ and $y$ if $x - 3y = 5$ and $2x - 5y = 13$?', 'Berapakah hasil kali $x$ dan $y$ jika $x - 3y = 5$ dan $2x - 5y = 13$?', o('$42$', '$28$', '$17$', '$56$'), 'A'),
-        mk(14, 'Aljabar', 'Simplify: $\\dfrac{2100^2 + 210^2}{30^2 + 3^2}$.', 'Sederhanakan: $\\dfrac{2100^2 + 210^2}{30^2 + 3^2}$.', o('$700$', '$4900$', '$490$', '$2450$'), 'B'),
-        mk(15, 'Geometri', 'The figure shows a rectangle $12$ cm by $7$ cm with a $3$ cm by $3$ cm square removed from one corner. Find the sum of its area (in cm$^2$) and its perimeter (in cm).', 'Gambar menunjukkan persegi panjang $12$ cm kali $7$ cm dengan persegi $3$ cm kali $3$ cm yang dipotong dari satu sudutnya. Tentukan jumlah luas (dalam cm$^2$) dan kelilingnya (dalam cm).', o('$103$', '$123$', '$113$', '$150$'), 'C', fig15),
-        mk(16, 'Geometri', 'Find the surface area (in cm$^2$) of a rectangular box with length $8$ cm, width $5$ cm, and height $3$ cm.', 'Tentukan luas permukaan (dalam cm$^2$) balok dengan panjang $8$ cm, lebar $5$ cm, dan tinggi $3$ cm.', o('$79$', '$120$', '$316$', '$158$'), 'D'),
-        mk(17, 'Geometri', 'A rectangle has width $6$ cm and length $(2x + 1)$ cm. Its area is $78$ cm$^2$. Find $x$.', 'Sebuah persegi panjang memiliki lebar $6$ cm dan panjang $(2x + 1)$ cm. Luasnya $78$ cm$^2$. Tentukan $x$.', o('$6$', '$5$', '$7$', '$13$'), 'A'),
-        mk(18, 'Teori Bilangan', 'Find the digit $x$ that makes the 5-digit number $684x5$ divisible by $9$.', 'Tentukan angka $x$ yang membuat bilangan 5 digit $684x5$ habis dibagi $9$.', o('$3$', '$9$', '$4$', '$5$'), 'C'),
-        mk(19, 'Teori Bilangan', 'Which of the following 4-digit numbers is divisible by both $12$ and $15$?', 'Manakah bilangan 4 digit berikut yang habis dibagi $12$ dan $15$?', o('$1830$', '$3450$', '$4570$', '$2340$'), 'D'),
-        mk(20, 'Teori Bilangan', 'Franky wants to share $48$ pencils and $72$ erasers equally among his friends, with nothing left over. What is the maximum number of friends he can have?', 'Franky ingin membagikan $48$ pensil dan $72$ penghapus secara merata kepada teman-temannya tanpa sisa. Berapa jumlah teman maksimal yang bisa ia miliki?', o('$12$', '$24$', '$144$', '$6$'), 'B'),
-        mk(21, 'Kombinatorika & Peluang', 'A coach has 7 players and wants to choose 3 of them as a leadership group. How many different groups can be chosen?', 'Seorang pelatih memiliki 7 pemain dan ingin memilih 3 di antaranya sebagai kelompok pemimpin. Berapa banyak kelompok berbeda yang dapat dipilih?', o('$35$', '$21$', '$210$', '$42$'), 'A'),
-        mk(22, 'Kombinatorika & Peluang', 'A fair coin is flipped three times. What is the probability of getting three tails?', 'Sebuah koin dilempar tiga kali. Berapakah peluang mendapatkan tiga sisi ekor?', o('$\\frac{1}{3}$', '$\\frac{1}{6}$', '$\\frac{1}{4}$', '$\\frac{1}{8}$'), 'D'),
-        mk(23, 'Pola & Deret', 'Find the next number: $3, 8, 15, 24, 35, \\ ?$', 'Tentukan bilangan berikutnya: $3, 8, 15, 24, 35, \\ ?$', o('$46$', '$48$', '$49$', '$50$'), 'B'),
-        mk(24, 'Pola & Deret', 'Calculate: $5 + 9 + 13 + 17 + \\cdots + 97 + 101$.', 'Hitunglah: $5 + 9 + 13 + 17 + \\cdots + 97 + 101$.', o('$1250$', '$1352$', '$1325$', '$2650$'), 'C'),
-        mk(25, 'Pola & Deret', 'Calculate: $900 - 890 + 880 - 870 + \\cdots + 20 - 10$.', 'Hitunglah: $900 - 890 + 880 - 870 + \\cdots + 20 - 10$.', o('$450$', '$900$', '$400$', '$495$'), 'A')
+        mk(1, 'Aritmetika',
+          'Find the value of $2026 + 206 + 20 - 6$.',
+          'Tentukan nilai dari $2026 + 206 + 20 - 6$.',
+          o('$2236$', '$2246$', '$2256$', '$2146$'), 'B'),
+
+        mk(2, 'Aritmetika',
+          'Calculate: $31.40 - 8.25 + 14.9 - 17.6 - 3.45$.',
+          'Hitunglah: $31.40 - 8.25 + 14.9 - 17.6 - 3.45$.',
+          o('$15.5$', '$18.5$', '$19$', '$17$'), 'D'),
+
+        mk(3, 'Aritmetika',
+          'Find $\\dfrac{3}{5}$ of $135$.',
+          'Tentukan $\\dfrac{3}{5}$ dari $135$.',
+          o('$75$', '$81$', '$85$', '$90$'), 'B'),
+
+        mk(4, 'Aritmetika',
+          'Calculate: $24 \\times \\left(7 - \\dfrac{1}{3}\\right) \\div \\left(2 + \\dfrac{2}{3}\\right) \\times 4$.',
+          'Hitunglah: $24 \\times \\left(7 - \\dfrac{1}{3}\\right) \\div \\left(2 + \\dfrac{2}{3}\\right) \\times 4$.',
+          o('$60$', '$180$', '$240$', '$320$'), 'C'),
+
+        mk(5, 'Soal Cerita',
+          'A farmer has $40$ animals in his barn, all chickens and rabbits. He counts $112$ legs in total. How many chickens and rabbits are there?',
+          'Seorang petani memiliki $40$ hewan di kandangnya, semuanya ayam dan kelinci. Ia menghitung total $112$ kaki. Berapa banyak ayam dan kelinci?',
+          o('$20$ chickens and $20$ rabbits', '$28$ chickens and $12$ rabbits', '$24$ chickens and $16$ rabbits', '$16$ chickens and $24$ rabbits'),
+          'C', null,
+          o('$20$ ayam dan $20$ kelinci', '$28$ ayam dan $12$ kelinci', '$24$ ayam dan $16$ kelinci', '$16$ ayam dan $24$ kelinci')),
+
+        mk(6, 'Soal Cerita',
+          'A pump fills a tank at a rate of $4$ gallons every $8$ seconds. If fuel costs $\\$2.50$ per gallon, how long does it take to fill the tank with $\\$60$ worth of fuel?',
+          'Sebuah pompa mengisi tangki dengan kecepatan $4$ galon setiap $8$ detik. Jika bahan bakar berharga $\\$2{,}50$ per galon, berapa lama waktu untuk mengisi tangki dengan bahan bakar senilai $\\$60$?',
+          o('$48$ seconds', '$40$ seconds', '$60$ seconds', '$24$ seconds'),
+          'A', null,
+          o('$48$ detik', '$40$ detik', '$60$ detik', '$24$ detik')),
+
+        mk(7, 'Soal Cerita',
+          'Dina fell asleep at 9:50 PM and woke up to her alarm at 5:15 AM the next morning. How long did she sleep?',
+          'Dina tertidur pukul $21.50$ dan terbangun oleh alarm pukul $05.15$ keesokan paginya. Berapa lama ia tidur?',
+          o('$7$ h $15$ min', '$7$ h $35$ min', '$8$ h $25$ min', '$7$ h $25$ min'),
+          'D', null,
+          o('$7$ jam $15$ menit', '$7$ jam $35$ menit', '$8$ jam $25$ menit', '$7$ jam $25$ menit')),
+
+        mk(8, 'Soal Cerita',
+          'Mrs. Rina wants to give candies to her students. If she gives each student $8$ candies, she has $5$ candies left. If she gives each student $10$ candies, she is short of $11$ candies. How many students are there?',
+          'Bu Rina ingin membagikan permen kepada murid-muridnya. Jika setiap murid diberi $8$ permen, tersisa $5$ permen. Jika setiap murid diberi $10$ permen, kurang $11$ permen. Berapa banyak murid?',
+          o('$6$', '$8$', '$11$', '$16$'), 'B'),
+
+        mk(9, 'Soal Cerita',
+          'Mr. Anton gave stickers to his students. If he gave $12$ stickers to each student, he would be short of $8$ stickers. If he gave $9$ stickers to each student, $22$ stickers would be left. How many stickers does Mr. Anton have?',
+          'Pak Anton membagikan stiker kepada murid-muridnya. Jika tiap murid diberi $12$ stiker, kurang $8$ stiker. Jika tiap murid diberi $9$ stiker, tersisa $22$ stiker. Berapa banyak stiker yang dimiliki Pak Anton?',
+          o('$98$', '$104$', '$112$', '$118$'), 'C'),
+
+        mk(10, 'Soal Cerita',
+          '$a$ and $b$ are natural numbers. $a + 8$ is three times $b$, and the sum of $a$ and $b$ is $60$. Find $a - b$.',
+          '$a$ dan $b$ adalah bilangan asli. $a + 8$ adalah tiga kali $b$, dan jumlah $a$ dan $b$ adalah $60$. Tentukan $a - b$.',
+          o('$26$', '$34$', '$43$', '$60$'), 'A'),
+
+        mk(11, 'Aljabar',
+          'If $\\dfrac{x}{3} + \\dfrac{x+3}{6} = \\dfrac{7}{2}$, find the value of $4x - 3$.',
+          'Jika $\\dfrac{x}{3} + \\dfrac{x+3}{6} = \\dfrac{7}{2}$, tentukan nilai dari $4x - 3$.',
+          o('$15$', '$18$', '$24$', '$21$'), 'D'),
+
+        mk(12, 'Aljabar',
+          'Find the value of $n$ if $\\left(\\dfrac{1}{2}\\right)^{-3n} = 64$.',
+          'Tentukan nilai $n$ jika $\\left(\\dfrac{1}{2}\\right)^{-3n} = 64$.',
+          o('$1$', '$2$', '$3$', '$6$'), 'B'),
+
+        mk(13, 'Aljabar',
+          'What is the product of $x$ and $y$ if $x - 3y = 5$ and $2x - 5y = 13$?',
+          'Berapakah hasil kali $x$ dan $y$ jika $x - 3y = 5$ dan $2x - 5y = 13$?',
+          o('$42$', '$28$', '$17$', '$56$'), 'A'),
+
+        mk(14, 'Aljabar',
+          'Simplify: $\\dfrac{2100^2 + 210^2}{30^2 + 3^2}$.',
+          'Sederhanakan: $\\dfrac{2100^2 + 210^2}{30^2 + 3^2}$.',
+          o('$700$', '$4900$', '$490$', '$2450$'), 'B'),
+
+        mk(15, 'Geometri',
+          'The figure shows a rectangle $12\\text{ cm}$ by $7\\text{ cm}$ with a $3\\text{ cm}$ by $3\\text{ cm}$ square removed from one corner. Find the sum of its area (in $\\text{cm}^2$) and its perimeter (in $\\text{cm}$).',
+          'Gambar menunjukkan persegi panjang berukuran $12\\text{ cm} \\times 7\\text{ cm}$ dengan persegi $3\\text{ cm} \\times 3\\text{ cm}$ yang dipotong dari salah satu sudutnya. Tentukan jumlah luas (dalam $\\text{cm}^2$) dan kelilingnya (dalam $\\text{cm}$).',
+          o('$103$', '$123$', '$113$', '$150$'), 'C', fig15),
+
+        mk(16, 'Geometri',
+          'Find the surface area (in $\\text{cm}^2$) of a rectangular box with length $8\\text{ cm}$, width $5\\text{ cm}$, and height $3\\text{ cm}$.',
+          'Tentukan luas permukaan (dalam $\\text{cm}^2$) balok dengan panjang $8\\text{ cm}$, lebar $5\\text{ cm}$, dan tinggi $3\\text{ cm}$.',
+          o('$79$', '$120$', '$316$', '$158$'), 'D'),
+
+        mk(17, 'Geometri',
+          'A rectangle has width $6\\text{ cm}$ and length $(2x + 1)\\text{ cm}$. Its area is $78\\text{ cm}^2$. Find $x$.',
+          'Sebuah persegi panjang memiliki lebar $6\\text{ cm}$ dan panjang $(2x + 1)\\text{ cm}$. Luasnya $78\\text{ cm}^2$. Tentukan $x$.',
+          o('$6$', '$5$', '$7$', '$13$'), 'A'),
+
+        mk(18, 'Teori Bilangan',
+          'Find the digit $x$ that makes the $5$-digit number $684x5$ divisible by $9$.',
+          'Tentukan angka $x$ yang membuat bilangan $5$ digit $684x5$ habis dibagi $9$.',
+          o('$3$', '$9$', '$4$', '$5$'), 'C'),
+
+        mk(19, 'Teori Bilangan',
+          'Which of the following $4$-digit numbers is divisible by both $12$ and $15$?',
+          'Manakah bilangan $4$ digit berikut yang habis dibagi $12$ dan $15$?',
+          o('$1830$', '$3450$', '$4570$', '$2340$'), 'D'),
+
+        mk(20, 'Teori Bilangan',
+          'Franky wants to share $48$ pencils and $72$ erasers equally among his friends, with nothing left over. What is the maximum number of friends he can have?',
+          'Franky ingin membagikan $48$ pensil dan $72$ penghapus secara merata kepada teman-temannya tanpa sisa. Berapa jumlah teman maksimal yang bisa ia miliki?',
+          o('$12$', '$24$', '$144$', '$6$'), 'B'),
+
+        mk(21, 'Kombinatorika & Peluang',
+          'A coach has $7$ players and wants to choose $3$ of them as a leadership group. How many different groups can be chosen?',
+          'Seorang pelatih memiliki $7$ pemain dan ingin memilih $3$ di antaranya sebagai kelompok pemimpin. Berapa banyak kelompok berbeda yang dapat dipilih?',
+          o('$35$', '$21$', '$210$', '$42$'), 'A'),
+
+        mk(22, 'Kombinatorika & Peluang',
+          'A fair coin is flipped three times. What is the probability of getting three tails?',
+          'Sebuah koin setimbang dilempar tiga kali. Berapakah peluang mendapatkan tiga sisi ekor?',
+          o('$\\dfrac{1}{3}$', '$\\dfrac{1}{6}$', '$\\dfrac{1}{4}$', '$\\dfrac{1}{8}$'), 'D'),
+
+        mk(23, 'Pola & Deret',
+          'Find the next number: $3, 8, 15, 24, 35, \\,?$',
+          'Tentukan bilangan berikutnya: $3, 8, 15, 24, 35, \\,?$',
+          o('$46$', '$48$', '$49$', '$50$'), 'B'),
+
+        mk(24, 'Pola & Deret',
+          'Calculate: $5 + 9 + 13 + 17 + \\cdots + 97 + 101$.',
+          'Hitunglah: $5 + 9 + 13 + 17 + \\cdots + 97 + 101$.',
+          o('$1250$', '$1352$', '$1325$', '$2650$'), 'C'),
+
+        mk(25, 'Pola & Deret',
+          'Calculate: $900 - 890 + 880 - 870 + \\cdots + 20 - 10$.',
+          'Hitunglah: $900 - 890 + 880 - 870 + \\cdots + 20 - 10$.',
+          o('$450$', '$900$', '$400$', '$495$'), 'A')
       ];
     })();
+
+    const OPTION_KEYS = ['A', 'B', 'C', 'D'];
+    const TOPIC_ORDER = [
+      'Aritmetika',
+      'Soal Cerita',
+      'Aljabar',
+      'Geometri',
+      'Teori Bilangan',
+      'Kombinatorika & Peluang',
+      'Pola & Deret'
+    ];
+
+    // -------------------------------------------------------------------------
+    // QUESTION LANGUAGE SWITCH (EN | ID)
+    // -------------------------------------------------------------------------
+    const LANG_STORAGE_KEY = 'fiso26_cat4_cbt_lang';
+    let questionLang = 'en';
+    try {
+      const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+      if (savedLang === 'id' || savedLang === 'en') questionLang = savedLang;
+    } catch (e) {}
+
+    function getQuestionStem(q) {
+      return questionLang === 'id' && q.stemId ? q.stemId : q.stem;
+    }
+
+    function getQuestionOptions(q) {
+      return questionLang === 'id' && q.optionsId ? q.optionsId : q.options;
+    }
+
+    function syncLangButtons() {
+      document.querySelectorAll('.lang-toggle-btn').forEach(btn => {
+        const active = btn.dataset.langBtn === questionLang;
+        btn.classList.toggle('bg-[#0f766e]', active);
+        btn.classList.toggle('dark:bg-[#2dd4bf]', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('dark:text-[#141311]', active);
+        btn.classList.toggle('text-[#57534e]', !active);
+        btn.classList.toggle('dark:text-[#a8a29e]', !active);
+        btn.classList.toggle('hover:bg-[#f1ece3]', !active);
+        btn.classList.toggle('dark:hover:bg-[#36332e]', !active);
+      });
+    }
+
+    function setQuestionLang(lang) {
+      if (lang !== 'en' && lang !== 'id') return;
+      questionLang = lang;
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
+      syncLangButtons();
+
+      const examVisible = !document.getElementById('exam-screen').classList.contains('hidden');
+      const resultVisible = !document.getElementById('result-screen').classList.contains('hidden');
+      if (examVisible) {
+        goToQuestion(examState.currentIdx);
+      } else if (resultVisible) {
+        renderReviewList();
+      }
+    }
 
     // -------------------------------------------------------------------------
     // ACCESSIBILITY FONT SCALE CONTROLS (A- / A+)
@@ -1037,10 +1207,8 @@
             showToast('Mode layar penuh tidak diizinkan browser.', 'info');
           });
         }
-      } else {
-        if (document.exitFullscreen) {
-          document.exitFullscreen().catch(() => {});
-        }
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
       }
     }
 
@@ -1060,6 +1228,8 @@
     // -------------------------------------------------------------------------
     const STORAGE_KEY = 'fiso_cbt_g56_2026_v1';
     const EXAM_DURATION_SEC = 50 * 60;
+    const POINTS_PER_CORRECT = 4;
+    const MAX_SCORE = QUESTIONS.length * POINTS_PER_CORRECT;
 
     let examState = {
       studentName: '',
@@ -1067,6 +1237,7 @@
       currentIdx: 0,
       answers: {}, // { index: 'A' | 'B' | 'C' | 'D' }
       flags: {},   // { index: true }
+      endTime: null,
       remainingSeconds: EXAM_DURATION_SEC,
       isPaused: false,
       startTime: null,
@@ -1124,9 +1295,7 @@
 
       if (!saved.isPaused) {
         examState.remainingSeconds = Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000));
-      }
-
-      if (saved.isPaused) {
+      } else {
         examState.remainingSeconds = saved.remainingSeconds;
         examState.isPaused = true;
         const overlay = document.getElementById('pause-overlay');
@@ -1148,12 +1317,13 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       syncThemeButtons();
+      syncLangButtons();
       const saved = loadProgress();
       if (!saved || !saved.studentName) return;
       const answered = Object.keys(saved.answers || {}).length;
       openModal(
         'Lanjutkan Tryout Sebelumnya?',
-        `<p>Ditemukan sesi tryout yang belum selesai atas nama <strong class="text-[#1c1917] dark:text-[#f5f3ef]">${saved.studentName}</strong> (${answered} dari 25 soal sudah dijawab). Waktu ujian tetap berjalan selama halaman tertutup, kecuali saat sedang dijeda.</p>`,
+        `<p>Ditemukan sesi tryout yang belum selesai atas nama <strong class="text-[#1c1917] dark:text-[#f5f3ef]">${saved.studentName}</strong> (${answered} dari ${QUESTIONS.length} soal sudah dijawab). Waktu ujian tetap berjalan selama halaman tertutup, kecuali saat sedang dijeda.</p>`,
         [
           {
             label: 'Mulai Baru',
@@ -1196,7 +1366,7 @@
     function handleStartExam(event) {
       event.preventDefault();
       const nameVal = document.getElementById('input-student-name').value.trim();
-      const classVal = document.getElementById('input-student-class').value.trim() || 'Kelas 5';
+      const classVal = document.getElementById('input-student-class').value.trim() || 'Grade 5–6';
       if (!nameVal) return;
 
       examState = {
@@ -1284,11 +1454,11 @@
       examState.currentIdx = idx;
       const q = QUESTIONS[idx];
 
-      // Zero-padded editorial number (01 - 25) for printed Olympiad header
       document.getElementById('q-current-number').textContent = String(q.num).padStart(2, '0');
+      document.getElementById('q-topic-label').textContent = q.topic;
 
       const stemEl = document.getElementById('q-stem-container');
-      stemEl.innerHTML = q.stem;
+      stemEl.innerHTML = getQuestionStem(q);
       renderKaTeX(stemEl);
 
       const diagEl = document.getElementById('q-diagram-container');
@@ -1305,37 +1475,29 @@
       optsEl.innerHTML = '';
       const chosen = examState.answers[idx];
 
-      const clearBtn = document.getElementById('btn-clear-answer');
-      if (chosen) {
-        clearBtn.classList.remove('hidden');
-      } else {
-        clearBtn.classList.add('hidden');
-      }
+      document.getElementById('btn-clear-answer').classList.toggle('hidden', !chosen);
 
-      // Render A, B, C, D in column-flow 2x2 grid (A & C top row, B & D bottom row on sm+)
-      ['A', 'B', 'C', 'D'].forEach(letter => {
+      const optsData = getQuestionOptions(q);
+      OPTION_KEYS.forEach((letter) => {
         const isSelected = chosen === letter;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.onclick = () => toggleOption(letter);
-        btn.className = `w-full h-full text-left p-3.5 sm:p-4 rounded-xl border transition flex items-center gap-3.5 cursor-pointer ${
-          isSelected
-            ? 'border-[#0f766e] dark:border-[#2dd4bf] bg-[#f0fdfa] dark:bg-[#2dd4bf]/15 ring-1 ring-[#0f766e] dark:ring-[#2dd4bf]'
-            : 'border-[#e5dfd3] dark:border-[#36332e] hover:border-[#0f766e]/50 dark:hover:border-[#2dd4bf]/50 hover:bg-[#f7f4ef] dark:hover:bg-[#292723] bg-[#fffdf9] dark:bg-[#1f1e1b]'
-        }`;
+        btn.className = isSelected
+          ? 'w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-[#0f766e] dark:border-[#2dd4bf] bg-[#f0fdfa] dark:bg-[#2dd4bf]/15 transition cursor-pointer flex items-center gap-3.5 shadow-2xs'
+          : 'w-full text-left p-3.5 sm:p-4 rounded-xl border border-[#d6cfc2] dark:border-[#46423a] bg-[#fffdf9] dark:bg-[#1f1e1b] hover:border-[#0f766e]/60 dark:hover:border-[#2dd4bf]/60 hover:bg-[#f7f4ef] dark:hover:bg-[#292723] transition cursor-pointer flex items-center gap-3.5';
 
-        // Circular LJK / Bubble-Sheet Indicator
+        const badgeClass = isSelected
+          ? 'w-8 h-8 rounded-lg bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] font-mono font-bold text-sm flex items-center justify-center shrink-0'
+          : 'w-8 h-8 rounded-lg bg-[#f1ece3] dark:bg-[#292723] text-[#1c1917] dark:text-[#f5f3ef] border border-[#d6cfc2] dark:border-[#46423a] font-mono font-bold text-sm flex items-center justify-center shrink-0';
+
         btn.innerHTML = `
-          <span class="w-9 h-9 rounded-full border-2 flex items-center justify-center font-mono font-bold text-sm shrink-0 transition ${
-            isSelected
-              ? 'bg-[#0f766e] dark:bg-[#2dd4bf] border-[#0f766e] dark:border-[#2dd4bf] text-white dark:text-[#141311]'
-              : 'bg-[#fffdf9] dark:bg-[#292723] border-[#a8a29e] dark:border-[#57534e] text-[#1c1917] dark:text-[#f5f3ef]'
-          }">${letter}</span>
-          <div class="math-content scalable-option option-text font-medium flex-1">${q.options[letter]}</div>
+          <span class="${badgeClass}">${letter}</span>
+          <span class="math-content option-text scalable-option font-medium flex-1">${optsData[letter]}</span>
         `;
         optsEl.appendChild(btn);
-        renderKaTeX(btn);
       });
+      renderKaTeX(optsEl);
 
       const isFirst = idx === 0;
       const isLast = idx === QUESTIONS.length - 1;
@@ -1351,7 +1513,7 @@
         flagBtn.className = 'px-4 py-2.5 rounded-xl border border-[#f59e0b] bg-[#fef3c7] dark:bg-[#78350f]/50 text-[#92400e] dark:text-[#fde68a] font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer';
         mobFlagBtn.className = 'py-2.5 px-2 rounded-xl border border-[#f59e0b] bg-[#fef3c7] dark:bg-[#78350f]/50 text-[#92400e] dark:text-[#fde68a] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer';
       } else {
-        flagBtn.className = 'px-4 py-2.5 rounded-xl border border-[#d6cfc2] dark:border-[#46423a] bg-[#fffdf9] dark:bg-[#1f1e1b] hover:bg-[#fef3c7]/50 dark:hover:bg-[#78350f]/25 text-[#1c1917] dark:text-[#f5f3ef] font-semibold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer';
+        flagBtn.className = 'px-4 py-2.5 rounded-xl border border-[#d6cfc2] dark:border-[#46423a] bg-[#fffdf9] dark:bg-[#1f1e1b] hover:bg-[#fef3c7]/50 dark:hover:bg-[#78350f]/15 text-[#1c1917] dark:text-[#f5f3ef] font-semibold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer';
         mobFlagBtn.className = 'py-2.5 px-2 rounded-xl border border-[#e5dfd3] dark:border-[#36332e] bg-[#fffdf9] dark:bg-[#1f1e1b] text-[#1c1917] dark:text-[#f5f3ef] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer';
       }
 
@@ -1402,8 +1564,8 @@
       const answeredCount = Object.keys(examState.answers).length;
       const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
 
-      document.getElementById('nav-progress-badge').textContent = `${answeredCount} / 25 Dijawab`;
-      document.getElementById('mob-progress-text').textContent = `${answeredCount}/25`;
+      document.getElementById('nav-progress-badge').textContent = `${answeredCount} / ${QUESTIONS.length} Dijawab`;
+      document.getElementById('mob-progress-text').textContent = `${answeredCount}/${QUESTIONS.length}`;
       document.getElementById('exam-progress-bar').style.width = `${pct}%`;
 
       let activeBtn = null;
@@ -1431,13 +1593,11 @@
           btn.insertAdjacentHTML('beforeend',
             '<span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#0f766e] dark:bg-[#2dd4bf] border-2 border-[#fffdf9] dark:border-[#1f1e1b]"></span>');
         }
-        if (isCurrent) {
-          activeBtn = btn;
-        }
+        if (isCurrent) activeBtn = btn;
         grid.appendChild(btn);
       });
 
-      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+      if (window.innerWidth < 1024 && activeBtn && typeof activeBtn.scrollIntoView === 'function') {
         activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
     }
@@ -1452,7 +1612,7 @@
         `
           <p>Apakah kamu sudah yakin ingin mengakhiri sesi tryout dan melihat skor akhir, rincian topik, beserta kunci jawabannya?</p>
           <div class="bg-[#f7f4ef] dark:bg-[#292723] border border-[#e5dfd3] dark:border-[#36332e] rounded-xl p-3.5 space-y-1.5 text-xs font-semibold">
-            <div class="flex justify-between"><span>Soal Dijawab:</span> <span class="font-mono text-[#0f766e] dark:text-[#2dd4bf] font-bold">${answered} soal</span></div>
+            <div class="flex justify-between"><span>Soal Dijawab:</span> <span class="font-mono text-[#0f766e] dark:text-[#2dd4bf] font-bold">${answered} / ${QUESTIONS.length} soal</span></div>
             <div class="flex justify-between"><span>Soal Kosong (0 poin):</span> <span class="font-mono text-[#57534e] dark:text-[#a8a29e] font-bold">${blank} soal</span></div>
             <div class="flex justify-between"><span>Ditandai Ragu-ragu:</span> <span class="font-mono text-[#92400e] dark:text-[#fde68a] font-bold">${flagged} soal</span></div>
           </div>
@@ -1494,9 +1654,8 @@
       let wrong = 0;
       let blank = 0;
 
-      const topicOrder = ['Aritmetika', 'Soal Cerita', 'Aljabar', 'Geometri', 'Teori Bilangan', 'Kombinatorika & Peluang', 'Pola & Deret'];
       const topicStats = {};
-      topicOrder.forEach(t => {
+      TOPIC_ORDER.forEach(t => {
         topicStats[t] = { topic: t, total: 0, correct: 0, wrong: 0, blank: 0 };
       });
 
@@ -1517,8 +1676,7 @@
         }
       });
 
-      const totalPoints = correct * 4;
-      const percentage = Math.round((totalPoints / 100) * 100);
+      const totalPoints = correct * POINTS_PER_CORRECT;
 
       document.getElementById('exam-screen').classList.add('hidden');
       document.getElementById('result-screen').classList.remove('hidden');
@@ -1527,13 +1685,13 @@
       document.getElementById('res-participant-label').textContent = `${examState.studentName} • ${examState.studentClass}`;
       document.getElementById('res-duration-label').textContent = `Waktu pengerjaan: ${mins} menit ${secs} detik`;
       document.getElementById('res-total-points').textContent = totalPoints;
-      document.getElementById('res-percentage-label').textContent = `Maksimal 100 Poin (${percentage}%)`;
+      document.getElementById('res-percentage-label').textContent = `Maksimal ${MAX_SCORE} Poin (${correct} / ${QUESTIONS.length} Benar)`;
 
       document.getElementById('res-count-correct').textContent = correct;
       document.getElementById('res-count-wrong').textContent = wrong;
       document.getElementById('res-count-blank').textContent = blank;
 
-      const topicList = topicOrder.map(t => {
+      const topicList = TOPIC_ORDER.map(t => {
         const item = topicStats[t];
         const acc = item.total > 0 ? Math.round((item.correct / item.total) * 100) : 0;
         return { ...item, accuracy: acc };
@@ -1612,6 +1770,32 @@
           cardBorder = 'border-rose-300 dark:border-rose-800/70';
         }
 
+        const optsData = getQuestionOptions(q);
+        const optionsHtml = OPTION_KEYS.map(letter => {
+          const isKey = letter === q.answer;
+          const isPickedWrong = letter === picked && !isKey;
+
+          let optClass = 'bg-[#f7f4ef]/60 dark:bg-[#292723]/60 border-[#e5dfd3] dark:border-[#36332e]';
+          let tag = '';
+          if (isKey) {
+            optClass = 'review-option-key bg-emerald-50/85 dark:bg-emerald-950/40 border-emerald-400 dark:border-emerald-700 font-semibold';
+            tag = letter === picked
+              ? '<span class="ml-auto text-[11px] font-bold text-[#047857] dark:text-[#34d399] shrink-0">✓ Jawabanmu</span>'
+              : '<span class="ml-auto text-[11px] font-bold text-[#047857] dark:text-[#34d399] shrink-0">✓ Kunci</span>';
+          } else if (isPickedWrong) {
+            optClass = 'review-option-wrong bg-rose-50/85 dark:bg-rose-950/40 border-rose-400 dark:border-rose-700 font-semibold';
+            tag = '<span class="ml-auto text-[11px] font-bold text-[#be123c] dark:text-[#fb7185] shrink-0">✕ Jawabanmu</span>';
+          }
+
+          return `
+            <div class="px-3.5 py-2.5 rounded-xl border ${optClass} flex items-center gap-2.5 text-xs sm:text-sm option-text">
+              <span class="font-mono font-bold shrink-0">${letter}.</span>
+              <span class="math-content flex-1">${optsData[letter]}</span>
+              ${tag}
+            </div>
+          `;
+        }).join('');
+
         const card = document.createElement('article');
         card.className = `print-avoid-break bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border ${cardBorder} p-5 sm:p-6 space-y-4`;
 
@@ -1624,28 +1808,11 @@
             ${statusBadge}
           </div>
 
-          <div class="math-content review-stem text-sm sm:text-base">${q.stem}</div>
+          <div class="math-content review-stem text-sm sm:text-base">${getQuestionStem(q)}</div>
 
           ${q.diagram ? `<div class="py-1 flex justify-center">${wrapZoomableDiagram(q.diagram, idx)}</div>` : ''}
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-2 sm:grid-flow-col gap-2.5 text-xs sm:text-sm">
-            ${['A', 'B', 'C', 'D'].map(letter => {
-              const isKey = q.answer === letter;
-              const isUserPick = picked === letter;
-              let boxClass = 'bg-[#f7f4ef] dark:bg-[#292723] border-[#e5dfd3] dark:border-[#36332e] option-text';
-              if (isKey) boxClass = 'review-option-key bg-emerald-50/80 dark:bg-emerald-950/35 border-emerald-400 dark:border-emerald-700 option-text font-bold';
-              else if (isUserPick && !isKey) boxClass = 'review-option-wrong bg-rose-50/80 dark:bg-rose-950/35 border-rose-400 dark:border-rose-700 option-text font-semibold';
-
-              return `
-                <div class="h-full p-3 rounded-xl border ${boxClass} flex items-center gap-2.5">
-                  <span class="w-6 h-6 rounded-full border border-current flex items-center justify-center font-mono font-bold text-xs shrink-0">${letter}</span>
-                  <div class="math-content option-text flex-1">${q.options[letter]}</div>
-                  ${isKey ? '<span class="px-1.5 py-0.5 rounded bg-[#047857] text-white text-[10px] font-bold uppercase shrink-0">Kunci</span>' : ''}
-                  ${isUserPick && !isKey ? '<span class="px-1.5 py-0.5 rounded bg-[#be123c] text-white text-[10px] font-bold uppercase shrink-0">Pilihanmu</span>' : ''}
-                </div>
-              `;
-            }).join('')}
-          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
         `;
 
         container.appendChild(card);
@@ -1719,6 +1886,7 @@
       const examVisible = !document.getElementById('exam-screen').classList.contains('hidden');
       const modalOpen = !document.getElementById('modal-overlay').classList.contains('hidden');
       if (!examVisible || modalOpen || examState.isPaused || examState.finished) return;
+      if (e.target && e.target.tagName === 'INPUT') return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
 
       const k = e.key.toLowerCase();
