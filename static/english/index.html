@@ -984,6 +984,120 @@
     .btn-next.show { display: block; }
     .btn-next:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-dark); }
 
+    /* Download Overlay Modal */
+    .dl-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .dl-backdrop.open {
+      display: flex;
+    }
+
+    .dl-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 22px 20px 18px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      text-align: center;
+      animation: sheetUp 0.2s ease-out;
+    }
+
+    .dl-icon {
+      font-size: 36px;
+      margin-bottom: 6px;
+    }
+
+    .dl-card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .dl-card p {
+      margin: 0 0 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .dl-progress-track {
+      width: 100%;
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .dl-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .dl-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .dl-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .audio-status-btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 9px;
+      margin-left: auto;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .audio-status-btn.ready {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green-dark);
+    }
+
     /* Footer */
     .footer-note {
       text-align: center;
@@ -1027,7 +1141,7 @@
         <button class="pill-toggle" id="engineToggle" type="button" title="Pilih sumber suara: Rekaman Asli (di-cache) atau Suara HP instan">
           <span id="engineLabel">🎙️ Rekaman</span>
         </button>
-        <span class="audio-status" id="audioStatus">Siap</span>
+        <button class="audio-status-btn" id="audioStatus" type="button" title="Status cache suara offline">Menyiapkan...</button>
       </div>
     </div>
 
@@ -1036,6 +1150,26 @@
     <footer class="footer-note">
       39 bunyi American English (15 Vokal + 24 Konsonan) · Rekaman fonem IPA &amp; kamus US dengan fallback suara HP otomatis.
     </footer>
+  </div>
+
+  <!-- First-Time / Resume Audio Download Overlay -->
+  <div class="dl-backdrop" id="dlModal" role="dialog" aria-modal="true" aria-labelledby="dlHeading">
+    <div class="dl-card">
+      <div class="dl-icon" id="dlIcon">📦</div>
+      <h2 id="dlHeading">Unduh Paket Suara (1x Saja)</h2>
+      <p id="dlDesc">Semua rekaman US (~2,5 MB) akan disimpan permanen di browser HP supaya tiap tombol langsung bunyi tanpa delay. Jika tertutup atau ter-refresh, unduhan otomatis melanjutkan.</p>
+      <div class="dl-progress-track">
+        <div class="dl-progress-fill" id="dlBarFill"></div>
+      </div>
+      <div class="dl-meta">
+        <span id="dlCountText">Menyiapkan daftar suara...</span>
+        <span id="dlPctText">0%</span>
+      </div>
+      <div class="dl-actions">
+        <button class="btn-primary" id="dlRetryBtn" type="button" style="display:none;">🔄 Coba Lanjutkan Unduhan</button>
+        <button class="btn-ghost" id="dlCloseBtn" type="button" style="display:none;">Tutup</button>
+      </div>
+    </div>
   </div>
 
   <!-- Minimal-Pair Quiz Modal -->
@@ -1194,7 +1328,7 @@
       'ɚ': {
         id: 'ɚ', ipa: 'ɚ', type: 'vowel', name: 'Vokal ber-R Amerika ("bird")',
         cardWords: ['b[ir]d', 'teach[er]'],
-        wikiFile: 'En-us-err.ogg',
+        wikiFile: 'En-us-er.ogg',
         words: [
           { w: 'b[ir]d', p: 'bird', ipa: '/bɚd/', id: 'burung' },
           { w: 'teach[er]', p: 'teacher', ipa: '/ˈtitʃɚ/', id: 'guru' },
@@ -1222,7 +1356,7 @@
       'oʊ': {
         id: 'oʊ', ipa: 'oʊ', type: 'vowel', name: 'Diftong OU ("boat")',
         cardWords: ['b[oa]t', 'g[o]'],
-        wikiFile: 'En-us-oh.ogg',
+        wikiFile: 'En-us-owe.ogg',
         isoFallbackWord: 'oh',
         words: [
           { w: 'b[oa]t', p: 'boat', ipa: '/boʊt/', id: 'perahu' },
@@ -1799,24 +1933,31 @@
     ];
 
     /* ============================================================
-       2. ZERO-DELAY HYBRID AUDIO ENGINE (iOS Safari & Android Ready)
-       - Preloads MP3 bytes into Browser Cache API (persistent) + RAM
+       2. PERSISTENT INDEXEDDB + ZERO-DELAY AUDIO ENGINE
+       - Downloads ALL US Wikimedia MP3s ONCE into IndexedDB (~2.5 MB)
+       - Resumes automatically if closed or refreshed (never restarts!)
        - Decodes into Web Audio AudioBuffer & trims leading silence (0ms!)
-       - NEVER blocks a tap waiting for download: instant local fallback
        ============================================================ */
-    const LS_DICT_KEY = 'eng_sounds_dict_cache_v2';
-    const LS_WIKI_KEY = 'eng_sounds_wiki_cache_v1';
+    const LS_MANIFEST_KEY = 'eng_sounds_manifest_v3';
     const LS_PROG_KEY = 'eng_sounds_progress_v1';
-    const AUDIO_CACHE_NAME = 'eng-sounds-audio-bytes-v1';
+    const LS_PREFS_KEY = 'eng_sounds_prefs_v1';
+    const IDB_NAME = 'EnglishSoundsAudioDB_v1';
+    const IDB_STORE = 'audio_files';
 
-    let dictCache = safeParseLS(LS_DICT_KEY, {});
-    let wikiCache = safeParseLS(LS_WIKI_KEY, {});
-    let progress = safeParseLS(LS_PROG_KEY, { xp: 0, taps: {} });
+    const WORD_WIKI_OVERRIDES = {
+      house: 'En-us-house-noun.ogg'
+    };
 
-    // RAM caches for <10ms instant playback
-    const decodedBufferMap = new Map(); // url -> { buffer, startOffset }
-    const blobUrlMap = new Map();       // url -> objectURL
-    const preloadInFlight = new Set();
+    let manifest = safeParseLS(LS_MANIFEST_KEY, {});
+    let progress = safeParseLS(LS_PROG_KEY, { xp: 0, taps: {}, quizScore: 0, quizStreak: 0 });
+    let savedPrefs = safeParseLS(LS_PREFS_KEY, {});
+
+    // RAM caches for <2ms instant playback
+    const decodedBufferMap = new Map(); // cacheKey -> { buffer, startOffset }
+    const blobUrlMap = new Map();       // cacheKey -> objectURL
+    let idbReadyKeys = new Set();
+    let audioDbPromise = null;
+    let isDownloadingAll = false;
 
     const sharedAudio = new Audio();
     sharedAudio.preload = 'auto';
@@ -1827,6 +1968,72 @@
     let audioUnlocked = false;
     let sequenceToken = 0;
     let preferredVoice = null;
+
+    function openAudioDB() {
+      if (audioDbPromise) return audioDbPromise;
+      audioDbPromise = new Promise((resolve) => {
+        if (!('indexedDB' in window)) return resolve(null);
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+      return audioDbPromise;
+    }
+
+    async function idbGetAllKeys() {
+      const db = await openAudioDB();
+      if (!db) return new Set();
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).getAllKeys();
+          req.onsuccess = () => resolve(new Set(req.result || []));
+          req.onerror = () => resolve(new Set());
+        } catch {
+          resolve(new Set());
+        }
+      });
+    }
+
+    async function idbGet(key) {
+      const db = await openAudioDB();
+      if (!db) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
+    async function idbPut(key, arrayBuffer) {
+      const db = await openAudioDB();
+      if (!db) return false;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(arrayBuffer, key);
+          tx.oncomplete = () => { idbReadyKeys.add(key); resolve(true); };
+          tx.onerror = () => resolve(false);
+        } catch {
+          resolve(false);
+        }
+      });
+    }
 
     function getAudioContext() {
       if (!audioCtx) {
@@ -1839,12 +2046,12 @@
       return audioCtx;
     }
 
-    // Unlock both AudioContext & HTMLAudioElement on first iOS user tap
+    // Unlock both AudioContext & HTMLAudioElement synchronously inside user gesture on iOS
     const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
     function unlockAudioForIOS() {
+      try { getAudioContext(); } catch {}
       if (audioUnlocked) return;
       audioUnlocked = true;
-      try { getAudioContext(); } catch {}
       try {
         sharedAudio.src = SILENT_WAV;
         const p = sharedAudio.play();
@@ -1867,6 +2074,15 @@
 
     function saveLS(key, obj) {
       try { localStorage.setItem(key, JSON.stringify(obj)); } catch {}
+    }
+
+    function savePrefs() {
+      saveLS(LS_PREFS_KEY, {
+        filter: state.filter,
+        slow: state.slow,
+        tapMode: state.tapMode,
+        engine: state.engine
+      });
     }
 
     function pickBestUSVoice() {
@@ -1903,7 +2119,7 @@
       }
     }
 
-    // Find first audible sample so recordings with leading silence feel instant
+    // Trim dead leading silence from studio recordings so playback feels instant
     function findAudioStartOffset(audioBuffer) {
       try {
         const data = audioBuffer.getChannelData(0);
@@ -1917,56 +2133,46 @@
       return 0;
     }
 
-    // Download audio bytes into Browser Cache API (persistent) + RAM (instant)
-    async function preloadAudioBytes(url) {
-      if (!url || decodedBufferMap.has(url) || blobUrlMap.has(url) || preloadInFlight.has(url)) {
-        return true;
-      }
-      preloadInFlight.add(url);
-      try {
-        let response = null;
-        let cache = null;
-        if ('caches' in window) {
-          try {
-            cache = await caches.open(AUDIO_CACHE_NAME);
-            response = await cache.match(url);
-          } catch {}
-        }
-        if (!response) {
-          response = await fetch(url, { mode: 'cors' });
-          if (!response.ok) return false;
-          if (cache) {
-            try { await cache.put(url, response.clone()); } catch {}
-          }
-        }
-        const arrayBuf = await response.arrayBuffer();
-        // Store Blob URL as reliable fallback
+    async function decodeIntoRAM(cacheKey, arrayBuf) {
+      if (decodedBufferMap.has(cacheKey)) return true;
+      if (!blobUrlMap.has(cacheKey)) {
         const blob = new Blob([arrayBuf], { type: 'audio/mpeg' });
-        blobUrlMap.set(url, URL.createObjectURL(blob));
+        blobUrlMap.set(cacheKey, URL.createObjectURL(blob));
+      }
+      const ctx = getAudioContext();
+      if (ctx) {
+        try {
+          const decoded = await ctx.decodeAudioData(arrayBuf.slice(0));
+          decodedBufferMap.set(cacheKey, {
+            buffer: decoded,
+            startOffset: findAudioStartOffset(decoded)
+          });
+          return true;
+        } catch {}
+      }
+      return blobUrlMap.has(cacheKey);
+    }
 
-        // Also decode into Web Audio Buffer for 0ms latency + silence trimming
-        const ctx = getAudioContext();
-        if (ctx) {
-          try {
-            const decoded = await ctx.decodeAudioData(arrayBuf.slice(0));
-            decodedBufferMap.set(url, {
-              buffer: decoded,
-              startOffset: findAudioStartOffset(decoded)
-            });
-          } catch {}
-        }
-        return true;
-      } catch {
-        // CORS-blocked external audio: will fall back to instant TTS or direct stream
-        return false;
-      } finally {
-        preloadInFlight.delete(url);
+    async function warmKeysFromIDB(cacheKeys) {
+      for (const key of cacheKeys) {
+        if (decodedBufferMap.has(key) || !idbReadyKeys.has(key)) continue;
+        const buf = await idbGet(key);
+        if (buf) await decodeIntoRAM(key, buf);
       }
     }
 
-    function playInstantFromMemory(url, rate = 1.0) {
-      // Fastest path: Web Audio AudioBuffer (0ms latency, trimmed leading silence!)
-      const entry = decodedBufferMap.get(url);
+    async function playByCacheKey(cacheKey, rate = 1.0) {
+      // 1. Fastest path: already decoded in RAM (0-2ms!)
+      let entry = decodedBufferMap.get(cacheKey);
+      if (!entry && idbReadyKeys.has(cacheKey)) {
+        // 2. Local IndexedDB (zero internet, ~8-15ms!)
+        const buf = await idbGet(cacheKey);
+        if (buf) {
+          await decodeIntoRAM(cacheKey, buf);
+          entry = decodedBufferMap.get(cacheKey);
+        }
+      }
+
       if (entry && audioCtx) {
         return new Promise((resolve) => {
           try {
@@ -1978,27 +2184,27 @@
             activeBufferSource = src;
             src.onended = () => {
               if (activeBufferSource === src) activeBufferSource = null;
-              resolve();
+              resolve(true);
             };
             src.start(0, entry.startOffset);
           } catch {
-            resolve();
+            resolve(false);
           }
         });
       }
-      // Second fastest: Blob URL already in RAM (<15ms latency)
-      const blobUrl = blobUrlMap.get(url);
+
+      const blobUrl = blobUrlMap.get(cacheKey);
       if (blobUrl) {
-        return new Promise((resolve, reject) => {
-          sharedAudio.onended = () => resolve();
-          sharedAudio.onerror = () => reject(new Error('Blob audio error'));
+        return new Promise((resolve) => {
+          sharedAudio.onended = () => resolve(true);
+          sharedAudio.onerror = () => resolve(false);
           sharedAudio.src = blobUrl;
           sharedAudio.playbackRate = rate;
           const p = sharedAudio.play();
-          if (p && typeof p.then === 'function') p.catch(reject);
+          if (p && typeof p.then === 'function') p.catch(() => resolve(false));
         });
       }
-      return null;
+      return false;
     }
 
     function speakTTS(text, slow = false) {
@@ -2023,143 +2229,267 @@
       });
     }
 
-    async function fetchDictionaryUSUrl(word) {
-      const key = word.toLowerCase();
-      if (key in dictCache) {
-        if (dictCache[key]) preloadAudioBytes(dictCache[key]);
-        return dictCache[key];
-      }
-      try {
-        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`);
-        if (!res.ok) { dictCache[key] = null; return null; }
-        const data = await res.json();
-        let chosen = null;
-        for (const entry of data) {
-          for (const ph of (entry.phonetics || [])) {
-            if (!ph.audio) continue;
-            const url = ph.audio.startsWith('//') ? 'https:' + ph.audio : ph.audio;
-            if (/-us\.mp3/i.test(url)) { chosen = url; break; }
-            if (!chosen && /\.mp3/i.test(url) && !/-(uk|au|gb|ca)\.mp3/i.test(url)) chosen = url;
-          }
-          if (chosen && /-us\.mp3/i.test(chosen)) break;
-        }
-        dictCache[key] = chosen;
-        saveLS(LS_DICT_KEY, dictCache);
-        if (chosen) preloadAudioBytes(chosen);
-        return chosen;
-      } catch {
-        return null;
-      }
-    }
+    // Build complete list of all 39 IPA + all unique words to download ONCE
+    function getAllAudioItems() {
+      const items = []; // { key, file }
+      const seenKeys = new Set();
 
-    async function prefetchWords(words) {
-      const unique = [...new Set(words.map(w => w.toLowerCase()))];
-      for (const w of unique) {
-        if (w in dictCache) {
-          if (dictCache[w]) preloadAudioBytes(dictCache[w]);
-        } else {
-          fetchDictionaryUSUrl(w);
-          await new Promise(r => setTimeout(r, 80));
+      for (const s of Object.values(SOUNDS)) {
+        if (s.wikiFile) {
+          const key = `ipa:${s.id}`;
+          seenKeys.add(key);
+          items.push({ key, file: s.wikiFile });
         }
       }
-    }
 
-    async function preloadAllWikimediaBytes() {
-      const urls = [...new Set(Object.values(wikiCache).filter(Boolean))];
-      const statusEl = document.getElementById('audioStatus');
-      let ready = 0;
-      const total = urls.length;
-      if (!total) return;
-
-      // Download in parallel batches of 6 so it finishes in ~1-2 seconds!
-      const batchSize = 6;
-      for (let i = 0; i < urls.length; i += batchSize) {
-        const batch = urls.slice(i, i + batchSize);
-        await Promise.all(batch.map(async (u) => {
-          const ok = await preloadAudioBytes(u);
-          if (ok) ready++;
-        }));
-        if (state.engine === 'studio') {
-          statusEl.textContent = ready >= total ? `⚡ ${ready} IPA instan` : `Cache ${ready}/${total}...`;
+      const wordsSet = new Set();
+      for (const s of Object.values(SOUNDS)) {
+        for (const w of s.words) wordsSet.add(w.p.toLowerCase());
+        for (const cp of (s.customPairs || [])) {
+          wordsSet.add(cp.a.toLowerCase());
+          wordsSet.add(cp.b.toLowerCase());
         }
       }
+      for (const g of GROUPS) {
+        for (const r of g.rows) {
+          for (const p of (r.pairs || [])) {
+            wordsSet.add(p.a.toLowerCase());
+            wordsSet.add(p.b.toLowerCase());
+          }
+          for (const c of (r.compare || [])) wordsSet.add(c.toLowerCase());
+        }
+      }
+
+      for (const w of wordsSet) {
+        const key = `word:${w}`;
+        if (!seenKeys.has(key)) {
+          seenKeys.add(key);
+          const file = WORD_WIKI_OVERRIDES[w] || `En-us-${w}.ogg`;
+          items.push({ key, file });
+        }
+      }
+      return items;
     }
 
-    async function loadWikimediaPhonemeUrls() {
-      const allFiles = Object.values(SOUNDS).map(s => s.wikiFile).filter(Boolean);
-      const missing = allFiles.filter(f => !(f in wikiCache));
-      const statusEl = document.getElementById('audioStatus');
-      if (missing.length) {
-        statusEl.textContent = 'Menyiapkan IPA...';
-        try {
-          const titles = missing.map(f => 'File:' + f).join('|');
-          const url = `https://commons.wikimedia.org/w/api.php?action=query&redirects=1&format=json&origin=*&titles=${encodeURIComponent(titles)}&prop=videoinfo&viprop=derivatives|url`;
-          const res = await fetch(url);
-          const json = await res.json();
-          const pages = json?.query?.pages || {};
-          const reverseMap = {};
-          for (const n of (json?.query?.normalized || [])) {
-            reverseMap[n.to] = reverseMap[n.to] || [];
-            reverseMap[n.to].push(n.from);
-          }
-          for (const r of (json?.query?.redirects || [])) {
-            const sources = reverseMap[r.from] || [r.from];
-            reverseMap[r.to] = (reverseMap[r.to] || []).concat(sources);
-          }
-          for (const page of Object.values(pages)) {
-            const origTitles = reverseMap[page.title] || [page.title];
-            const vi = page.videoinfo?.[0];
-            const mp3 = vi ? (vi.derivatives || []).find(d => d.type === 'mp3' || /\.mp3$/i.test(d.src || '')) : null;
-            const rawUrl = mp3?.src || vi?.url || null;
-            const chosen = rawUrl ? (rawUrl.startsWith('//') ? 'https:' + rawUrl : rawUrl) : null;
-            for (const t of origTitles) {
-              const fileName = t.replace(/^File:/, '');
-              wikiCache[fileName] = chosen;
+    async function resolveMissingManifest(allItems, onStep) {
+      const missing = allItems.filter(it => !(it.key in manifest));
+      if (!missing.length) return true;
+
+      const batchSize = 45;
+      for (let i = 0; i < missing.length; i += batchSize) {
+        const chunk = missing.slice(i, i + batchSize);
+        const fileToKeys = {};
+        for (const it of chunk) {
+          const title = 'File:' + it.file;
+          fileToKeys[title] = fileToKeys[title] || [];
+          fileToKeys[title].push(it.key);
+        }
+        const titles = Object.keys(fileToKeys).join('|');
+        const url = `https://commons.wikimedia.org/w/api.php?action=query&redirects=1&format=json&origin=*&titles=${encodeURIComponent(titles)}&prop=videoinfo&viprop=derivatives|url`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Wikimedia API error');
+        const json = await res.json();
+        const pages = json?.query?.pages || {};
+
+        const reverseMap = {};
+        for (const n of (json?.query?.normalized || [])) {
+          reverseMap[n.to] = (reverseMap[n.to] || []).concat(n.from);
+        }
+        for (const r of (json?.query?.redirects || [])) {
+          const sources = reverseMap[r.from] || [r.from];
+          reverseMap[r.to] = (reverseMap[r.to] || []).concat(sources);
+        }
+
+        for (const page of Object.values(pages)) {
+          const origTitles = reverseMap[page.title] || [page.title];
+          const vi = page.videoinfo?.[0];
+          const mp3 = vi ? (vi.derivatives || []).find(d =>
+            d.transcodekey === 'mp3' || d.type === 'audio/mpeg' || /\.mp3$/i.test(d.src || '')
+          ) : null;
+          const rawUrl = mp3?.src || null;
+          const chosen = rawUrl ? (rawUrl.startsWith('//') ? 'https:' + rawUrl : rawUrl) : null;
+          for (const t of origTitles) {
+            for (const k of (fileToKeys[t] || [])) {
+              manifest[k] = chosen;
             }
           }
-          saveLS(LS_WIKI_KEY, wikiCache);
-        } catch {
-          statusEl.textContent = '⚡ Suara HP';
-          return;
         }
+        // Mark any unresolved items in chunk as null so we don't re-query endlessly
+        for (const it of chunk) {
+          if (!(it.key in manifest)) manifest[it.key] = null;
+        }
+        saveLS(LS_MANIFEST_KEY, manifest);
+        if (onStep) onStep(Math.min(i + chunk.length, missing.length), missing.length);
       }
-      // Immediately preload all MP3 bytes into Cache API + RAM!
-      preloadAllWikimediaBytes();
+      return true;
+    }
+
+    function updateDownloadUI(done, total, statusMsg) {
+      const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+      const bar = document.getElementById('dlBarFill');
+      const countEl = document.getElementById('dlCountText');
+      const pctEl = document.getElementById('dlPctText');
+      const pill = document.getElementById('audioStatus');
+
+      if (bar) bar.style.width = `${pct}%`;
+      if (countEl) countEl.textContent = statusMsg || `${done} / ${total} suara tersimpan`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+
+      if (state.engine === 'tts') {
+        pill.textContent = '⚡ Suara HP (0ms)';
+        pill.classList.remove('ready');
+      } else if (total > 0 && done >= total) {
+        pill.textContent = `✅ Offline (${done})`;
+        pill.classList.add('ready');
+      } else if (total > 0) {
+        pill.textContent = `⬇️ ${done}/${total} (${pct}%)`;
+        pill.classList.remove('ready');
+      } else {
+        pill.textContent = statusMsg || 'Menyiapkan...';
+      }
+    }
+
+    async function startFullAudioDownload(forceOpenModal = false) {
+      if (isDownloadingAll) {
+        if (forceOpenModal) document.getElementById('dlModal').classList.add('open');
+        return;
+      }
+      isDownloadingAll = true;
+      const modal = document.getElementById('dlModal');
+      const heading = document.getElementById('dlHeading');
+      const icon = document.getElementById('dlIcon');
+      const retryBtn = document.getElementById('dlRetryBtn');
+      const closeBtn = document.getElementById('dlCloseBtn');
+      retryBtn.style.display = 'none';
+      closeBtn.style.display = 'none';
+
+      try {
+        // 1. Read already-saved keys from IndexedDB (<20ms!)
+        idbReadyKeys = await idbGetAllKeys();
+        const allItems = getAllAudioItems();
+        const manifestComplete = allItems.every(it => it.key in manifest);
+
+        // If manifest is already known AND 100% of files are in IndexedDB -> SKIP modal completely!
+        if (manifestComplete) {
+          const downloadable = allItems.filter(it => Boolean(manifest[it.key]));
+          const missing = downloadable.filter(it => !idbReadyKeys.has(it.key));
+          if (missing.length === 0) {
+            updateDownloadUI(downloadable.length, downloadable.length, 'Semua suara sudah tersimpan offline!');
+            if (forceOpenModal) {
+              icon.textContent = '✅';
+              heading.textContent = 'Semua Suara Sudah Offline!';
+              closeBtn.style.display = 'block';
+              modal.classList.add('open');
+            }
+            // Pre-decode 39 tiny IPA sounds into RAM right away
+            warmKeysFromIDB(Object.keys(SOUNDS).map(id => `ipa:${id}`));
+            isDownloadingAll = false;
+            return;
+          }
+        }
+
+        // Mandatory download screen until 100% complete
+        icon.textContent = idbReadyKeys.size > 0 ? '⚡' : '📦';
+        heading.textContent = idbReadyKeys.size > 0
+          ? 'Melanjutkan Unduhan Suara...'
+          : 'Unduh Paket Suara (1x Saja)';
+        modal.classList.add('open');
+
+        if (!manifestComplete) {
+          updateDownloadUI(0, 100, 'Menyiapkan daftar rekaman US...');
+          await resolveMissingManifest(allItems, (step, tot) => {
+            updateDownloadUI(Math.round((step / tot) * 10), 100, `Memeriksa daftar suara (${step}/${tot})...`);
+          });
+        }
+
+        const downloadable = allItems.filter(it => Boolean(manifest[it.key]));
+        const total = downloadable.length;
+        const missing = downloadable.filter(it => !idbReadyKeys.has(it.key));
+        let done = total - missing.length;
+        let failed = 0;
+
+        updateDownloadUI(done, total, done > 0 ? `Melanjutkan: ${done} / ${total} suara` : `Mengunduh: 0 / ${total} suara`);
+
+        // Download in polite parallel batches of 5 with automatic retry, saving EVERY file directly to IndexedDB!
+        const concurrency = 5;
+        let cursor = 0;
+
+        async function fetchWithRetry(url, attempts = 2) {
+          for (let a = 0; a < attempts; a++) {
+            try {
+              const res = await fetch(url, { mode: 'cors' });
+              if (res.ok) {
+                const buf = await res.arrayBuffer();
+                if (buf.byteLength >= 200) return buf;
+              }
+            } catch {}
+            if (a + 1 < attempts) await wait(450 * (a + 1));
+          }
+          return null;
+        }
+
+        async function worker() {
+          while (cursor < missing.length) {
+            const idx = cursor++;
+            const item = missing[idx];
+            const url = manifest[item.key];
+            if (!url) continue;
+            const buf = await fetchWithRetry(url, 2);
+            if (buf) {
+              await idbPut(item.key, buf);
+              done++;
+              updateDownloadUI(done, total, `Mengunduh: ${done} / ${total} suara`);
+            } else {
+              failed++;
+            }
+          }
+        }
+
+        await Promise.all(Array.from({ length: Math.min(concurrency, missing.length) }, () => worker()));
+
+        if (failed === 0 || done >= total) {
+          icon.textContent = '✅';
+          heading.textContent = 'Semua Suara Siap (0ms)!';
+          updateDownloadUI(total, total, `${total} / ${total} suara tersimpan offline`);
+          setTimeout(() => modal.classList.remove('open'), 650);
+          warmKeysFromIDB(Object.keys(SOUNDS).map(id => `ipa:${id}`));
+        } else {
+          icon.textContent = '⚠️';
+          heading.textContent = 'Sebagian Unduhan Tertunda';
+          updateDownloadUI(done, total, `${done} / ${total} tersimpan (${failed} gagal — internet lambat)`);
+          retryBtn.style.display = 'flex';
+        }
+      } catch {
+        icon.textContent = '📡';
+        heading.textContent = 'Koneksi Terputus';
+        updateDownloadUI(idbReadyKeys.size, Math.max(idbReadyKeys.size, 1), 'Progres aman tersimpan. Tekan coba lagi saat online.');
+        retryBtn.style.display = 'flex';
+      } finally {
+        isDownloadingAll = false;
+      }
     }
 
     async function playWord(word, slow = state.slow) {
+      unlockAudioForIOS();
       if (state.engine === 'tts') {
         await speakTTS(word, slow);
         return;
       }
-      const key = word.toLowerCase();
-      const cachedUrl = dictCache[key];
-      if (cachedUrl) {
-        const memPromise = playInstantFromMemory(cachedUrl, slow ? 0.72 : 1.0);
-        if (memPromise) {
-          try { await memPromise; return; } catch {}
-        }
-        // Not in RAM yet? Trigger background download for next tap, play instant TTS NOW so zero delay!
-        preloadAudioBytes(cachedUrl);
-      } else {
-        fetchDictionaryUSUrl(key);
-      }
+      const key = `word:${word.toLowerCase()}`;
+      const played = await playByCacheKey(key, slow ? 0.72 : 1.0);
+      if (played) return;
+      // Not in IndexedDB (either 1 of the ~15 non-Wikimedia words, or still downloading) -> instant TTS!
       await speakTTS(word, slow);
     }
 
     async function playIsolatedPhoneme(soundId, slow = state.slow, fallbackToWord = false) {
+      unlockAudioForIOS();
       const s = SOUNDS[soundId];
       if (!s) return false;
       if (state.engine !== 'tts') {
-        const wikiUrl = s.wikiFile ? wikiCache[s.wikiFile] : null;
-        if (wikiUrl) {
-          const memPromise = playInstantFromMemory(wikiUrl, slow ? 0.82 : 1.0);
-          if (memPromise) {
-            try { await memPromise; return true; } catch {}
-          }
-          // Preload in background so next tap is 0ms, don't make user wait now!
-          preloadAudioBytes(wikiUrl);
-        }
+        const key = `ipa:${soundId}`;
+        const played = await playByCacheKey(key, slow ? 0.82 : 1.0);
+        if (played) return true;
       }
       if (s.isoFallbackWord) {
         await playWord(s.isoFallbackWord, slow);
@@ -2176,10 +2506,10 @@
        3. APP STATE & RENDERING
        ============================================================ */
     const state = {
-      filter: 'all',
-      slow: false,
-      tapMode: 'both', // 'both' (sound + word) | 'word' (2 words)
-      engine: 'studio', // 'studio' (preloaded MP3 + instant fallback) | 'tts' (instant device voice only)
+      filter: savedPrefs.filter || 'all',
+      slow: Boolean(savedPrefs.slow),
+      tapMode: savedPrefs.tapMode || 'both',
+      engine: savedPrefs.engine || 'studio',
       openRowId: null,
       openSoundId: null,
       openSide: 'left'
@@ -2423,10 +2753,11 @@
         state.openRowId = row.id;
         state.openSoundId = soundId;
         state.openSide = side;
-        // Pre-warm dictionary audio URLs for words inside this drawer!
+        // Pre-decode this drawer's words from IndexedDB into RAM (~15ms) for 0ms taps!
         const s = SOUNDS[soundId];
         const mpWords = (s.customPairs || row.pairs || []).flatMap(p => [p.a, p.b]);
-        prefetchWords([...s.words.map(w => w.p), ...mpWords]);
+        const keys = [`ipa:${soundId}`, ...s.words.map(w => `word:${w.p.toLowerCase()}`), ...mpWords.map(w => `word:${w.toLowerCase()}`)];
+        warmKeysFromIDB(keys);
       }
       renderBoard();
       if (state.openRowId) {
@@ -2535,7 +2866,12 @@
       }
     }
 
-    const quizState = { score: 0, streak: 0, current: null, answered: false };
+    const quizState = {
+      score: progress.quizScore || 0,
+      streak: progress.quizStreak || 0,
+      current: null,
+      answered: false
+    };
 
     function nextQuizQuestion() {
       quizState.answered = false;
@@ -2576,8 +2912,8 @@
         optsEl.appendChild(btn);
       });
 
-      prefetchWords([item.leftWord, item.rightWord]);
-      setTimeout(() => playWord(quizState.current.targetWord, false), 220);
+      warmKeysFromIDB([`word:${item.leftWord.toLowerCase()}`, `word:${item.rightWord.toLowerCase()}`]);
+      setTimeout(() => playWord(quizState.current.targetWord, false), 180);
     }
 
     function handleQuizAnswer(chosenSide, btn) {
@@ -2604,6 +2940,9 @@
         fb.textContent = `Hampir! Kata tadi adalah "${q.targetWord}" (${q.targetIpa}) dengan bunyi /${q.targetId}/. Coba dengar ulang ya!`;
       }
 
+      progress.quizScore = quizState.score;
+      progress.quizStreak = quizState.streak;
+      saveLS(LS_PROG_KEY, progress);
       document.getElementById('quizScore').textContent = `Skor: ${quizState.score} · Streak: ${quizState.streak} 🔥`;
       document.getElementById('quizNextBtn').classList.add('show');
     }
@@ -2611,42 +2950,68 @@
     /* ============================================================
        5. EVENT BINDINGS & INIT
        ============================================================ */
+    function syncControlUI() {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === state.filter);
+      });
+      const slowBtn = document.getElementById('slowToggle');
+      slowBtn.classList.toggle('active-slow', state.slow);
+      slowBtn.setAttribute('aria-pressed', String(state.slow));
+      document.getElementById('slowLabel').textContent = state.slow ? 'Pelan 0.7x' : 'Normal 1x';
+
+      document.getElementById('tapModeLabel').textContent = state.tapMode === 'both' ? 'Bunyi + Kata' : '2 Kata Saja';
+
+      const engBtn = document.getElementById('engineToggle');
+      const isTts = state.engine === 'tts';
+      engBtn.classList.toggle('active-slow', isTts);
+      document.getElementById('engineLabel').textContent = isTts ? '⚡ Suara HP' : '🎙️ Rekaman';
+    }
+
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
         state.filter = btn.dataset.filter;
         state.openRowId = null;
         state.openSoundId = null;
+        savePrefs();
+        syncControlUI();
         renderBoard();
       });
     });
 
-    document.getElementById('slowToggle').addEventListener('click', function () {
+    document.getElementById('slowToggle').addEventListener('click', () => {
       state.slow = !state.slow;
-      this.classList.toggle('active-slow', state.slow);
-      this.setAttribute('aria-pressed', String(state.slow));
-      document.getElementById('slowLabel').textContent = state.slow ? 'Pelan 0.7x' : 'Normal 1x';
+      savePrefs();
+      syncControlUI();
     });
 
-    document.getElementById('tapModeToggle').addEventListener('click', function () {
+    document.getElementById('tapModeToggle').addEventListener('click', () => {
       state.tapMode = state.tapMode === 'both' ? 'word' : 'both';
-      document.getElementById('tapModeLabel').textContent = state.tapMode === 'both' ? 'Bunyi + Kata' : '2 Kata Saja';
+      savePrefs();
+      syncControlUI();
     });
 
-    document.getElementById('engineToggle').addEventListener('click', function () {
+    document.getElementById('engineToggle').addEventListener('click', () => {
       state.engine = state.engine === 'studio' ? 'tts' : 'studio';
-      const isTts = state.engine === 'tts';
-      this.classList.toggle('active-slow', isTts);
-      document.getElementById('engineLabel').textContent = isTts ? '⚡ Suara HP' : '🎙️ Rekaman';
-      document.getElementById('audioStatus').textContent = isTts
-        ? '0ms · lokal HP'
-        : (decodedBufferMap.size + blobUrlMap.size > 0 ? `⚡ ${decodedBufferMap.size || blobUrlMap.size} cache siap` : 'Siap');
+      savePrefs();
+      syncControlUI();
+      const total = getAllAudioItems().filter(it => Boolean(manifest[it.key])).length;
+      updateDownloadUI(idbReadyKeys.size, total);
+    });
+
+    document.getElementById('audioStatus').addEventListener('click', () => {
+      startFullAudioDownload(true);
+    });
+    document.getElementById('dlCloseBtn').addEventListener('click', () => {
+      document.getElementById('dlModal').classList.remove('open');
+    });
+    document.getElementById('dlRetryBtn').addEventListener('click', () => {
+      startFullAudioDownload(true);
     });
 
     const quizModal = document.getElementById('quizModal');
     document.getElementById('openQuizBtn').addEventListener('click', () => {
       stopAllAudio();
+      document.getElementById('quizScore').textContent = `Skor: ${quizState.score} · Streak: ${quizState.streak} 🔥`;
       quizModal.classList.add('open');
       nextQuizQuestion();
     });
@@ -2673,10 +3038,9 @@
 
     // Init
     document.getElementById('xpBadge').textContent = `${progress.xp || 0} XP`;
+    syncControlUI();
     renderBoard();
-    loadWikimediaPhonemeUrls();
-    // Gently pre-warm the primary words of the first few cards
-    prefetchWords(['ship', 'sheep', 'foot', 'food', 'bed', 'bad', 'cup', 'cop', 'hot', 'cat']);
+    startFullAudioDownload(false);
   </script>
 </body>
 </html>
