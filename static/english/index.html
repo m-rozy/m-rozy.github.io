@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <title>Belajar Bunyi Bahasa Inggris (IPA US)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F7FB;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --text-light: #94A3B8;
+
+      --blue: #1CB0F6;
+      --blue-dark: #1899D6;
+      --blue-soft: #EBF8FF;
+      --blue-border: #BAE6FD;
+
+      --green: #58CC02;
+      --green-dark: #46A302;
+      --green-soft: #F0FDF4;
+      --green-border: #BBF7D0;
+
+      --gold: #FFC800;
+      --gold-dark: #E5A800;
+      --purple: #8B5CF6;
+      --purple-soft: #F5F3FF;
+      --amber: #F59E0B;
+      --amber-soft: #FFFBEB;
+      --red: #EF4444;
+      --red-soft: #FEF2F2;
+
+      --radius: 16px;
+      --radius-sm: 12px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
+    }
+
+    .ipa {
+      font-family: 'Noto Sans', 'Lucida Grande', 'Segoe UI', Arial, sans-serif;
+      font-weight: 700;
+    }
+
+    .app {
+      max-width: 500px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background: var(--bg);
+      padding-bottom: calc(36px + var(--safe-bottom));
+    }
+
+    /* Header */
+    .hero {
+      background: var(--surface);
+      padding: 20px 16px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .hero-badge {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid var(--blue-border);
+      margin-top: 2px;
+    }
+
+    .hero p {
+      margin: 6px 0 14px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Primary Duolingo-style CTA */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      padding: 13px 16px;
+      box-shadow: 0 4px 0 var(--blue-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--blue-dark);
+    }
+
+    .btn-primary .xp-pill {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Sticky Controls */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tabs-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pill-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-toggle.active-slow {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: #B45309;
+    }
+
+    .pill-toggle.active-mode {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue-dark);
+    }
+
+    .audio-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-light);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 14px 14px 20px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 10px 2px 10px;
+    }
+
+    .section-header:first-child {
+      margin-top: 2px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 900;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .section-dot.vowel { background: var(--blue); }
+    .section-dot.consonant { background: var(--green); }
+
+    .section-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Pair Block (2-Column Side-by-Side) */
+    .pair-block {
+      margin-bottom: 14px;
+    }
+
+    .pair-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px 6px;
+      gap: 8px;
+    }
+
+    .pair-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.1px;
+    }
+
+    .compare-btn {
+      flex-shrink: 0;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.12s ease;
+    }
+
+    .compare-btn:active {
+      transform: scale(0.96);
+    }
+
+    .compare-btn.playing {
+      background: var(--blue);
+      border-color: var(--blue-dark);
+      color: #FFFFFF;
+    }
+
+    .pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .pair-grid.single {
+      grid-template-columns: 1fr;
+    }
+
+    /* Sound Card */
+    .sound-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
+    }
+
+    .sound-card.is-open {
+      border-color: var(--blue);
+      box-shadow: 0 4px 14px rgba(28, 176, 246, 0.16);
+    }
+
+    .sound-card.consonant.is-open {
+      border-color: var(--green);
+      box-shadow: 0 4px 14px rgba(88, 204, 2, 0.16);
+    }
+
+    .sound-card.is-playing {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      transform: translateY(1px);
+    }
+
+    .sound-card.consonant.is-playing {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .card-main {
+      border: none;
+      background: transparent;
+      width: 100%;
+      padding: 12px 10px 10px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .card-voice-tag {
+      position: absolute;
+      top: 7px;
+      left: 8px;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      letter-spacing: 0.2px;
+    }
+
+    .tag-voiceless {
+      background: #F1F5F9;
+      color: #475569;
+    }
+
+    .tag-voiced {
+      background: var(--purple-soft);
+      color: #6D28D9;
+    }
+
+    .card-speaker {
+      position: absolute;
+      top: 8px;
+      right: 9px;
+      width: 18px;
+      height: 18px;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .sound-card.is-playing .card-speaker {
+      color: var(--blue-dark);
+      transform: scale(1.15);
+    }
+
+    .sound-card.consonant.is-playing .card-speaker {
+      color: var(--green-dark);
+    }
+
+    .card-ipa {
+      font-size: 28px;
+      line-height: 1.15;
+      color: var(--text);
+      margin: 8px 0 4px;
+    }
+
+    .card-examples {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.3;
+      margin-bottom: 9px;
+    }
+
+    .hl-v {
+      color: #0284C7;
+      font-weight: 900;
+      background: rgba(28, 176, 246, 0.14);
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    .hl-c {
+      color: #15803D;
+      font-weight: 900;
+      background: rgba(88, 204, 2, 0.16);
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    .card-progress {
+      width: 82%;
+      height: 6px;
+      background: #E5E7EB;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .card-progress-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Dropdown Trigger at Bottom of Card */
+    .card-dropdown-btn {
+      width: 100%;
+      border: none;
+      border-top: 1px solid var(--border);
+      background: #FAFBFC;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .sound-card.is-open .card-dropdown-btn {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border-top-color: var(--blue-border);
+    }
+
+    .sound-card.consonant.is-open .card-dropdown-btn {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border-top-color: var(--green-border);
+    }
+
+    .chev {
+      display: inline-block;
+      font-size: 10px;
+      transition: transform 0.2s ease;
+    }
+
+    .sound-card.is-open .chev {
+      transform: rotate(180deg);
+    }
+
+    /* Full-Width Expandable Drawer Below Row */
+    .drawer {
+      margin-top: 10px;
+      background: var(--surface);
+      border: 2px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 14px;
+      position: relative;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      animation: slideDown 0.18s ease-out;
+    }
+
+    .drawer.consonant {
+      border-color: var(--green);
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .drawer::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      width: 14px;
+      height: 14px;
+      background: var(--surface);
+      border-top: 2px solid var(--blue);
+      border-left: 2px solid var(--blue);
+      transform: rotate(45deg);
+    }
+
+    .drawer.consonant::before {
+      border-color: var(--green);
+    }
+
+    .drawer.pos-left::before { left: calc(25% - 7px); }
+    .drawer.pos-right::before { left: calc(75% - 7px); }
+    .drawer.pos-center::before { left: calc(50% - 7px); }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .drawer-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .drawer-ipa-pill {
+      font-size: 24px;
+      min-width: 48px;
+      height: 44px;
+      padding: 0 10px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .drawer.consonant .drawer-ipa-pill {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .drawer-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .drawer-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .drawer-close {
+      border: none;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .drawer-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .action-pill {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 9px 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.12s ease;
+    }
+
+    .action-pill:active {
+      transform: scale(0.97);
+    }
+
+    .action-pill.primary {
+      background: var(--blue);
+      border-color: var(--blue-dark);
+      color: #FFFFFF;
+    }
+
+    .drawer.consonant .action-pill.primary {
+      background: var(--green);
+      border-color: var(--green-dark);
+    }
+
+    .drawer-section-label {
+      font-size: 11.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-light);
+      margin: 12px 0 7px;
+    }
+
+    /* Example Words Grid inside Drawer */
+    .words-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .word-chip {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: all 0.12s ease;
+    }
+
+    .word-chip:active {
+      transform: scale(0.97);
+    }
+
+    .word-chip.playing {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .drawer.consonant .word-chip.playing {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .word-main {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .word-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .word-ipa {
+      font-family: 'Noto Sans', sans-serif;
+      color: var(--text-light);
+      margin-right: 4px;
+    }
+
+    .word-icon {
+      flex-shrink: 0;
+      font-size: 14px;
+      opacity: 0.65;
+    }
+
+    /* Tip Box */
+    .tip-box {
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 700;
+      color: #78350F;
+    }
+
+    /* Minimal Pairs inside Drawer */
+    .mp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .mp-row {
+      border: 1.5px solid var(--border);
+      background: #FAFBFC;
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      width: 100%;
+      transition: all 0.12s ease;
+    }
+
+    .mp-row:active {
+      transform: scale(0.98);
+    }
+
+    .mp-side {
+      flex: 1;
+      text-align: center;
+      padding: 4px 6px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .mp-side.lit {
+      background: var(--blue-soft);
+    }
+
+    .mp-word {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .mp-ipa {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .mp-vs {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--text-light);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Quiz Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 16px calc(22px + var(--safe-bottom));
+      max-height: 92dvh;
+      overflow-y: auto;
+      animation: sheetUp 0.22s ease-out;
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(40px); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .quiz-score {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--gold-dark);
+      background: var(--amber-soft);
+      border: 1px solid #FDE68A;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .quiz-prompt {
+      text-align: center;
+      margin: 6px 0 16px;
+    }
+
+    .quiz-prompt h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .quiz-prompt p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .quiz-audio-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0 18px;
+    }
+
+    .quiz-play-big {
+      border: none;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 14px 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 0 var(--blue-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quiz-play-big:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--blue-dark);
+    }
+
+    .quiz-play-slow {
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 12px 16px;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-opt {
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 16px 10px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s ease;
+    }
+
+    .quiz-opt:active {
+      transform: translateY(2px);
+    }
+
+    .quiz-opt .opt-ipa {
+      font-size: 30px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .quiz-opt .opt-word {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .quiz-opt.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green-dark);
+    }
+
+    .quiz-opt.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #B91C1C;
+    }
+
+    .quiz-feedback {
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--green-soft); color: #166534; border: 1.5px solid var(--green-border); }
+    .quiz-feedback.err { background: var(--red-soft); color: #991B1B; border: 1.5px solid #FECACA; }
+
+    .btn-next {
+      width: 100%;
+      border: none;
+      background: var(--green);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 13px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--green-dark);
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-next.show { display: block; }
+    .btn-next:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-dark); }
+
+    /* Footer */
+    .footer-note {
+      text-align: center;
+      padding: 14px 18px 8px;
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-top">
+        <h1>Belajar bunyi bahasa Inggris, yuk!</h1>
+        <span class="hero-badge">US English · 39</span>
+      </div>
+      <p>Bunyi yang mirip disusun bersebelahan supaya mudah dibanding. Ketuk kartu untuk dengar, atau buka panah di bawahnya untuk contoh kata &amp; tips lidah.</p>
+      <button class="btn-primary" id="openQuizBtn" type="button">
+        <span>🎯 LATIHAN TEBAK BUNYI</span>
+        <span class="xp-pill" id="xpBadge">0 XP</span>
+      </button>
+    </header>
+
+    <div class="sticky-bar">
+      <div class="tabs-row" role="tablist">
+        <button class="tab-btn active" data-filter="all" type="button">Semua (39)</button>
+        <button class="tab-btn" data-filter="vowel" type="button">Vokal (15)</button>
+        <button class="tab-btn" data-filter="consonant" type="button">Konsonan (24)</button>
+      </div>
+      <div class="controls-row">
+        <button class="pill-toggle" id="slowToggle" type="button" aria-pressed="false">
+          <span>🐢</span>
+          <span id="slowLabel">Normal 1x</span>
+        </button>
+        <button class="pill-toggle active-mode" id="tapModeToggle" type="button" title="Atur yang diputar saat mengetuk kartu">
+          <span>🔊</span>
+          <span id="tapModeLabel">Bunyi + Kata</span>
+        </button>
+        <span class="audio-status" id="audioStatus">Audio siap</span>
+      </div>
+    </div>
+
+    <main class="content" id="board"></main>
+
+    <footer class="footer-note">
+      39 bunyi American English (15 Vokal + 24 Konsonan) · Rekaman fonem IPA &amp; kamus US dengan fallback suara HP otomatis.
+    </footer>
+  </div>
+
+  <!-- Minimal-Pair Quiz Modal -->
+  <div class="modal-backdrop" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizHeading">
+    <div class="modal-sheet">
+      <div class="quiz-top">
+        <span class="quiz-score" id="quizScore">Skor: 0 · Streak: 0 🔥</span>
+        <button class="drawer-close" id="closeQuizBtn" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div class="quiz-prompt">
+        <h2 id="quizHeading">Bunyi mana yang kamu dengar?</h2>
+        <p id="quizHint">Latihan membedakan pasangan bunyi yang mirip</p>
+      </div>
+      <div class="quiz-audio-controls">
+        <button class="quiz-play-big" id="quizPlayBtn" type="button">🔊 Putar Kata</button>
+        <button class="quiz-play-slow" id="quizSlowBtn" type="button">🐢 Pelan</button>
+      </div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="btn-next" id="quizNextBtn" type="button">Lanjut Soal Berikutnya →</button>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. COMPLETE 39 GENERAL AMERICAN ENGLISH PHONEMES DATA
+       Structured into side-by-side comparable pairs (2 columns)
+       ============================================================ */
+    const SOUNDS = {
+      // --- VOWELS (15) ---
+      'ɪ': {
+        id: 'ɪ', ipa: 'ɪ', type: 'vowel', name: 'I pendek / rileks',
+        cardWords: ['sh[i]p', 's[i]t'],
+        wikiFile: 'Near-close near-front unrounded vowel.ogg',
+        words: [
+          { w: 'sh[i]p', p: 'ship', ipa: '/ʃɪp/', id: 'kapal' },
+          { w: 's[i]t', p: 'sit', ipa: '/sɪt/', id: 'duduk' },
+          { w: 'l[i]ve', p: 'live', ipa: '/lɪv/', id: 'tinggal' },
+          { w: 'b[u]sy', p: 'busy', ipa: '/ˈbɪzi/', id: 'sibuk' },
+          { w: 'b[ui]ld', p: 'build', ipa: '/bɪld/', id: 'membangun' },
+          { w: 'g[y]m', p: 'gym', ipa: '/dʒɪm/', id: 'tempat olahraga' }
+        ],
+        tip: 'Bibir tetap rileks (jangan ditarik lebar seperti senyum). Bunyinya singkat di antara "i" dan "e" Indonesia — lebih cepat daripada "sheep".'
+      },
+      'i': {
+        id: 'i', ipa: 'i', type: 'vowel', name: 'I panjang / tegang',
+        cardWords: ['sh[ee]p', 's[ea]t'],
+        wikiFile: 'Close front unrounded vowel.ogg',
+        words: [
+          { w: 'sh[ee]p', p: 'sheep', ipa: '/ʃip/', id: 'domba' },
+          { w: 's[ea]t', p: 'seat', ipa: '/sit/', id: 'tempat duduk' },
+          { w: 'l[ea]ve', p: 'leave', ipa: '/liv/', id: 'meninggalkan' },
+          { w: 'm[e]', p: 'me', ipa: '/mi/', id: 'saya' },
+          { w: 'k[ey]', p: 'key', ipa: '/ki/', id: 'kunci' },
+          { w: 'p[ie]ce', p: 'piece', ipa: '/pis/', id: 'potongan' }
+        ],
+        tip: 'Tarik sudut bibir sedikit ke samping seperti tersenyum, lidah naik ke depan, lalu tahan bunyi "i" sedikit lebih panjang daripada /ɪ/.'
+      },
+      'ʊ': {
+        id: 'ʊ', ipa: 'ʊ', type: 'vowel', name: 'U pendek / rileks',
+        cardWords: ['f[oo]t', 'b[oo]k'],
+        wikiFile: 'Near-close near-back rounded vowel.ogg',
+        words: [
+          { w: 'f[oo]t', p: 'foot', ipa: '/fʊt/', id: 'kaki' },
+          { w: 'b[oo]k', p: 'book', ipa: '/bʊk/', id: 'buku' },
+          { w: 'g[oo]d', p: 'good', ipa: '/ɡʊd/', id: 'bagus' },
+          { w: 'p[u]t', p: 'put', ipa: '/pʊt/', id: 'meletakkan' },
+          { w: 'p[u]ll', p: 'pull', ipa: '/pʊl/', id: 'menarik' },
+          { w: 'c[oul]d', p: 'could', ipa: '/kʊd/', id: 'bisa (lampau)' }
+        ],
+        tip: 'Bibir hanya sedikit membulat dan rileks (tidak monyong keras). Bunyinya pendek, agak condong ke "o" halus — beda dengan "u" panjang pada "food".'
+      },
+      'u': {
+        id: 'u', ipa: 'u', type: 'vowel', name: 'U panjang / bulat',
+        cardWords: ['f[oo]d', 'p[oo]l'],
+        wikiFile: 'Close back rounded vowel.ogg',
+        words: [
+          { w: 'f[oo]d', p: 'food', ipa: '/fud/', id: 'makanan' },
+          { w: 'p[oo]l', p: 'pool', ipa: '/pul/', id: 'kolam renang' },
+          { w: 'm[oo]n', p: 'moon', ipa: '/mun/', id: 'bulan' },
+          { w: 'bl[ue]', p: 'blue', ipa: '/blu/', id: 'biru' },
+          { w: 'n[ew]', p: 'new', ipa: '/nu/', id: 'baru' },
+          { w: 'gr[ou]p', p: 'group', ipa: '/ɡrup/', id: 'kelompok' }
+        ],
+        tip: 'Monyongkan bibir membentuk lingkaran kecil dan tegas, lalu tahan bunyi "u" sedikit lebih panjang dan bulat.'
+      },
+      'ɛ': {
+        id: 'ɛ', ipa: 'ɛ', type: 'vowel', name: 'E terbuka ("bed")',
+        cardWords: ['b[e]d', 'm[e]n'],
+        wikiFile: 'Open-mid front unrounded vowel.ogg',
+        words: [
+          { w: 'b[e]d', p: 'bed', ipa: '/bɛd/', id: 'tempat tidur' },
+          { w: 'm[e]n', p: 'men', ipa: '/mɛn/', id: 'para pria' },
+          { w: 'r[e]d', p: 'red', ipa: '/ɹɛd/', id: 'merah' },
+          { w: 'br[ea]d', p: 'bread', ipa: '/bɹɛd/', id: 'roti' },
+          { w: 'fr[ie]nd', p: 'friend', ipa: '/fɹɛnd/', id: 'teman' },
+          { w: 's[ai]d', p: 'said', ipa: '/sɛd/', id: 'berkata' }
+        ],
+        tip: 'Mirip huruf "e" pada kata Indonesia "bebek" atau "ember". Rahang terbuka sedang saja — jangan dibuka terlalu lebar.'
+      },
+      'æ': {
+        id: 'æ', ipa: 'æ', type: 'vowel', name: 'A-E lebar ("cat")',
+        cardWords: ['c[a]t', 'b[a]d'],
+        wikiFile: 'Near-open front unrounded vowel.ogg',
+        words: [
+          { w: 'c[a]t', p: 'cat', ipa: '/kæt/', id: 'kucing' },
+          { w: 'b[a]d', p: 'bad', ipa: '/bæd/', id: 'buruk' },
+          { w: 'm[a]n', p: 'man', ipa: '/mæn/', id: 'pria' },
+          { w: 'h[a]ppy', p: 'happy', ipa: '/ˈhæpi/', id: 'bahagia' },
+          { w: 'b[a]g', p: 'bag', ipa: '/bæɡ/', id: 'tas' },
+          { w: 'l[au]gh', p: 'laugh', ipa: '/læf/', id: 'tertawa' }
+        ],
+        tip: 'Tidak ada di bahasa Indonesia! Buka rahang lebar seperti bilang "a", tapi tarik sudut bibir ke samping dan dorong lidah depan seperti bilang "e".'
+      },
+      'ʌ': {
+        id: 'ʌ', ipa: 'ʌ', type: 'vowel', name: 'A pendek tengah ("but")',
+        cardWords: ['b[u]t', 'c[u]p'],
+        wikiFile: 'Open-mid back unrounded vowel.ogg',
+        words: [
+          { w: 'b[u]t', p: 'but', ipa: '/bʌt/', id: 'tetapi' },
+          { w: 'c[u]p', p: 'cup', ipa: '/kʌp/', id: 'cangkir' },
+          { w: 's[u]n', p: 'sun', ipa: '/sʌn/', id: 'matahari' },
+          { w: 'l[o]ve', p: 'love', ipa: '/lʌv/', id: 'cinta' },
+          { w: 'm[o]ney', p: 'money', ipa: '/ˈmʌni/', id: 'uang' },
+          { w: 'c[ou]ntry', p: 'country', ipa: '/ˈkʌntɹi/', id: 'negara' }
+        ],
+        tip: 'Bunyi "a" pendek dan santai di tengah mulut. Jangan dibaca "u" meskipun sering ditulis dengan huruf u (but, cup, sun) atau o (love, money).'
+      },
+      'ɑ': {
+        id: 'ɑ', ipa: 'ɑ', type: 'vowel', name: 'A dalam rahang lebar ("hot")',
+        cardWords: ['h[o]t', 'c[o]p'],
+        wikiFile: 'Open back unrounded vowel.ogg',
+        words: [
+          { w: 'h[o]t', p: 'hot', ipa: '/hɑt/', id: 'panas' },
+          { w: 'c[o]p', p: 'cop', ipa: '/kɑp/', id: 'polisi' },
+          { w: 'st[o]p', p: 'stop', ipa: '/stɑp/', id: 'berhenti' },
+          { w: 'j[o]b', p: 'job', ipa: '/dʒɑb/', id: 'pekerjaan' },
+          { w: 'f[a]ther', p: 'father', ipa: '/ˈfɑðɚ/', id: 'ayah' },
+          { w: 'w[a]tch', p: 'watch', ipa: '/wɑtʃ/', id: 'jam / menonton' }
+        ],
+        tip: 'Di aksen Amerika, huruf "o" pada hot, stop, job dibaca seperti "a" lebar dari pangkal tenggorokan (seperti saat dokter minta bilang "aaa"), bukan "o" bulat!'
+      },
+      'ə': {
+        id: 'ə', ipa: 'ə', type: 'vowel', name: 'Schwa ("e" lemah)',
+        cardWords: ['[a]bout', 'sof[a]'],
+        wikiFile: 'Mid-central vowel.ogg',
+        words: [
+          { w: '[a]bout', p: 'about', ipa: '/əˈbaʊt/', id: 'tentang' },
+          { w: 'sof[a]', p: 'sofa', ipa: '/ˈsoʊfə/', id: 'sofa' },
+          { w: 'b[a]nan[a]', p: 'banana', ipa: '/bəˈnænə/', id: 'pisang' },
+          { w: 'op[e]n', p: 'open', ipa: '/ˈoʊpən/', id: 'buka' },
+          { w: 't[o]day', p: 'today', ipa: '/təˈdeɪ/', id: 'hari ini' },
+          { w: 's[u]pport', p: 'support', ipa: '/səˈpɔɹt/', id: 'mendukung' }
+        ],
+        tip: 'Bunyi paling sering muncul di bahasa Inggris! Mirip "e" lemah pada kata Indonesia "emas", diucapkan sangat cepat, pelan, dan tanpa tekanan.'
+      },
+      'ɚ': {
+        id: 'ɚ', ipa: 'ɚ', type: 'vowel', name: 'Vokal ber-R Amerika ("bird")',
+        cardWords: ['b[ir]d', 'teach[er]'],
+        wikiFile: 'En-us-err.ogg',
+        isoFallbackWord: 'err',
+        words: [
+          { w: 'b[ir]d', p: 'bird', ipa: '/bɚd/', id: 'burung' },
+          { w: 'teach[er]', p: 'teacher', ipa: '/ˈtitʃɚ/', id: 'guru' },
+          { w: 'w[or]k', p: 'work', ipa: '/wɚk/', id: 'bekerja' },
+          { w: 't[ur]n', p: 'turn', ipa: '/tɚn/', id: 'belok / giliran' },
+          { w: 'h[er]', p: 'her', ipa: '/hɚ/', id: 'dia (perempuan)' },
+          { w: 'l[ear]n', p: 'learn', ipa: '/lɚn/', id: 'belajar' }
+        ],
+        tip: 'Ucapkan "e" lemah sambil langsung melengkungkan ujung lidah ke belakang tanpa menyentuh langit-langit. Ciri khas aksen Amerika (ir, ur, er, or).'
+      },
+      'eɪ': {
+        id: 'eɪ', ipa: 'eɪ', type: 'vowel', name: 'Diftong EI ("say")',
+        cardWords: ['s[ay]', 'l[a]te'],
+        wikiFile: 'En-us-A.ogg',
+        isoFallbackWord: 'ay',
+        words: [
+          { w: 's[ay]', p: 'say', ipa: '/seɪ/', id: 'berkata' },
+          { w: 'l[a]te', p: 'late', ipa: '/leɪt/', id: 'terlambat' },
+          { w: 'd[ay]', p: 'day', ipa: '/deɪ/', id: 'hari' },
+          { w: 'r[ai]n', p: 'rain', ipa: '/ɹeɪn/', id: 'hujan' },
+          { w: 'gr[ea]t', p: 'great', ipa: '/ɡɹeɪt/', id: 'hebat' },
+          { w: '[eigh]t', p: 'eight', ipa: '/eɪt/', id: 'delapan' }
+        ],
+        tip: 'Jangan dibaca "e" datar seperti Indonesia ("let"), tapi luncurkan halus dari "e" menuju "i" ("leit", "sei").'
+      },
+      'oʊ': {
+        id: 'oʊ', ipa: 'oʊ', type: 'vowel', name: 'Diftong OU ("boat")',
+        cardWords: ['b[oa]t', 'g[o]'],
+        wikiFile: 'En-us-oh.ogg',
+        isoFallbackWord: 'oh',
+        words: [
+          { w: 'b[oa]t', p: 'boat', ipa: '/boʊt/', id: 'perahu' },
+          { w: 'g[o]', p: 'go', ipa: '/ɡoʊ/', id: 'pergi' },
+          { w: 'h[o]me', p: 'home', ipa: '/hoʊm/', id: 'rumah' },
+          { w: 'kn[ow]', p: 'know', ipa: '/noʊ/', id: 'tahu' },
+          { w: 'ph[o]ne', p: 'phone', ipa: '/foʊn/', id: 'telepon' },
+          { w: 'sh[ou]lder', p: 'shoulder', ipa: '/ˈʃoʊldɚ/', id: 'bahu' }
+        ],
+        tip: 'Jangan dibaca "o" datar ("go"), tapi mulai dari "o" lalu monyongkan bibir menuju "u" di akhir ("gow", "bowt").'
+      },
+      'aɪ': {
+        id: 'aɪ', ipa: 'aɪ', type: 'vowel', name: 'Diftong AI ("time")',
+        cardWords: ['t[i]me', 'h[igh]'],
+        wikiFile: 'En-us-eye.ogg',
+        isoFallbackWord: 'eye',
+        words: [
+          { w: 't[i]me', p: 'time', ipa: '/taɪm/', id: 'waktu' },
+          { w: 'h[igh]', p: 'high', ipa: '/haɪ/', id: 'tinggi' },
+          { w: 'm[y]', p: 'my', ipa: '/maɪ/', id: 'milikku' },
+          { w: 'f[i]nd', p: 'find', ipa: '/faɪnd/', id: 'menemukan' },
+          { w: 't[ie]', p: 'tie', ipa: '/taɪ/', id: 'dasi' },
+          { w: 'b[uy]', p: 'buy', ipa: '/baɪ/', id: 'membeli' }
+        ],
+        tip: 'Mulai dengan "a" terbuka lebar, lalu luncurkan lidah ke atas menuju "i" (mirip "ai" pada "pantai").'
+      },
+      'aʊ': {
+        id: 'aʊ', ipa: 'aʊ', type: 'vowel', name: 'Diftong AU ("cow")',
+        cardWords: ['c[ow]', 'h[ow]'],
+        wikiFile: 'En-us-ow.ogg',
+        isoFallbackWord: 'ow',
+        words: [
+          { w: 'c[ow]', p: 'cow', ipa: '/kaʊ/', id: 'sapi' },
+          { w: 'h[ow]', p: 'how', ipa: '/haʊ/', id: 'bagaimana' },
+          { w: 'n[ow]', p: 'now', ipa: '/naʊ/', id: 'sekarang' },
+          { w: 'h[ou]se', p: 'house', ipa: '/haʊs/', id: 'rumah' },
+          { w: 'f[ou]nd', p: 'found', ipa: '/faʊnd/', id: 'menemukan (lampau)' },
+          { w: 'm[ou]th', p: 'mouth', ipa: '/maʊθ/', id: 'mulut' }
+        ],
+        tip: 'Mulai dengan "a" terbuka, lalu segera bulatkan bibir ke arah "u" (mirip "au" pada "pulau"). Ejaan umumnya "ow" dan "ou".'
+      },
+      'ɔɪ': {
+        id: 'ɔɪ', ipa: 'ɔɪ', type: 'vowel', name: 'Diftong OI ("boy")',
+        cardWords: ['b[oy]', 'c[oi]n'],
+        wikiFile: 'En-us-oy.ogg',
+        isoFallbackWord: 'oy',
+        words: [
+          { w: 'b[oy]', p: 'boy', ipa: '/bɔɪ/', id: 'anak laki-laki' },
+          { w: 'c[oi]n', p: 'coin', ipa: '/kɔɪn/', id: 'koin' },
+          { w: 't[oy]', p: 'toy', ipa: '/tɔɪ/', id: 'mainan' },
+          { w: 'enj[oy]', p: 'enjoy', ipa: '/ɪnˈdʒɔɪ/', id: 'menikmati' },
+          { w: 'v[oi]ce', p: 'voice', ipa: '/vɔɪs/', id: 'suara' },
+          { w: 'ch[oi]ce', p: 'choice', ipa: '/tʃɔɪs/', id: 'pilihan' }
+        ],
+        tip: 'Mulai dengan bibir bulat "o", lalu tarik cepat ke arah "i" (mirip "oi" pada "amboi"). Ejaannya hampir selalu "oi" atau "oy".'
+      },
+
+      // --- CONSONANTS (24) ---
+      'p': {
+        id: 'p', ipa: 'p', type: 'consonant', voicing: 'voiceless', name: 'P berangin (tak bersuara)',
+        cardWords: ['[p]ig', 'cu[p]'],
+        wikiFile: 'Voiceless bilabial plosive.ogg',
+        words: [
+          { w: '[p]ig', p: 'pig', ipa: '/pɪɡ/', id: 'babi' },
+          { w: 'cu[p]', p: 'cup', ipa: '/kʌp/', id: 'cangkir' },
+          { w: '[p]en', p: 'pen', ipa: '/pɛn/', id: 'pulpen' },
+          { w: 'ha[pp]y', p: 'happy', ipa: '/ˈhæpi/', id: 'bahagia' },
+          { w: 'sto[p]', p: 'stop', ipa: '/stɑp/', id: 'berhenti' },
+          { w: '[p]eople', p: 'people', ipa: '/ˈpipəl/', id: 'orang-orang' }
+        ],
+        tip: 'Rapatkan bibir lalu lepaskan dengan hembusan angin kuat di awal kata (tisu di depan mulut harus bergerak!). Tenggorokan tidak bergetar.'
+      },
+      'b': {
+        id: 'b', ipa: 'b', type: 'consonant', voicing: 'voiced', name: 'B bergetar (bersuara)',
+        cardWords: ['[b]ook', 'cu[b]'],
+        wikiFile: 'Voiced bilabial plosive.ogg',
+        words: [
+          { w: '[b]ook', p: 'book', ipa: '/bʊk/', id: 'buku' },
+          { w: 'cu[b]', p: 'cub', ipa: '/kʌb/', id: 'anak beruang/singa' },
+          { w: '[b]ig', p: 'big', ipa: '/bɪɡ/', id: 'besar' },
+          { w: '[b]oy', p: 'boy', ipa: '/bɔɪ/', id: 'anak laki-laki' },
+          { w: 'jo[b]', p: 'job', ipa: '/dʒɑb/', id: 'pekerjaan' },
+          { w: 'ta[b]le', p: 'table', ipa: '/ˈteɪbəl/', id: 'meja' }
+        ],
+        tip: 'Posisi bibir sama dengan /p/, tanpa hembusan angin kuat, dan tenggorokan bergetar (pegang leher Anda untuk merasakannya).'
+      },
+      't': {
+        id: 't', ipa: 't', type: 'consonant', voicing: 'voiceless', name: 'T berangin (tak bersuara)',
+        cardWords: ['[t]ime', '[t]en'],
+        wikiFile: 'Voiceless alveolar plosive.ogg',
+        words: [
+          { w: '[t]ime', p: 'time', ipa: '/taɪm/', id: 'waktu' },
+          { w: '[t]en', p: 'ten', ipa: '/tɛn/', id: 'sepuluh' },
+          { w: '[t]ea', p: 'tea', ipa: '/ti/', id: 'teh' },
+          { w: 'ca[t]', p: 'cat', ipa: '/kæt/', id: 'kucing' },
+          { w: 'wa[t]er', p: 'water', ipa: '/ˈwɔtɚ/', id: 'air' },
+          { w: 'work[ed]', p: 'worked', ipa: '/wɚkt/', id: 'bekerja (lampau)' }
+        ],
+        tip: 'Sentuhkan ujung lidah ke gusi di belakang gigi atas, lalu lepaskan dengan hembusan angin tajam. Akhiran "-ed" pada kata seperti "worked" juga dibaca /t/!'
+      },
+      'd': {
+        id: 'd', ipa: 'd', type: 'consonant', voicing: 'voiced', name: 'D bergetar (bersuara)',
+        cardWords: ['[d]ay', '[d]en'],
+        wikiFile: 'Voiced alveolar plosive.ogg',
+        words: [
+          { w: '[d]ay', p: 'day', ipa: '/deɪ/', id: 'hari' },
+          { w: '[d]en', p: 'den', ipa: '/dɛn/', id: 'sarang' },
+          { w: '[d]og', p: 'dog', ipa: '/dɑɡ/', id: 'anjing' },
+          { w: 'be[d]', p: 'bed', ipa: '/bɛd/', id: 'tempat tidur' },
+          { w: 'goo[d]', p: 'good', ipa: '/ɡʊd/', id: 'bagus' },
+          { w: 'play[ed]', p: 'played', ipa: '/pleɪd/', id: 'bermain (lampau)' }
+        ],
+        tip: 'Posisi lidah sama dengan /t/, tetapi tenggorokan bergetar. Pastikan bunyi /d/ di akhir kata ("bed", "good") tetap terdengar lembut dan tidak hilang.'
+      },
+      'k': {
+        id: 'k', ipa: 'k', type: 'consonant', voicing: 'voiceless', name: 'K berangin (tak bersuara)',
+        cardWords: ['[k]ey', '[c]oat'],
+        wikiFile: 'Voiceless velar plosive.ogg',
+        words: [
+          { w: '[k]ey', p: 'key', ipa: '/ki/', id: 'kunci' },
+          { w: '[c]oat', p: 'coat', ipa: '/koʊt/', id: 'mantel' },
+          { w: '[c]at', p: 'cat', ipa: '/kæt/', id: 'kucing' },
+          { w: 'ba[ck]', p: 'back', ipa: '/bæk/', id: 'belakang' },
+          { w: 's[ch]ool', p: 'school', ipa: '/skul/', id: 'sekolah' },
+          { w: '[q]uick', p: 'quick', ipa: '/kwɪk/', id: 'cepat' }
+        ],
+        tip: 'Tempelkan pangkal lidah ke langit-langit belakang, lalu lepaskan dengan hembusan angin. Ejaannya beragam: k, c, ck, ch (school), dan q.'
+      },
+      'g': {
+        id: 'g', ipa: 'g', type: 'consonant', voicing: 'voiced', name: 'G bergetar (bersuara)',
+        cardWords: ['[g]o', '[g]oat'],
+        wikiFile: 'Voiced velar plosive.ogg',
+        words: [
+          { w: '[g]o', p: 'go', ipa: '/ɡoʊ/', id: 'pergi' },
+          { w: '[g]oat', p: 'goat', ipa: '/ɡoʊt/', id: 'kambing' },
+          { w: '[g]ood', p: 'good', ipa: '/ɡʊd/', id: 'bagus' },
+          { w: 'bi[g]', p: 'big', ipa: '/bɪɡ/', id: 'besar' },
+          { w: 'e[gg]', p: 'egg', ipa: '/ɛɡ/', id: 'telur' },
+          { w: '[gh]ost', p: 'ghost', ipa: '/ɡoʊst/', id: 'hantu' }
+        ],
+        tip: 'Posisi lidah sama dengan /k/, tapi tenggorokan bergetar. Hati-hati pada akhir kata seperti "big" dan "bag" — jangan berubah jadi bunyi /k/!'
+      },
+      'f': {
+        id: 'f', ipa: 'f', type: 'consonant', voicing: 'voiceless', name: 'F halus (tak bersuara)',
+        cardWords: ['[f]ish', '[f]an'],
+        wikiFile: 'Voiceless labiodental fricative.ogg',
+        words: [
+          { w: '[f]ish', p: 'fish', ipa: '/fɪʃ/', id: 'ikan' },
+          { w: '[f]an', p: 'fan', ipa: '/fæn/', id: 'kipas / penggemar' },
+          { w: '[f]ood', p: 'food', ipa: '/fud/', id: 'makanan' },
+          { w: 'co[ff]ee', p: 'coffee', ipa: '/ˈkɔfi/', id: 'kopi' },
+          { w: '[ph]one', p: 'phone', ipa: '/foʊn/', id: 'telepon' },
+          { w: 'enou[gh]', p: 'enough', ipa: '/ɪˈnʌf/', id: 'cukup' }
+        ],
+        tip: 'Sentuhkan gigi atas ke bibir bawah secara ringan, lalu tiupkan udara tanpa getaran tenggorokan. Perhatikan ejaan "ph" (phone) dan "gh" (enough, laugh).'
+      },
+      'v': {
+        id: 'v', ipa: 'v', type: 'consonant', voicing: 'voiced', name: 'V bergetar (bersuara)',
+        cardWords: ['[v]ery', '[v]an'],
+        wikiFile: 'Voiced labiodental fricative.ogg',
+        words: [
+          { w: '[v]ery', p: 'very', ipa: '/ˈvɛɹi/', id: 'sangat' },
+          { w: '[v]an', p: 'van', ipa: '/væn/', id: 'mobil van' },
+          { w: 'lo[v]e', p: 'love', ipa: '/lʌv/', id: 'cinta' },
+          { w: 'fi[v]e', p: 'five', ipa: '/faɪv/', id: 'lima' },
+          { w: 'ha[v]e', p: 'have', ipa: '/hæv/', id: 'mempunyai' },
+          { w: 'o[f]', p: 'of', ipa: '/ʌv/', id: 'dari (pengecualian!)' }
+        ],
+        tip: 'Posisi gigi atas + bibir bawah sama persis dengan /f/, TAPI getarkan tenggorokan sampai bibir bawah terasa geli! Jangan dibaca seperti "f" atau "p".'
+      },
+      'θ': {
+        id: 'θ', ipa: 'θ', type: 'consonant', voicing: 'voiceless', name: 'TH halus (tanpa getar)',
+        cardWords: ['[th]ink', 'ba[th]'],
+        wikiFile: 'Voiceless dental fricative.ogg',
+        words: [
+          { w: '[th]ink', p: 'think', ipa: '/θɪŋk/', id: 'berpikir' },
+          { w: 'ba[th]', p: 'bath', ipa: '/bæθ/', id: 'mandi' },
+          { w: '[th]ank', p: 'thank', ipa: '/θæŋk/', id: 'terima kasih' },
+          { w: '[th]ree', p: 'three', ipa: '/θɹi/', id: 'tiga' },
+          { w: 'mou[th]', p: 'mouth', ipa: '/maʊθ/', id: 'mulut' },
+          { w: 'too[th]', p: 'tooth', ipa: '/tuθ/', id: 'gigi' }
+        ],
+        tip: 'Julurkan ujung lidah sedikit di antara gigi atas dan bawah, lalu tiupkan udara halus tanpa menggetarkan tenggorokan. Jangan diganti dengan "t" atau "s"!'
+      },
+      'ð': {
+        id: 'ð', ipa: 'ð', type: 'consonant', voicing: 'voiced', name: 'TH bergetar (bersuara)',
+        cardWords: ['[th]en', 'ba[th]e'],
+        wikiFile: 'Voiced dental fricative.ogg',
+        words: [
+          { w: '[th]en', p: 'then', ipa: '/ðɛn/', id: 'kemudian' },
+          { w: 'ba[th]e', p: 'bathe', ipa: '/beɪð/', id: 'memandikan' },
+          { w: '[th]is', p: 'this', ipa: '/ðɪs/', id: 'ini' },
+          { w: '[th]at', p: 'that', ipa: '/ðæt/', id: 'itu' },
+          { w: '[th]ey', p: 'they', ipa: '/ðeɪ/', id: 'mereka' },
+          { w: 'mo[th]er', p: 'mother', ipa: '/ˈmʌðɚ/', id: 'ibu' }
+        ],
+        tip: 'Ujung lidah tetap sedikit di antara gigi atas dan bawah (sama seperti /θ/), lalu getarkan tenggorokan hingga lidah terasa bergetar. Banyak muncul di kata umum (the, this, that).'
+      },
+      's': {
+        id: 's', ipa: 's', type: 'consonant', voicing: 'voiceless', name: 'S desis (tak bersuara)',
+        cardWords: ['[s]ee', '[s]ip'],
+        wikiFile: 'Voiceless alveolar sibilant.ogg',
+        words: [
+          { w: '[s]ee', p: 'see', ipa: '/si/', id: 'melihat' },
+          { w: '[s]ip', p: 'sip', ipa: '/sɪp/', id: 'menyeruput' },
+          { w: '[s]un', p: 'sun', ipa: '/sʌn/', id: 'matahari' },
+          { w: '[c]ity', p: 'city', ipa: '/ˈsɪti/', id: 'kota' },
+          { w: 'bu[s]', p: 'bus', ipa: '/bʌs/', id: 'bus' },
+          { w: 'gla[ss]', p: 'glass', ipa: '/ɡlæs/', id: 'gelas' }
+        ],
+        tip: 'Ujung lidah dekat gusi atas (tidak menyentuh gigi depan), hembuskan udara seperti suara ular "sss". Tenggorokan tidak bergetar.'
+      },
+      'z': {
+        id: 'z', ipa: 'z', type: 'consonant', voicing: 'voiced', name: 'Z dengung (bersuara)',
+        cardWords: ['[z]oo', '[z]ip'],
+        wikiFile: 'Voiced alveolar sibilant.ogg',
+        words: [
+          { w: '[z]oo', p: 'zoo', ipa: '/zu/', id: 'kebun binatang' },
+          { w: '[z]ip', p: 'zip', ipa: '/zɪp/', id: 'ritsleting' },
+          { w: 'bu[s]y', p: 'busy', ipa: '/ˈbɪzi/', id: 'sibuk' },
+          { w: 'mu[s]ic', p: 'music', ipa: '/ˈmjuzɪk/', id: 'musik' },
+          { w: 'i[s]', p: 'is', ipa: '/ɪz/', id: 'adalah' },
+          { w: 'no[s]e', p: 'nose', ipa: '/noʊz/', id: 'hidung' }
+        ],
+        tip: 'Posisi lidah sama dengan /s/, tapi getarkan tenggorokan seperti suara lebah "zzz". Perhatikan: huruf "s" dalam bahasa Inggris sering dibaca /z/ (is, nose, busy, music)!'
+      },
+      'ʃ': {
+        id: 'ʃ', ipa: 'ʃ', type: 'consonant', voicing: 'voiceless', name: 'SY halus (tak bersuara)',
+        cardWords: ['[sh]oe', 'wa[sh]'],
+        wikiFile: 'Voiceless palato-alveolar sibilant.ogg',
+        words: [
+          { w: '[sh]oe', p: 'shoe', ipa: '/ʃu/', id: 'sepatu' },
+          { w: 'wa[sh]', p: 'wash', ipa: '/wɑʃ/', id: 'mencuci' },
+          { w: '[sh]e', p: 'she', ipa: '/ʃi/', id: 'dia (perempuan)' },
+          { w: '[s]ugar', p: 'sugar', ipa: '/ˈʃʊɡɚ/', id: 'gula' },
+          { w: 'na[ti]on', p: 'nation', ipa: '/ˈneɪʃən/', id: 'bangsa' },
+          { w: '[ch]ef', p: 'chef', ipa: '/ʃɛf/', id: 'koki' }
+        ],
+        tip: 'Monyongkan bibir sedikit ke depan dan bunyikan "syhh" seperti saat menyuruh diam. Ejaannya beragam: sh, ti (nation), s (sugar, sure), ch (chef).'
+      },
+      'ʒ': {
+        id: 'ʒ', ipa: 'ʒ', type: 'consonant', voicing: 'voiced', name: 'ZHY bergetar (bersuara)',
+        cardWords: ['mea[s]ure', 'vi[si]on'],
+        wikiFile: 'Voiced palato-alveolar sibilant.ogg',
+        words: [
+          { w: 'mea[s]ure', p: 'measure', ipa: '/ˈmɛʒɚ/', id: 'mengukur' },
+          { w: 'vi[si]on', p: 'vision', ipa: '/ˈvɪʒən/', id: 'penglihatan' },
+          { w: 'u[s]ual', p: 'usual', ipa: '/ˈjuʒuəl/', id: 'biasa' },
+          { w: 'trea[s]ure', p: 'treasure', ipa: '/ˈtɹɛʒɚ/', id: 'harta karun' },
+          { w: 'deci[si]on', p: 'decision', ipa: '/dɪˈsɪʒən/', id: 'keputusan' },
+          { w: 'bei[ge]', p: 'beige', ipa: '/beɪʒ/', id: 'warna krem' }
+        ],
+        tip: 'Posisi bibir agak membulat sama seperti /ʃ/, lalu getarkan tenggorokan — hasilnya lembut di antara "sy" dan "j". Sering muncul pada akhiran -sure dan -sion.'
+      },
+      'tʃ': {
+        id: 'tʃ', ipa: 'tʃ', type: 'consonant', voicing: 'voiceless', name: 'CH tegas (tak bersuara)',
+        cardWords: ['[ch]air', '[ch]eap'],
+        wikiFile: 'Voiceless palato-alveolar affricate.ogg',
+        words: [
+          { w: '[ch]air', p: 'chair', ipa: '/tʃɛɹ/', id: 'kursi' },
+          { w: '[ch]eap', p: 'cheap', ipa: '/tʃip/', id: 'murah' },
+          { w: 'tea[ch]er', p: 'teacher', ipa: '/ˈtitʃɚ/', id: 'guru' },
+          { w: 'wa[tch]', p: 'watch', ipa: '/wɑtʃ/', id: 'jam / menonton' },
+          { w: 'pic[t]ure', p: 'picture', ipa: '/ˈpɪktʃɚ/', id: 'gambar' },
+          { w: 'lun[ch]', p: 'lunch', ipa: '/lʌntʃ/', id: 'makan siang' }
+        ],
+        tip: 'Gabungan cepat /t/ + /ʃ/. Monyongkan bibir sedikit dan lepaskan udara tanpa getaran tenggorokan — lebih berangin daripada "c" Indonesia.'
+      },
+      'dʒ': {
+        id: 'dʒ', ipa: 'dʒ', type: 'consonant', voicing: 'voiced', name: 'J bergetar (bersuara)',
+        cardWords: ['[j]ob', '[j]eep'],
+        wikiFile: 'Voiced palato-alveolar affricate.ogg',
+        words: [
+          { w: '[j]ob', p: 'job', ipa: '/dʒɑb/', id: 'pekerjaan' },
+          { w: '[j]eep', p: 'jeep', ipa: '/dʒip/', id: 'mobil jip' },
+          { w: '[j]ump', p: 'jump', ipa: '/dʒʌmp/', id: 'melompat' },
+          { w: 'oran[ge]', p: 'orange', ipa: '/ˈɔɹɪndʒ/', id: 'jeruk' },
+          { w: 'bri[dge]', p: 'bridge', ipa: '/bɹɪdʒ/', id: 'jembatan' },
+          { w: '[g]ym', p: 'gym', ipa: '/dʒɪm/', id: 'tempat olahraga' }
+        ],
+        tip: 'Gabungan cepat /d/ + /ʒ/ dengan getaran tenggorokan. Ejaannya bisa j, g (gym), ge (orange, page), atau dge (bridge).'
+      },
+      'l': {
+        id: 'l', ipa: 'l', type: 'consonant', voicing: 'voiced', name: 'L lidah menempel',
+        cardWords: ['[l]ion', '[l]ight'],
+        wikiFile: 'Alveolar lateral approximant.ogg',
+        words: [
+          { w: '[l]ion', p: 'lion', ipa: '/ˈlaɪən/', id: 'singa' },
+          { w: '[l]ight', p: 'light', ipa: '/laɪt/', id: 'cahaya / ringan' },
+          { w: '[l]ove', p: 'love', ipa: '/lʌv/', id: 'cinta' },
+          { w: 'f[l]y', p: 'fly', ipa: '/flaɪ/', id: 'terbang' },
+          { w: 'sma[ll]', p: 'small', ipa: '/smɔl/', id: 'kecil' },
+          { w: 'peop[le]', p: 'people', ipa: '/ˈpipəl/', id: 'orang-orang' }
+        ],
+        tip: 'Tempelkan ujung lidah dengan jelas ke gusi di belakang gigi atas, biarkan udara keluar dari samping kiri-kanan lidah.'
+      },
+      'ɹ': {
+        id: 'ɹ', ipa: 'ɹ', type: 'consonant', voicing: 'voiced', name: 'R Amerika (lidah melengkung)',
+        cardWords: ['[r]ed', '[r]ight'],
+        wikiFile: 'Alveolar approximant.ogg',
+        words: [
+          { w: '[r]ed', p: 'red', ipa: '/ɹɛd/', id: 'merah' },
+          { w: '[r]ight', p: 'right', ipa: '/ɹaɪt/', id: 'benar / kanan' },
+          { w: '[r]un', p: 'run', ipa: '/ɹʌn/', id: 'berlari' },
+          { w: '[r]ain', p: 'rain', ipa: '/ɹeɪn/', id: 'hujan' },
+          { w: '[wr]ite', p: 'write', ipa: '/ɹaɪt/', id: 'menulis' },
+          { w: 'ca[r]', p: 'car', ipa: '/kɑɹ/', id: 'mobil' }
+        ],
+        tip: 'Beda jauh dengan "r" Indonesia! Jangan menggetarkan ujung lidah. Lengkungkan lidah ke belakang tanpa menyentuh langit-langit, sambil sedikit membulatkan bibir.'
+      },
+      'n': {
+        id: 'n', ipa: 'n', type: 'consonant', voicing: 'voiced', name: 'N sengau depan',
+        cardWords: ['[n]ose', 'si[n]'],
+        wikiFile: 'Alveolar nasal.ogg',
+        words: [
+          { w: '[n]ose', p: 'nose', ipa: '/noʊz/', id: 'hidung' },
+          { w: 'si[n]', p: 'sin', ipa: '/sɪn/', id: 'dosa' },
+          { w: '[n]ice', p: 'nice', ipa: '/naɪs/', id: 'ramah / bagus' },
+          { w: 'su[n]', p: 'sun', ipa: '/sʌn/', id: 'matahari' },
+          { w: '[kn]ow', p: 'know', ipa: '/noʊ/', id: 'tahu' },
+          { w: 'di[nn]er', p: 'dinner', ipa: '/ˈdɪnɚ/', id: 'makan malam' }
+        ],
+        tip: 'Tempelkan ujung lidah ke gusi atas dan keluarkan suara lewat hidung. Ingat: huruf "k" pada kombinasi "kn" (know, knife, knee) tidak dibaca!'
+      },
+      'ŋ': {
+        id: 'ŋ', ipa: 'ŋ', type: 'consonant', voicing: 'voiced', name: 'NG sengau belakang',
+        cardWords: ['si[ng]', 'thi[ng]'],
+        wikiFile: 'Velar nasal.ogg',
+        words: [
+          { w: 'si[ng]', p: 'sing', ipa: '/sɪŋ/', id: 'bernyanyi' },
+          { w: 'thi[ng]', p: 'thing', ipa: '/θɪŋ/', id: 'benda / hal' },
+          { w: 'lo[ng]', p: 'long', ipa: '/lɔŋ/', id: 'panjang' },
+          { w: 'morni[ng]', p: 'morning', ipa: '/ˈmɔɹnɪŋ/', id: 'pagi' },
+          { w: 'thi[n]k', p: 'think', ipa: '/θɪŋk/', id: 'berpikir' },
+          { w: 'ba[n]k', p: 'bank', ipa: '/bæŋk/', id: 'bank' }
+        ],
+        tip: 'Sama seperti "ng" pada kata Indonesia "pisang". Di akhir kata (sing, morning), jangan tambahkan letupan "g" keras di belakangnya!'
+      },
+      'w': {
+        id: 'w', ipa: 'w', type: 'consonant', voicing: 'voiced', name: 'W bibir bulat',
+        cardWords: ['[w]ater', '[w]et'],
+        wikiFile: 'Voiced labio-velar approximant.ogg',
+        words: [
+          { w: '[w]ater', p: 'water', ipa: '/ˈwɔtɚ/', id: 'air' },
+          { w: '[w]et', p: 'wet', ipa: '/wɛt/', id: 'basah' },
+          { w: '[w]ork', p: 'work', ipa: '/wɚk/', id: 'bekerja' },
+          { w: '[wh]at', p: 'what', ipa: '/wɑt/', id: 'apa' },
+          { w: '[o]ne', p: 'one', ipa: '/wʌn/', id: 'satu' },
+          { w: 'q[u]ick', p: 'quick', ipa: '/kwɪk/', id: 'cepat' }
+        ],
+        tip: 'Monyongkan bibir membentuk lingkaran kecil seperti bersiul (seperti "u"), lalu cepat buka ke vokal berikutnya. Kata "one" (/wʌn/) juga diawali bunyi /w/!'
+      },
+      'j': {
+        id: 'j', ipa: 'j', type: 'consonant', voicing: 'voiced', name: 'Y (simbol IPA "j")',
+        cardWords: ['[y]ou', '[y]et'],
+        wikiFile: 'Palatal approximant.ogg',
+        words: [
+          { w: '[y]ou', p: 'you', ipa: '/ju/', id: 'kamu' },
+          { w: '[y]et', p: 'yet', ipa: '/jɛt/', id: 'belum / namun' },
+          { w: '[y]es', p: 'yes', ipa: '/jɛs/', id: 'ya' },
+          { w: '[y]ellow', p: 'yellow', ipa: '/ˈjɛloʊ/', id: 'kuning' },
+          { w: '[u]se', p: 'use', ipa: '/juz/', id: 'menggunakan' },
+          { w: 'm[u]sic', p: 'music', ipa: '/ˈmjuzɪk/', id: 'musik' }
+        ],
+        tip: 'Jangan terkecoh simbolnya! Dalam IPA, /j/ selalu dibaca "y" seperti "ya" (bukan "j" pada "job"). Huruf "u" pada use & music juga berbunyi /ju/.'
+      },
+      'm': {
+        id: 'm', ipa: 'm', type: 'consonant', voicing: 'voiced', name: 'M sengau bibir',
+        cardWords: ['[m]oon', 'so[m]e'],
+        wikiFile: 'Bilabial nasal.ogg',
+        words: [
+          { w: '[m]oon', p: 'moon', ipa: '/mun/', id: 'bulan' },
+          { w: 'so[m]e', p: 'some', ipa: '/sʌm/', id: 'beberapa' },
+          { w: '[m]an', p: 'man', ipa: '/mæn/', id: 'pria' },
+          { w: 'ti[m]e', p: 'time', ipa: '/taɪm/', id: 'waktu' },
+          { w: 'su[mm]er', p: 'summer', ipa: '/ˈsʌmɚ/', id: 'musim panas' },
+          { w: 'co[mb]', p: 'comb', ipa: '/koʊm/', id: 'sisir' }
+        ],
+        tip: 'Rapatkan kedua bibir penuh dan alirkan suara lewat hidung. Pastikan bibir benar-benar menutup pada akhir kata (time, home, some). Huruf "b" di "comb" tidak dibaca.',
+        customPairs: [
+          { a: 'some', aIpa: '/sʌm/', b: 'sun', bIpa: '/sʌn/' },
+          { a: 'mine', aIpa: '/maɪn/', b: 'nine', bIpa: '/naɪn/' }
+        ]
+      },
+      'h': {
+        id: 'h', ipa: 'h', type: 'consonant', voicing: 'voiceless', name: 'H hembusan napas',
+        cardWords: ['[h]ome', '[h]at'],
+        wikiFile: 'Voiceless glottal fricative.ogg',
+        words: [
+          { w: '[h]ome', p: 'home', ipa: '/hoʊm/', id: 'rumah' },
+          { w: '[h]at', p: 'hat', ipa: '/hæt/', id: 'topi' },
+          { w: '[h]ot', p: 'hot', ipa: '/hɑt/', id: 'panas' },
+          { w: '[h]appy', p: 'happy', ipa: '/ˈhæpi/', id: 'bahagia' },
+          { w: '[wh]o', p: 'who', ipa: '/hu/', id: 'siapa' },
+          { w: '[h]ello', p: 'hello', ipa: '/həˈloʊ/', id: 'halo' }
+        ],
+        tip: 'Hembuskan napas halus dari tenggorokan yang terbuka, tanpa getaran pita suara. Pada beberapa kata seperti "hour" dan "honest", huruf "h" tidak dibaca (silent h).',
+        customPairs: [
+          { a: 'hat', aIpa: '/hæt/', b: 'at', bIpa: '/æt/' },
+          { a: 'hear', aIpa: '/hɪɹ/', b: 'ear', bIpa: '/ɪɹ/' }
+        ]
+      }
+    };
+
+    const GROUPS = [
+      {
+        section: 'vowel',
+        title: 'Vokal',
+        subtitle: '15 bunyi · disusun berpasangan',
+        rows: [
+          {
+            id: 'v1', label: 'I pendek vs I panjang', ids: ['ɪ', 'i'],
+            compare: ['ship', 'sheep'],
+            pairs: [
+              { a: 'ship', aIpa: '/ʃɪp/', b: 'sheep', bIpa: '/ʃip/' },
+              { a: 'sit', aIpa: '/sɪt/', b: 'seat', bIpa: '/sit/' },
+              { a: 'live', aIpa: '/lɪv/', b: 'leave', bIpa: '/liv/' }
+            ]
+          },
+          {
+            id: 'v2', label: 'U pendek vs U panjang', ids: ['ʊ', 'u'],
+            compare: ['foot', 'food'],
+            pairs: [
+              { a: 'foot', aIpa: '/fʊt/', b: 'food', bIpa: '/fud/' },
+              { a: 'pull', aIpa: '/pʊl/', b: 'pool', bIpa: '/pul/' },
+              { a: 'full', aIpa: '/fʊl/', b: 'fool', bIpa: '/ful/' }
+            ]
+          },
+          {
+            id: 'v3', label: 'E biasa vs A-E lebar', ids: ['ɛ', 'æ'],
+            compare: ['bed', 'bad'],
+            pairs: [
+              { a: 'bed', aIpa: '/bɛd/', b: 'bad', bIpa: '/bæd/' },
+              { a: 'men', aIpa: '/mɛn/', b: 'man', bIpa: '/mæn/' },
+              { a: 'pen', aIpa: '/pɛn/', b: 'pan', bIpa: '/pæn/' }
+            ]
+          },
+          {
+            id: 'v4', label: 'A pendek vs A dalam (AS)', ids: ['ʌ', 'ɑ'],
+            compare: ['cup', 'cop'],
+            pairs: [
+              { a: 'cup', aIpa: '/kʌp/', b: 'cop', bIpa: '/kɑp/' },
+              { a: 'hut', aIpa: '/hʌt/', b: 'hot', bIpa: '/hɑt/' },
+              { a: 'luck', aIpa: '/lʌk/', b: 'lock', bIpa: '/lɑk/' }
+            ]
+          },
+          {
+            id: 'v5', label: 'Schwa lemah vs Vokal ber-R', ids: ['ə', 'ɚ'],
+            compare: ['sofa', 'surfer'],
+            pairs: [
+              { a: 'sofa', aIpa: '/ˈsoʊfə/', b: 'surfer', bIpa: '/ˈsɚfɚ/' },
+              { a: 'about', aIpa: '/əˈbaʊt/', b: 'bird', bIpa: '/bɚd/' },
+              { a: 'open', aIpa: '/ˈoʊpən/', b: 'teacher', bIpa: '/ˈtitʃɚ/' }
+            ]
+          },
+          {
+            id: 'v6', label: 'Diftong luncur · EI vs OU', ids: ['eɪ', 'oʊ'],
+            compare: ['say', 'so'],
+            pairs: [
+              { a: 'say', aIpa: '/seɪ/', b: 'so', bIpa: '/soʊ/' },
+              { a: 'late', aIpa: '/leɪt/', b: 'boat', bIpa: '/boʊt/' },
+              { a: 'rain', aIpa: '/ɹeɪn/', b: 'road', bIpa: '/ɹoʊd/' }
+            ]
+          },
+          {
+            id: 'v7', label: 'Diftong A · AI vs AU', ids: ['aɪ', 'aʊ'],
+            compare: ['high', 'how'],
+            pairs: [
+              { a: 'high', aIpa: '/haɪ/', b: 'how', bIpa: '/haʊ/' },
+              { a: 'find', aIpa: '/faɪnd/', b: 'found', bIpa: '/faʊnd/' },
+              { a: 'why', aIpa: '/waɪ/', b: 'wow', bIpa: '/waʊ/' }
+            ]
+          },
+          {
+            id: 'v8', label: 'Diftong Unik · OI', ids: ['ɔɪ'], single: true,
+            pairs: []
+          }
+        ]
+      },
+      {
+        section: 'consonant',
+        title: 'Konsonan',
+        subtitle: '24 bunyi · kiri halus ↔ kanan bergetar',
+        rows: [
+          {
+            id: 'c1', label: 'Letupan bibir · P vs B', ids: ['p', 'b'],
+            compare: ['pig', 'big'],
+            pairs: [
+              { a: 'pig', aIpa: '/pɪɡ/', b: 'big', bIpa: '/bɪɡ/' },
+              { a: 'cup', aIpa: '/kʌp/', b: 'cub', bIpa: '/kʌb/' },
+              { a: 'pack', aIpa: '/pæk/', b: 'back', bIpa: '/bæk/' }
+            ]
+          },
+          {
+            id: 'c2', label: 'Letupan lidah · T vs D', ids: ['t', 'd'],
+            compare: ['ten', 'den'],
+            pairs: [
+              { a: 'ten', aIpa: '/tɛn/', b: 'den', bIpa: '/dɛn/' },
+              { a: 'time', aIpa: '/taɪm/', b: 'dime', bIpa: '/daɪm/' },
+              { a: 'bat', aIpa: '/bæt/', b: 'bad', bIpa: '/bæd/' }
+            ]
+          },
+          {
+            id: 'c3', label: 'Letupan belakang · K vs G', ids: ['k', 'g'],
+            compare: ['coat', 'goat'],
+            pairs: [
+              { a: 'coat', aIpa: '/koʊt/', b: 'goat', bIpa: '/ɡoʊt/' },
+              { a: 'back', aIpa: '/bæk/', b: 'bag', bIpa: '/bæɡ/' },
+              { a: 'cold', aIpa: '/koʊld/', b: 'gold', bIpa: '/ɡoʊld/' }
+            ]
+          },
+          {
+            id: 'c4', label: 'Gigi & bibir · F vs V (wajib beda!)', ids: ['f', 'v'],
+            compare: ['fan', 'van'],
+            pairs: [
+              { a: 'fan', aIpa: '/fæn/', b: 'van', bIpa: '/væn/' },
+              { a: 'fine', aIpa: '/faɪn/', b: 'vine', bIpa: '/vaɪn/' },
+              { a: 'safe', aIpa: '/seɪf/', b: 'save', bIpa: '/seɪv/' }
+            ]
+          },
+          {
+            id: 'c5', label: 'Lidah di gigi · TH halus vs bergetar', ids: ['θ', 'ð'],
+            compare: ['bath', 'bathe'],
+            pairs: [
+              { a: 'bath', aIpa: '/bæθ/', b: 'bathe', bIpa: '/beɪð/' },
+              { a: 'breath', aIpa: '/bɹɛθ/', b: 'breathe', bIpa: '/bɹið/' },
+              { a: 'think', aIpa: '/θɪŋk/', b: 'this', bIpa: '/ðɪs/' }
+            ]
+          },
+          {
+            id: 'c6', label: 'Desis tajam · S vs Z', ids: ['s', 'z'],
+            compare: ['sip', 'zip'],
+            pairs: [
+              { a: 'sip', aIpa: '/sɪp/', b: 'zip', bIpa: '/zɪp/' },
+              { a: 'price', aIpa: '/pɹaɪs/', b: 'prize', bIpa: '/pɹaɪz/' },
+              { a: 'see', aIpa: '/si/', b: 'zoo', bIpa: '/zu/' }
+            ]
+          },
+          {
+            id: 'c7', label: 'Desis lembut · SY vs ZHY', ids: ['ʃ', 'ʒ'],
+            compare: ['wash', 'measure'],
+            pairs: [
+              { a: 'wash', aIpa: '/wɑʃ/', b: 'measure', bIpa: '/ˈmɛʒɚ/' },
+              { a: 'nation', aIpa: '/ˈneɪʃən/', b: 'vision', bIpa: '/ˈvɪʒən/' },
+              { a: 'shoe', aIpa: '/ʃu/', b: 'usual', bIpa: '/ˈjuʒuəl/' }
+            ]
+          },
+          {
+            id: 'c8', label: 'Gesek · CH vs J', ids: ['tʃ', 'dʒ'],
+            compare: ['cheap', 'jeep'],
+            pairs: [
+              { a: 'cheap', aIpa: '/tʃip/', b: 'jeep', bIpa: '/dʒip/' },
+              { a: 'choke', aIpa: '/tʃoʊk/', b: 'joke', bIpa: '/dʒoʊk/' },
+              { a: 'chair', aIpa: '/tʃɛɹ/', b: 'job', bIpa: '/dʒɑb/' }
+            ]
+          },
+          {
+            id: 'c9', label: 'Lidah · L vs R Amerika', ids: ['l', 'ɹ'],
+            compare: ['light', 'right'],
+            pairs: [
+              { a: 'light', aIpa: '/laɪt/', b: 'right', bIpa: '/ɹaɪt/' },
+              { a: 'long', aIpa: '/lɔŋ/', b: 'wrong', bIpa: '/ɹɔŋ/' },
+              { a: 'glass', aIpa: '/ɡlæs/', b: 'grass', bIpa: '/ɡɹæs/' }
+            ]
+          },
+          {
+            id: 'c10', label: 'Sengau · N vs NG', ids: ['n', 'ŋ'],
+            compare: ['sin', 'sing'],
+            pairs: [
+              { a: 'sin', aIpa: '/sɪn/', b: 'sing', bIpa: '/sɪŋ/' },
+              { a: 'thin', aIpa: '/θɪn/', b: 'thing', bIpa: '/θɪŋ/' },
+              { a: 'win', aIpa: '/wɪn/', b: 'wing', bIpa: '/wɪŋ/' }
+            ]
+          },
+          {
+            id: 'c11', label: 'Semi-vokal · W vs Y', ids: ['w', 'j'],
+            compare: ['wet', 'yet'],
+            pairs: [
+              { a: 'wet', aIpa: '/wɛt/', b: 'yet', bIpa: '/jɛt/' },
+              { a: 'west', aIpa: '/wɛst/', b: 'yes', bIpa: '/jɛs/' },
+              { a: 'well', aIpa: '/wɛl/', b: 'yell', bIpa: '/jɛl/' }
+            ]
+          },
+          {
+            id: 'c12', label: 'Bunyi Mandiri · M & H', ids: ['m', 'h'],
+            noCompare: true,
+            pairs: []
+          }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       2. HYBRID iOS-SAFE AUDIO ENGINE
+       - Isolated IPA phonemes: Wikimedia Commons MP3 transcodes
+       - Words: Free Dictionary US MP3 (cached) + Web Speech en-US fallback
+       - Single reusable HTMLAudioElement for reliable iOS Safari playback
+       ============================================================ */
+    const LS_DICT_KEY = 'eng_sounds_dict_cache_v1';
+    const LS_WIKI_KEY = 'eng_sounds_wiki_cache_v1';
+    const LS_PROG_KEY = 'eng_sounds_progress_v1';
+
+    let dictCache = safeParseLS(LS_DICT_KEY, {});
+    let wikiCache = safeParseLS(LS_WIKI_KEY, {});
+    let progress = safeParseLS(LS_PROG_KEY, { xp: 0, taps: {} });
+
+    const sharedAudio = new Audio();
+    sharedAudio.preload = 'auto';
+    sharedAudio.playsInline = true;
+    let audioUnlocked = false;
+    let sequenceToken = 0;
+    let preferredVoice = null;
+
+    // Tiny silent WAV to unlock iOS Safari HTMLAudioElement on first user tap
+    const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+    function unlockAudioForIOS() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+      try {
+        sharedAudio.src = SILENT_WAV;
+        const p = sharedAudio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => { sharedAudio.pause(); sharedAudio.currentTime = 0; }).catch(() => {});
+        }
+      } catch {}
+    }
+    window.addEventListener('touchstart', unlockAudioForIOS, { once: true, passive: true });
+    window.addEventListener('pointerdown', unlockAudioForIOS, { once: true, passive: true });
+
+    function safeParseLS(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveLS(key, obj) {
+      try { localStorage.setItem(key, JSON.stringify(obj)); } catch {}
+    }
+
+    function pickBestUSVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = speechSynthesis.getVoices();
+      if (!voices.length) return null;
+      const us = voices.filter(v => /^en[-_]US/i.test(v.lang));
+      const pool = us.length ? us : voices.filter(v => /^en/i.test(v.lang));
+      const priority = ['Samantha', 'Ava', 'Nicky', 'Allison', 'Google US English', 'Aria', 'Jenny', 'Alex'];
+      for (const name of priority) {
+        const found = pool.find(v => v.name.includes(name));
+        if (found) return found;
+      }
+      return pool[0] || null;
+    }
+
+    if ('speechSynthesis' in window) {
+      preferredVoice = pickBestUSVoice();
+      speechSynthesis.onvoiceschanged = () => { preferredVoice = pickBestUSVoice(); };
+    }
+
+    function stopAllAudio() {
+      sequenceToken++;
+      try {
+        sharedAudio.pause();
+        sharedAudio.currentTime = 0;
+      } catch {}
+      if ('speechSynthesis' in window) {
+        try { speechSynthesis.cancel(); } catch {}
+      }
+    }
+
+    function playAudioUrl(url, rate = 1.0) {
+      return new Promise((resolve, reject) => {
+        if (!url) return reject(new Error('No URL'));
+        sharedAudio.onended = () => resolve();
+        sharedAudio.onerror = () => reject(new Error('Audio error'));
+        sharedAudio.src = url;
+        sharedAudio.playbackRate = rate;
+        const p = sharedAudio.play();
+        if (p && typeof p.then === 'function') {
+          p.catch(reject);
+        }
+      });
+    }
+
+    function speakTTS(text, slow = false) {
+      return new Promise((resolve) => {
+        if (!('speechSynthesis' in window)) {
+          resolve();
+          return;
+        }
+        try { speechSynthesis.cancel(); } catch {}
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        if (!preferredVoice) preferredVoice = pickBestUSVoice();
+        if (preferredVoice) u.voice = preferredVoice;
+        u.rate = slow ? 0.62 : 0.94;
+        u.pitch = 1.0;
+        let done = false;
+        const finish = () => { if (!done) { done = true; resolve(); } };
+        u.onend = finish;
+        u.onerror = finish;
+        setTimeout(finish, 2600);
+        speechSynthesis.speak(u);
+      });
+    }
+
+    async function fetchDictionaryUSUrl(word) {
+      const key = word.toLowerCase();
+      if (key in dictCache) return dictCache[key];
+      try {
+        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`);
+        if (!res.ok) { dictCache[key] = null; return null; }
+        const data = await res.json();
+        let chosen = null;
+        for (const entry of data) {
+          for (const ph of (entry.phonetics || [])) {
+            if (!ph.audio) continue;
+            const url = ph.audio.startsWith('//') ? 'https:' + ph.audio : ph.audio;
+            if (/-us\.mp3/i.test(url)) { chosen = url; break; }
+            if (!chosen && /\.mp3/i.test(url)) chosen = url;
+          }
+          if (chosen && /-us\.mp3/i.test(chosen)) break;
+        }
+        dictCache[key] = chosen;
+        saveLS(LS_DICT_KEY, dictCache);
+        return chosen;
+      } catch {
+        return null;
+      }
+    }
+
+    async function prefetchWords(words) {
+      const missing = [...new Set(words.map(w => w.toLowerCase()))].filter(w => !(w in dictCache));
+      for (const w of missing) {
+        fetchDictionaryUSUrl(w);
+        await new Promise(r => setTimeout(r, 90));
+      }
+    }
+
+    async function loadWikimediaPhonemeUrls() {
+      const allFiles = Object.values(SOUNDS).map(s => s.wikiFile).filter(Boolean);
+      const missing = allFiles.filter(f => !(f in wikiCache));
+      const statusEl = document.getElementById('audioStatus');
+      if (!missing.length) {
+        statusEl.textContent = 'Audio IPA siap ✓';
+        return;
+      }
+      statusEl.textContent = 'Memuat audio IPA...';
+      try {
+        const titles = missing.map(f => 'File:' + f).join('|');
+        const url = `https://commons.wikimedia.org/w/api.php?action=query&redirects=1&format=json&origin=*&titles=${encodeURIComponent(titles)}&prop=videoinfo&viprop=derivatives|url`;
+        const res = await fetch(url);
+        const json = await res.json();
+        const pages = json?.query?.pages || {};
+        const reverseMap = {};
+        for (const n of (json?.query?.normalized || [])) {
+          reverseMap[n.to] = reverseMap[n.to] || [];
+          reverseMap[n.to].push(n.from);
+        }
+        for (const r of (json?.query?.redirects || [])) {
+          const sources = reverseMap[r.from] || [r.from];
+          reverseMap[r.to] = (reverseMap[r.to] || []).concat(sources);
+        }
+        for (const page of Object.values(pages)) {
+          const origTitles = reverseMap[page.title] || [page.title];
+          const vi = page.videoinfo?.[0];
+          const mp3 = vi ? (vi.derivatives || []).find(d => d.type === 'mp3' || /\.mp3$/i.test(d.src || '')) : null;
+          const rawUrl = mp3?.src || vi?.url || null;
+          const chosen = rawUrl ? (rawUrl.startsWith('//') ? 'https:' + rawUrl : rawUrl) : null;
+          for (const t of origTitles) {
+            const fileName = t.replace(/^File:/, '');
+            wikiCache[fileName] = chosen;
+          }
+        }
+        saveLS(LS_WIKI_KEY, wikiCache);
+        const count = Object.values(wikiCache).filter(Boolean).length;
+        statusEl.textContent = count > 10 ? 'Audio IPA siap ✓' : 'Suara HP siap ✓';
+      } catch {
+        statusEl.textContent = 'Mode suara HP';
+      }
+    }
+
+    async function playWord(word, slow = state.slow) {
+      const key = word.toLowerCase();
+      const cachedUrl = dictCache[key];
+      if (cachedUrl) {
+        try {
+          await playAudioUrl(cachedUrl, slow ? 0.72 : 1.0);
+          return;
+        } catch {
+          // fall through to TTS
+        }
+      } else {
+        // Warm cache in background for next tap so iOS gesture stays synchronous now
+        fetchDictionaryUSUrl(key);
+      }
+      await speakTTS(word, slow);
+    }
+
+    async function playIsolatedPhoneme(soundId, slow = state.slow) {
+      const s = SOUNDS[soundId];
+      if (!s) return;
+      const wikiUrl = s.wikiFile ? wikiCache[s.wikiFile] : null;
+      if (wikiUrl) {
+        try {
+          await playAudioUrl(wikiUrl, slow ? 0.8 : 1.0);
+          return;
+        } catch {
+          // fallback below
+        }
+      }
+      if (s.isoFallbackWord) {
+        await playWord(s.isoFallbackWord, slow);
+        return;
+      }
+      await playWord(s.words[0].p, slow);
+    }
+
+    /* ============================================================
+       3. APP STATE & RENDERING
+       ============================================================ */
+    const state = {
+      filter: 'all',
+      slow: false,
+      tapMode: 'both', // 'both' (sound + word) | 'word' (word only)
+      openRowId: null,
+      openSoundId: null,
+      openSide: 'left'
+    };
+
+    function formatHighlight(str, type) {
+      const cls = type === 'vowel' ? 'hl-v' : 'hl-c';
+      return str.replace(/\[([^\]]+)\]/g, `<span class="${cls}">$1</span>`);
+    }
+
+    function recordTap(soundId, xpDelta = 1) {
+      progress.taps[soundId] = Math.min(10, (progress.taps[soundId] || 0) + 1);
+      progress.xp = (progress.xp || 0) + xpDelta;
+      saveLS(LS_PROG_KEY, progress);
+      document.getElementById('xpBadge').textContent = `${progress.xp} XP`;
+      const bar = document.querySelector(`.sound-card[data-sound="${CSS.escape(soundId)}"] .card-progress-fill`);
+      if (bar) bar.style.width = `${Math.max(8, progress.taps[soundId] * 10)}%`;
+    }
+
+    function speakerSvg() {
+      return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>`;
+    }
+
+    function renderBoard() {
+      const board = document.getElementById('board');
+      board.innerHTML = '';
+
+      for (const group of GROUPS) {
+        if (state.filter !== 'all' && state.filter !== group.section) continue;
+
+        const secHeader = document.createElement('div');
+        secHeader.className = 'section-header';
+        secHeader.innerHTML = `
+          <h2 class="section-title">
+            <span class="section-dot ${group.section}"></span>
+            ${group.title}
+          </h2>
+          <span class="section-sub">${group.subtitle}</span>
+        `;
+        board.appendChild(secHeader);
+
+        for (const row of group.rows) {
+          const block = document.createElement('div');
+          block.className = 'pair-block';
+          block.dataset.rowId = row.id;
+
+          // Pair header with quick compare button
+          const ph = document.createElement('div');
+          ph.className = 'pair-header';
+          ph.innerHTML = `<span class="pair-label">${row.label}</span>`;
+          if (row.compare && !row.noCompare) {
+            const cBtn = document.createElement('button');
+            cBtn.type = 'button';
+            cBtn.className = 'compare-btn';
+            cBtn.innerHTML = `⇄ Bandingkan`;
+            cBtn.addEventListener('click', () => runRowCompare(row, cBtn));
+            ph.appendChild(cBtn);
+          }
+          block.appendChild(ph);
+
+          // 2-column grid (or 1-column for ɔɪ)
+          const grid = document.createElement('div');
+          grid.className = 'pair-grid' + (row.single ? ' single' : '');
+
+          row.ids.forEach((sid, idx) => {
+            const s = SOUNDS[sid];
+            const isOpen = state.openRowId === row.id && state.openSoundId === sid;
+            const taps = progress.taps[sid] || 0;
+            const pct = taps > 0 ? Math.max(12, taps * 10) : 0;
+
+            const card = document.createElement('div');
+            card.className = `sound-card ${s.type}${isOpen ? ' is-open' : ''}`;
+            card.dataset.sound = sid;
+
+            const voiceBadge = s.type === 'consonant'
+              ? `<span class="card-voice-tag ${s.voicing === 'voiced' ? 'tag-voiced' : 'tag-voiceless'}">${s.voicing === 'voiced' ? 'getar' : 'halus'}</span>`
+              : '';
+
+            const examplesHtml = s.cardWords.map(cw => formatHighlight(cw, s.type)).join(' · ');
+
+            card.innerHTML = `
+              <button class="card-main" type="button" aria-label="Dengar bunyi ${s.ipa}">
+                ${voiceBadge}
+                <span class="card-speaker">${speakerSvg()}</span>
+                <div class="card-ipa ipa">${s.ipa}</div>
+                <div class="card-examples">${examplesHtml}</div>
+                <div class="card-progress"><div class="card-progress-fill" style="width:${pct}%"></div></div>
+              </button>
+              <button class="card-dropdown-btn" type="button" aria-expanded="${isOpen}">
+                <span>${isOpen ? 'Tutup contoh' : `${s.words.length} contoh & tips`}</span>
+                <span class="chev">▾</span>
+              </button>
+            `;
+
+            const mainBtn = card.querySelector('.card-main');
+            mainBtn.addEventListener('click', () => handleCardPlay(sid, card));
+
+            const ddBtn = card.querySelector('.card-dropdown-btn');
+            ddBtn.addEventListener('click', () => {
+              const side = row.single ? 'center' : (idx === 0 ? 'left' : 'right');
+              toggleDrawer(row, sid, side);
+            });
+
+            grid.appendChild(card);
+          });
+
+          block.appendChild(grid);
+
+          // Render expandable full-width drawer if this row is open
+          if (state.openRowId === row.id && state.openSoundId) {
+            block.appendChild(buildDrawer(row, state.openSoundId, state.openSide));
+          }
+
+          board.appendChild(block);
+        }
+      }
+    }
+
+    function buildDrawer(row, soundId, side) {
+      const s = SOUNDS[soundId];
+      const drawer = document.createElement('div');
+      drawer.className = `drawer ${s.type} pos-${side}`;
+
+      const voiceText = s.type === 'consonant'
+        ? (s.voicing === 'voiced' ? 'Konsonan bersuara (tenggorokan bergetar)' : 'Konsonan tak bersuara (tanpa getar)')
+        : 'Vokal American English';
+
+      const pairsToShow = (s.customPairs && s.customPairs.length) ? s.customPairs : row.pairs;
+
+      drawer.innerHTML = `
+        <div class="drawer-top">
+          <div class="drawer-title-wrap">
+            <div class="drawer-ipa-pill ipa">/${s.ipa}/</div>
+            <div>
+              <div class="drawer-name">${s.name}</div>
+              <div class="drawer-sub">${voiceText}</div>
+            </div>
+          </div>
+          <button class="drawer-close" type="button" aria-label="Tutup">✕</button>
+        </div>
+
+        <div class="drawer-actions">
+          <button class="action-pill primary" data-act="iso" type="button">🔊 Bunyi /${s.ipa}/</button>
+          <button class="action-pill" data-act="all" type="button">▶ Putar ${s.words.length} Kata</button>
+        </div>
+
+        <div class="drawer-section-label">Contoh Kata Umum &amp; Variasi Ejaan</div>
+        <div class="words-grid">
+          ${s.words.map((item, i) => `
+            <button class="word-chip" data-widx="${i}" type="button">
+              <div>
+                <div class="word-main">${formatHighlight(item.w, s.type)}</div>
+                <div class="word-meta"><span class="word-ipa">${item.ipa}</span>${item.id}</div>
+              </div>
+              <span class="word-icon">🔊</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="drawer-section-label">Tips Posisi Mulut &amp; Lidah</div>
+        <div class="tip-box">💡 ${s.tip}</div>
+      `;
+
+      if (pairsToShow && pairsToShow.length) {
+        const mpLabel = document.createElement('div');
+        mpLabel.className = 'drawer-section-label';
+        mpLabel.textContent = 'Bandingkan Pasangan Mirip (Ketuk untuk dengar bergantian)';
+        drawer.appendChild(mpLabel);
+
+        const mpList = document.createElement('div');
+        mpList.className = 'mp-list';
+        pairsToShow.forEach((pair) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mp-row';
+          btn.innerHTML = `
+            <div class="mp-side" data-side="a">
+              <div class="mp-word">${pair.a}</div>
+              <div class="mp-ipa ipa">${pair.aIpa}</div>
+            </div>
+            <span class="mp-vs">⇄</span>
+            <div class="mp-side" data-side="b">
+              <div class="mp-word">${pair.b}</div>
+              <div class="mp-ipa ipa">${pair.bIpa}</div>
+            </div>
+          `;
+          btn.addEventListener('click', () => playMinimalPairRow(pair, btn));
+          mpList.appendChild(btn);
+        });
+        drawer.appendChild(mpList);
+      }
+
+      drawer.querySelector('.drawer-close').addEventListener('click', () => {
+        state.openRowId = null;
+        state.openSoundId = null;
+        renderBoard();
+      });
+
+      drawer.querySelector('[data-act="iso"]').addEventListener('click', async () => {
+        stopAllAudio();
+        await playIsolatedPhoneme(soundId, state.slow);
+        recordTap(soundId, 1);
+      });
+
+      drawer.querySelector('[data-act="all"]').addEventListener('click', async () => {
+        stopAllAudio();
+        const myToken = sequenceToken;
+        const chips = drawer.querySelectorAll('.word-chip');
+        for (let i = 0; i < s.words.length; i++) {
+          if (myToken !== sequenceToken) break;
+          chips.forEach(c => c.classList.remove('playing'));
+          chips[i].classList.add('playing');
+          await playWord(s.words[i].p, state.slow);
+          await wait(260);
+        }
+        chips.forEach(c => c.classList.remove('playing'));
+        recordTap(soundId, 2);
+      });
+
+      drawer.querySelectorAll('.word-chip').forEach((chip) => {
+        chip.addEventListener('click', async () => {
+          const idx = Number(chip.dataset.widx);
+          const word = s.words[idx].p;
+          stopAllAudio();
+          drawer.querySelectorAll('.word-chip').forEach(c => c.classList.remove('playing'));
+          chip.classList.add('playing');
+          await playWord(word, state.slow);
+          chip.classList.remove('playing');
+          recordTap(soundId, 1);
+        });
+      });
+
+      return drawer;
+    }
+
+    function toggleDrawer(row, soundId, side) {
+      if (state.openRowId === row.id && state.openSoundId === soundId) {
+        state.openRowId = null;
+        state.openSoundId = null;
+      } else {
+        state.openRowId = row.id;
+        state.openSoundId = soundId;
+        state.openSide = side;
+        // Pre-warm dictionary audio URLs for words inside this drawer!
+        const s = SOUNDS[soundId];
+        const mpWords = (s.customPairs || row.pairs || []).flatMap(p => [p.a, p.b]);
+        prefetchWords([...s.words.map(w => w.p), ...mpWords]);
+      }
+      renderBoard();
+      if (state.openRowId) {
+        const drawerEl = document.querySelector(`.pair-block[data-row-id="${row.id}"] .drawer`);
+        if (drawerEl) {
+          drawerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    }
+
+    function wait(ms) {
+      return new Promise(r => setTimeout(r, ms));
+    }
+
+    async function handleCardPlay(soundId, cardEl) {
+      stopAllAudio();
+      const myToken = sequenceToken;
+      document.querySelectorAll('.sound-card.is-playing').forEach(el => el.classList.remove('is-playing'));
+      cardEl.classList.add('is-playing');
+      const s = SOUNDS[soundId];
+
+      try {
+        if (state.tapMode === 'both') {
+          await playIsolatedPhoneme(soundId, state.slow);
+          if (myToken !== sequenceToken) return;
+          await wait(160);
+          if (myToken !== sequenceToken) return;
+          await playWord(s.words[0].p, state.slow);
+        } else {
+          await playWord(s.words[0].p, state.slow);
+          if (myToken !== sequenceToken) return;
+          await wait(200);
+          if (myToken !== sequenceToken) return;
+          await playWord(s.words[1].p, state.slow);
+        }
+        recordTap(soundId, 1);
+      } finally {
+        if (myToken === sequenceToken) {
+          cardEl.classList.remove('is-playing');
+        }
+      }
+    }
+
+    async function runRowCompare(row, btn) {
+      stopAllAudio();
+      const myToken = sequenceToken;
+      btn.classList.add('playing');
+      const leftCard = document.querySelector(`.sound-card[data-sound="${CSS.escape(row.ids[0])}"]`);
+      const rightCard = document.querySelector(`.sound-card[data-sound="${CSS.escape(row.ids[1])}"]`);
+      document.querySelectorAll('.sound-card.is-playing').forEach(el => el.classList.remove('is-playing'));
+
+      try {
+        if (leftCard) leftCard.classList.add('is-playing');
+        await playWord(row.compare[0], state.slow);
+        if (leftCard) leftCard.classList.remove('is-playing');
+        if (myToken !== sequenceToken) return;
+
+        await wait(280);
+        if (myToken !== sequenceToken) return;
+
+        if (rightCard) rightCard.classList.add('is-playing');
+        await playWord(row.compare[1], state.slow);
+        if (rightCard) rightCard.classList.remove('is-playing');
+        recordTap(row.ids[0], 1);
+        recordTap(row.ids[1], 1);
+      } finally {
+        btn.classList.remove('playing');
+      }
+    }
+
+    async function playMinimalPairRow(pair, rowEl) {
+      stopAllAudio();
+      const myToken = sequenceToken;
+      const sideA = rowEl.querySelector('[data-side="a"]');
+      const sideB = rowEl.querySelector('[data-side="b"]');
+      sideA.classList.add('lit');
+      await playWord(pair.a, state.slow);
+      sideA.classList.remove('lit');
+      if (myToken !== sequenceToken) return;
+      await wait(260);
+      if (myToken !== sequenceToken) return;
+      sideB.classList.add('lit');
+      await playWord(pair.b, state.slow);
+      sideB.classList.remove('lit');
+    }
+
+    /* ============================================================
+       4. MINIMAL-PAIR LISTENING QUIZ
+       ============================================================ */
+    const quizPool = [];
+    for (const g of GROUPS) {
+      for (const r of g.rows) {
+        if (r.ids.length === 2 && !r.noCompare && r.pairs.length) {
+          for (const p of r.pairs) {
+            quizPool.push({
+              label: r.label,
+              leftId: r.ids[0],
+              rightId: r.ids[1],
+              leftWord: p.a,
+              leftIpa: p.aIpa,
+              rightWord: p.b,
+              rightIpa: p.bIpa
+            });
+          }
+        }
+      }
+    }
+
+    const quizState = { score: 0, streak: 0, current: null, answered: false };
+
+    function nextQuizQuestion() {
+      quizState.answered = false;
+      const item = quizPool[Math.floor(Math.random() * quizPool.length)];
+      const answerSide = Math.random() < 0.5 ? 'left' : 'right';
+      quizState.current = {
+        ...item,
+        answerSide,
+        targetWord: answerSide === 'left' ? item.leftWord : item.rightWord,
+        targetId: answerSide === 'left' ? item.leftId : item.rightId,
+        targetIpa: answerSide === 'left' ? item.leftIpa : item.rightIpa
+      };
+
+      document.getElementById('quizHint').textContent = `Pasangan: ${item.label}`;
+      const fb = document.getElementById('quizFeedback');
+      fb.className = 'quiz-feedback';
+      fb.textContent = '';
+      document.getElementById('quizNextBtn').classList.remove('show');
+
+      const optsEl = document.getElementById('quizOptions');
+      optsEl.innerHTML = '';
+
+      const choices = [
+        { side: 'left', id: item.leftId, word: item.leftWord, ipa: item.leftIpa },
+        { side: 'right', id: item.rightId, word: item.rightWord, ipa: item.rightIpa }
+      ];
+
+      choices.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt';
+        btn.dataset.side = ch.side;
+        btn.innerHTML = `
+          <span class="opt-ipa ipa">/${SOUNDS[ch.id].ipa}/</span>
+          <span class="opt-word">${ch.word} <small class="ipa">${ch.ipa}</small></span>
+        `;
+        btn.addEventListener('click', () => handleQuizAnswer(ch.side, btn));
+        optsEl.appendChild(btn);
+      });
+
+      prefetchWords([item.leftWord, item.rightWord]);
+      setTimeout(() => playWord(quizState.current.targetWord, false), 220);
+    }
+
+    function handleQuizAnswer(chosenSide, btn) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      const q = quizState.current;
+      const isRight = chosenSide === q.answerSide;
+      const fb = document.getElementById('quizFeedback');
+
+      document.querySelectorAll('.quiz-opt').forEach(opt => {
+        if (opt.dataset.side === q.answerSide) opt.classList.add('correct');
+        else if (opt === btn && !isRight) opt.classList.add('wrong');
+      });
+
+      if (isRight) {
+        quizState.score += 10;
+        quizState.streak += 1;
+        recordTap(q.targetId, 10);
+        fb.className = 'quiz-feedback show ok';
+        fb.textContent = `Benar! Kata tadi "${q.targetWord}" (${q.targetIpa}) memakai bunyi /${q.targetId}/. +10 XP!`;
+      } else {
+        quizState.streak = 0;
+        fb.className = 'quiz-feedback show err';
+        fb.textContent = `Hampir! Kata tadi adalah "${q.targetWord}" (${q.targetIpa}) dengan bunyi /${q.targetId}/. Coba dengar ulang ya!`;
+      }
+
+      document.getElementById('quizScore').textContent = `Skor: ${quizState.score} · Streak: ${quizState.streak} 🔥`;
+      document.getElementById('quizNextBtn').classList.add('show');
+    }
+
+    /* ============================================================
+       5. EVENT BINDINGS & INIT
+       ============================================================ */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.filter = btn.dataset.filter;
+        state.openRowId = null;
+        state.openSoundId = null;
+        renderBoard();
+      });
+    });
+
+    document.getElementById('slowToggle').addEventListener('click', function () {
+      state.slow = !state.slow;
+      this.classList.toggle('active-slow', state.slow);
+      this.setAttribute('aria-pressed', String(state.slow));
+      document.getElementById('slowLabel').textContent = state.slow ? 'Pelan 0.7x' : 'Normal 1x';
+    });
+
+    document.getElementById('tapModeToggle').addEventListener('click', function () {
+      state.tapMode = state.tapMode === 'both' ? 'word' : 'both';
+      document.getElementById('tapModeLabel').textContent = state.tapMode === 'both' ? 'Bunyi + Kata' : '2 Kata Saja';
+    });
+
+    const quizModal = document.getElementById('quizModal');
+    document.getElementById('openQuizBtn').addEventListener('click', () => {
+      stopAllAudio();
+      quizModal.classList.add('open');
+      nextQuizQuestion();
+    });
+    document.getElementById('closeQuizBtn').addEventListener('click', () => {
+      stopAllAudio();
+      quizModal.classList.remove('open');
+    });
+    quizModal.addEventListener('click', (e) => {
+      if (e.target === quizModal) {
+        stopAllAudio();
+        quizModal.classList.remove('open');
+      }
+    });
+    document.getElementById('quizPlayBtn').addEventListener('click', () => {
+      if (quizState.current) playWord(quizState.current.targetWord, false);
+    });
+    document.getElementById('quizSlowBtn').addEventListener('click', () => {
+      if (quizState.current) playWord(quizState.current.targetWord, true);
+    });
+    document.getElementById('quizNextBtn').addEventListener('click', () => {
+      stopAllAudio();
+      nextQuizQuestion();
+    });
+
+    // Init
+    document.getElementById('xpBadge').textContent = `${progress.xp || 0} XP`;
+    renderBoard();
+    loadWikimediaPhonemeUrls();
+    // Gently pre-warm the primary words of the first few cards
+    prefetchWords(['ship', 'sheep', 'foot', 'food', 'bed', 'bad', 'cup', 'cop', 'hot', 'cat']);
+  </script>
+</body>
+</html>
