@@ -1769,7 +1769,7 @@
             id: 'v2', label: 'U pendek vs U panjang', ids: ['ʊ', 'u'],
             compare: ['foot', 'food'],
             pairs: [
-              { a: 'foot', aIpa: '/fʊt/', b: 'food', bIpa: '/fud/' },
+              { a: 'foot', aIpa: '/fʊt/', b: 'food', bIpa: '/fud/', quiz: false },
               { a: 'pull', aIpa: '/pʊl/', b: 'pool', bIpa: '/pul/' },
               { a: 'full', aIpa: '/fʊl/', b: 'fool', bIpa: '/ful/' }
             ]
@@ -1796,8 +1796,8 @@
             id: 'v5', label: 'Schwa lemah vs Vokal ber-R', ids: ['ə', 'ɚ'],
             compare: ['sofa', 'surfer'],
             pairs: [
-              { a: 'sofa', aIpa: '/ˈsoʊfə/', b: 'surfer', bIpa: '/ˈsɚfɚ/' },
-              { a: 'about', aIpa: '/əˈbaʊt/', b: 'bird', bIpa: '/bɚd/' }
+              { a: 'sofa', aIpa: '/ˈsoʊfə/', b: 'surfer', bIpa: '/ˈsɚfɚ/', quiz: false },
+              { a: 'about', aIpa: '/əˈbaʊt/', b: 'bird', bIpa: '/bɚd/', quiz: false }
             ]
           },
           {
@@ -1868,9 +1868,9 @@
             id: 'c5', label: 'Lidah di gigi · TH halus vs bergetar', ids: ['θ', 'ð'],
             compare: ['bath', 'bathe'],
             pairs: [
-              { a: 'bath', aIpa: '/bæθ/', b: 'bathe', bIpa: '/beɪð/' },
-              { a: 'breath', aIpa: '/bɹɛθ/', b: 'breathe', bIpa: '/bɹið/' },
-              { a: 'think', aIpa: '/θɪŋk/', b: 'this', bIpa: '/ðɪs/' }
+              { a: 'bath', aIpa: '/bæθ/', b: 'bathe', bIpa: '/beɪð/', quiz: false },
+              { a: 'breath', aIpa: '/bɹɛθ/', b: 'breathe', bIpa: '/bɹið/', quiz: false },
+              { a: 'think', aIpa: '/θɪŋk/', b: 'this', bIpa: '/ðɪs/', quiz: false }
             ]
           },
           {
@@ -1886,8 +1886,8 @@
             id: 'c7', label: 'Desis lembut · SY vs ZHY', ids: ['ʃ', 'ʒ'],
             compare: ['wash', 'measure'],
             pairs: [
-              { a: 'wash', aIpa: '/wɑʃ/', b: 'measure', bIpa: '/ˈmɛʒɚ/' },
-              { a: 'nation', aIpa: '/ˈneɪʃən/', b: 'vision', bIpa: '/ˈvɪʒən/' }
+              { a: 'wash', aIpa: '/wɑʃ/', b: 'measure', bIpa: '/ˈmɛʒɚ/', quiz: false },
+              { a: 'nation', aIpa: '/ˈneɪʃən/', b: 'vision', bIpa: '/ˈvɪʒən/', quiz: false }
             ]
           },
           {
@@ -2867,6 +2867,7 @@
       for (const r of g.rows) {
         if (r.ids.length === 2 && !r.noCompare && r.pairs.length) {
           for (const p of r.pairs) {
+            if (p.quiz === false) continue; // Only true 1-sound-difference minimal pairs!
             quizPool.push({
               label: r.label,
               leftId: r.ids[0],
@@ -2880,17 +2881,30 @@
         }
       }
     }
+    // Extra true minimal pairs (using words already in offline audio cache)
+    quizPool.push(
+      { label: 'Desis · SY vs S', leftId: 'ʃ', rightId: 's', leftWord: 'ship', leftIpa: '/ʃɪp/', rightWord: 'sip', rightIpa: '/sɪp/' },
+      { label: 'Gesek vs Desis · CH vs SY', leftId: 'tʃ', rightId: 'ʃ', leftWord: 'cheap', leftIpa: '/tʃip/', rightWord: 'sheep', rightIpa: '/ʃip/' },
+      { label: 'Sengau · M vs N', leftId: 'm', rightId: 'n', leftWord: 'some', leftIpa: '/sʌm/', rightWord: 'sun', rightIpa: '/sʌn/' },
+      { label: 'Sengau · M vs N', leftId: 'm', rightId: 'n', leftWord: 'mine', leftIpa: '/maɪn/', rightWord: 'nine', rightIpa: '/naɪn/' }
+    );
 
     const quizState = {
       score: progress.quizScore || 0,
       streak: progress.quizStreak || 0,
+      lastIdx: -1,
       current: null,
       answered: false
     };
 
     function nextQuizQuestion() {
       quizState.answered = false;
-      const item = quizPool[Math.floor(Math.random() * quizPool.length)];
+      let idx = Math.floor(Math.random() * quizPool.length);
+      if (quizPool.length > 1 && idx === quizState.lastIdx) {
+        idx = (idx + 1) % quizPool.length;
+      }
+      quizState.lastIdx = idx;
+      const item = quizPool[idx];
       const answerSide = Math.random() < 0.5 ? 'left' : 'right';
       quizState.current = {
         ...item,
