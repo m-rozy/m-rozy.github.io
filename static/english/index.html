@@ -2173,13 +2173,15 @@
         }
       }
 
-      if (entry && audioCtx) {
+      // Use Web Audio Buffer only at 1x speed (0-2ms).
+      // For slow mode (rate !== 1), use HTMLAudioElement with preservesPitch=true so the voice stays natural (not deep/ngebass)!
+      if (rate === 1.0 && entry && audioCtx) {
         return new Promise((resolve) => {
           try {
             if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
             const src = audioCtx.createBufferSource();
             src.buffer = entry.buffer;
-            src.playbackRate.value = rate;
+            src.playbackRate.value = 1.0;
             src.connect(audioCtx.destination);
             activeBufferSource = src;
             src.onended = () => {
@@ -2196,8 +2198,21 @@
       const blobUrl = blobUrlMap.get(cacheKey);
       if (blobUrl) {
         return new Promise((resolve) => {
+          const offset = entry ? entry.startOffset : 0;
+          sharedAudio.onloadedmetadata = () => {
+            try {
+              if (offset > 0 && offset < sharedAudio.duration - 0.1) {
+                sharedAudio.currentTime = offset;
+              }
+            } catch {}
+            sharedAudio.playbackRate = rate;
+          };
           sharedAudio.onended = () => resolve(true);
           sharedAudio.onerror = () => resolve(false);
+          sharedAudio.preservesPitch = true;
+          sharedAudio.mozPreservesPitch = true;
+          sharedAudio.webkitPreservesPitch = true;
+          sharedAudio.defaultPlaybackRate = rate;
           sharedAudio.src = blobUrl;
           sharedAudio.playbackRate = rate;
           const p = sharedAudio.play();
