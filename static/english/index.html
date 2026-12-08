@@ -191,9 +191,9 @@
 
     .controls-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .pill-toggle {
@@ -1024,7 +1024,10 @@
           <span>🔊</span>
           <span id="tapModeLabel">Bunyi + Kata</span>
         </button>
-        <span class="audio-status" id="audioStatus">Audio siap</span>
+        <button class="pill-toggle" id="engineToggle" type="button" title="Pilih sumber suara: Rekaman Asli (di-cache) atau Suara HP instan">
+          <span id="engineLabel">🎙️ Rekaman</span>
+        </button>
+        <span class="audio-status" id="audioStatus">Siap</span>
       </div>
     </div>
 
@@ -1070,7 +1073,7 @@
         words: [
           { w: 'sh[i]p', p: 'ship', ipa: '/ʃɪp/', id: 'kapal' },
           { w: 's[i]t', p: 'sit', ipa: '/sɪt/', id: 'duduk' },
-          { w: 'l[i]ve', p: 'live', ipa: '/lɪv/', id: 'tinggal' },
+          { w: 'f[i]t', p: 'fit', ipa: '/fɪt/', id: 'pas / bugar' },
           { w: 'b[u]sy', p: 'busy', ipa: '/ˈbɪzi/', id: 'sibuk' },
           { w: 'b[ui]ld', p: 'build', ipa: '/bɪld/', id: 'membangun' },
           { w: 'g[y]m', p: 'gym', ipa: '/dʒɪm/', id: 'tempat olahraga' }
@@ -1084,7 +1087,7 @@
         words: [
           { w: 'sh[ee]p', p: 'sheep', ipa: '/ʃip/', id: 'domba' },
           { w: 's[ea]t', p: 'seat', ipa: '/sit/', id: 'tempat duduk' },
-          { w: 'l[ea]ve', p: 'leave', ipa: '/liv/', id: 'meninggalkan' },
+          { w: 'f[ee]t', p: 'feet', ipa: '/fit/', id: 'kaki (jamak)' },
           { w: 'm[e]', p: 'me', ipa: '/mi/', id: 'saya' },
           { w: 'k[ey]', p: 'key', ipa: '/ki/', id: 'kunci' },
           { w: 'p[ie]ce', p: 'piece', ipa: '/pis/', id: 'potongan' }
@@ -1114,7 +1117,7 @@
           { w: 'p[oo]l', p: 'pool', ipa: '/pul/', id: 'kolam renang' },
           { w: 'm[oo]n', p: 'moon', ipa: '/mun/', id: 'bulan' },
           { w: 'bl[ue]', p: 'blue', ipa: '/blu/', id: 'biru' },
-          { w: 'n[ew]', p: 'new', ipa: '/nu/', id: 'baru' },
+          { w: 'sh[oe]', p: 'shoe', ipa: '/ʃu/', id: 'sepatu' },
           { w: 'gr[ou]p', p: 'group', ipa: '/ɡrup/', id: 'kelompok' }
         ],
         tip: 'Monyongkan bibir membentuk lingkaran kecil dan tegas, lalu tahan bunyi "u" sedikit lebih panjang dan bulat.'
@@ -1142,8 +1145,7 @@
           { w: 'b[a]d', p: 'bad', ipa: '/bæd/', id: 'buruk' },
           { w: 'm[a]n', p: 'man', ipa: '/mæn/', id: 'pria' },
           { w: 'h[a]ppy', p: 'happy', ipa: '/ˈhæpi/', id: 'bahagia' },
-          { w: 'b[a]g', p: 'bag', ipa: '/bæɡ/', id: 'tas' },
-          { w: 'l[au]gh', p: 'laugh', ipa: '/læf/', id: 'tertawa' }
+          { w: 'b[a]g', p: 'bag', ipa: '/bæɡ/', id: 'tas' }
         ],
         tip: 'Tidak ada di bahasa Indonesia! Buka rahang lebar seperti bilang "a", tapi tarik sudut bibir ke samping dan dorong lidah depan seperti bilang "e".'
       },
@@ -1183,7 +1185,7 @@
           { w: '[a]bout', p: 'about', ipa: '/əˈbaʊt/', id: 'tentang' },
           { w: 'sof[a]', p: 'sofa', ipa: '/ˈsoʊfə/', id: 'sofa' },
           { w: 'b[a]nan[a]', p: 'banana', ipa: '/bəˈnænə/', id: 'pisang' },
-          { w: 'op[e]n', p: 'open', ipa: '/ˈoʊpən/', id: 'buka' },
+          { w: 'pizz[a]', p: 'pizza', ipa: '/ˈpitsə/', id: 'piza' },
           { w: 't[o]day', p: 'today', ipa: '/təˈdeɪ/', id: 'hari ini' },
           { w: 's[u]pport', p: 'support', ipa: '/səˈpɔɹt/', id: 'mendukung' }
         ],
@@ -1193,7 +1195,6 @@
         id: 'ɚ', ipa: 'ɚ', type: 'vowel', name: 'Vokal ber-R Amerika ("bird")',
         cardWords: ['b[ir]d', 'teach[er]'],
         wikiFile: 'En-us-err.ogg',
-        isoFallbackWord: 'err',
         words: [
           { w: 'b[ir]d', p: 'bird', ipa: '/bɚd/', id: 'burung' },
           { w: 'teach[er]', p: 'teacher', ipa: '/ˈtitʃɚ/', id: 'guru' },
@@ -1208,7 +1209,6 @@
         id: 'eɪ', ipa: 'eɪ', type: 'vowel', name: 'Diftong EI ("say")',
         cardWords: ['s[ay]', 'l[a]te'],
         wikiFile: 'En-us-A.ogg',
-        isoFallbackWord: 'ay',
         words: [
           { w: 's[ay]', p: 'say', ipa: '/seɪ/', id: 'berkata' },
           { w: 'l[a]te', p: 'late', ipa: '/leɪt/', id: 'terlambat' },
@@ -1274,8 +1274,7 @@
           { w: 'c[oi]n', p: 'coin', ipa: '/kɔɪn/', id: 'koin' },
           { w: 't[oy]', p: 'toy', ipa: '/tɔɪ/', id: 'mainan' },
           { w: 'enj[oy]', p: 'enjoy', ipa: '/ɪnˈdʒɔɪ/', id: 'menikmati' },
-          { w: 'v[oi]ce', p: 'voice', ipa: '/vɔɪs/', id: 'suara' },
-          { w: 'ch[oi]ce', p: 'choice', ipa: '/tʃɔɪs/', id: 'pilihan' }
+          { w: 'v[oi]ce', p: 'voice', ipa: '/vɔɪs/', id: 'suara' }
         ],
         tip: 'Mulai dengan bibir bulat "o", lalu tarik cepat ke arah "i" (mirip "oi" pada "amboi"). Ejaannya hampir selalu "oi" atau "oy".'
       },
@@ -1290,18 +1289,16 @@
           { w: 'cu[p]', p: 'cup', ipa: '/kʌp/', id: 'cangkir' },
           { w: '[p]en', p: 'pen', ipa: '/pɛn/', id: 'pulpen' },
           { w: 'ha[pp]y', p: 'happy', ipa: '/ˈhæpi/', id: 'bahagia' },
-          { w: 'sto[p]', p: 'stop', ipa: '/stɑp/', id: 'berhenti' },
           { w: '[p]eople', p: 'people', ipa: '/ˈpipəl/', id: 'orang-orang' }
         ],
         tip: 'Rapatkan bibir lalu lepaskan dengan hembusan angin kuat di awal kata (tisu di depan mulut harus bergerak!). Tenggorokan tidak bergetar.'
       },
       'b': {
         id: 'b', ipa: 'b', type: 'consonant', voicing: 'voiced', name: 'B bergetar (bersuara)',
-        cardWords: ['[b]ook', 'cu[b]'],
+        cardWords: ['[b]ook', '[b]ig'],
         wikiFile: 'Voiced bilabial plosive.ogg',
         words: [
           { w: '[b]ook', p: 'book', ipa: '/bʊk/', id: 'buku' },
-          { w: 'cu[b]', p: 'cub', ipa: '/kʌb/', id: 'anak beruang/singa' },
           { w: '[b]ig', p: 'big', ipa: '/bɪɡ/', id: 'besar' },
           { w: '[b]oy', p: 'boy', ipa: '/bɔɪ/', id: 'anak laki-laki' },
           { w: 'jo[b]', p: 'job', ipa: '/dʒɑb/', id: 'pekerjaan' },
@@ -1318,19 +1315,17 @@
           { w: '[t]en', p: 'ten', ipa: '/tɛn/', id: 'sepuluh' },
           { w: '[t]ea', p: 'tea', ipa: '/ti/', id: 'teh' },
           { w: 'ca[t]', p: 'cat', ipa: '/kæt/', id: 'kucing' },
-          { w: 'wa[t]er', p: 'water', ipa: '/ˈwɔtɚ/', id: 'air' },
           { w: 'work[ed]', p: 'worked', ipa: '/wɚkt/', id: 'bekerja (lampau)' }
         ],
         tip: 'Sentuhkan ujung lidah ke gusi di belakang gigi atas, lalu lepaskan dengan hembusan angin tajam. Akhiran "-ed" pada kata seperti "worked" juga dibaca /t/!'
       },
       'd': {
         id: 'd', ipa: 'd', type: 'consonant', voicing: 'voiced', name: 'D bergetar (bersuara)',
-        cardWords: ['[d]ay', '[d]en'],
+        cardWords: ['[d]ay', '[d]og'],
         wikiFile: 'Voiced alveolar plosive.ogg',
         words: [
           { w: '[d]ay', p: 'day', ipa: '/deɪ/', id: 'hari' },
-          { w: '[d]en', p: 'den', ipa: '/dɛn/', id: 'sarang' },
-          { w: '[d]og', p: 'dog', ipa: '/dɑɡ/', id: 'anjing' },
+          { w: '[d]og', p: 'dog', ipa: '/dɔɡ/', id: 'anjing' },
           { w: 'be[d]', p: 'bed', ipa: '/bɛd/', id: 'tempat tidur' },
           { w: 'goo[d]', p: 'good', ipa: '/ɡʊd/', id: 'bagus' },
           { w: 'play[ed]', p: 'played', ipa: '/pleɪd/', id: 'bermain (lampau)' }
@@ -1346,10 +1341,9 @@
           { w: '[c]oat', p: 'coat', ipa: '/koʊt/', id: 'mantel' },
           { w: '[c]at', p: 'cat', ipa: '/kæt/', id: 'kucing' },
           { w: 'ba[ck]', p: 'back', ipa: '/bæk/', id: 'belakang' },
-          { w: 's[ch]ool', p: 'school', ipa: '/skul/', id: 'sekolah' },
-          { w: '[q]uick', p: 'quick', ipa: '/kwɪk/', id: 'cepat' }
+          { w: 's[ch]ool', p: 'school', ipa: '/skul/', id: 'sekolah' }
         ],
-        tip: 'Tempelkan pangkal lidah ke langit-langit belakang, lalu lepaskan dengan hembusan angin. Ejaannya beragam: k, c, ck, ch (school), dan q.'
+        tip: 'Tempelkan pangkal lidah ke langit-langit belakang, lalu lepaskan dengan hembusan angin. Ejaannya beragam: k, c, ck, dan ch (school).'
       },
       'g': {
         id: 'g', ipa: 'g', type: 'consonant', voicing: 'voiced', name: 'G bergetar (bersuara)',
@@ -1409,11 +1403,10 @@
       },
       'ð': {
         id: 'ð', ipa: 'ð', type: 'consonant', voicing: 'voiced', name: 'TH bergetar (bersuara)',
-        cardWords: ['[th]en', 'ba[th]e'],
+        cardWords: ['[th]en', '[th]is'],
         wikiFile: 'Voiced dental fricative.ogg',
         words: [
           { w: '[th]en', p: 'then', ipa: '/ðɛn/', id: 'kemudian' },
-          { w: 'ba[th]e', p: 'bathe', ipa: '/beɪð/', id: 'memandikan' },
           { w: '[th]is', p: 'this', ipa: '/ðɪs/', id: 'ini' },
           { w: '[th]at', p: 'that', ipa: '/ðæt/', id: 'itu' },
           { w: '[th]ey', p: 'they', ipa: '/ðeɪ/', id: 'mereka' },
@@ -1472,8 +1465,7 @@
           { w: 'vi[si]on', p: 'vision', ipa: '/ˈvɪʒən/', id: 'penglihatan' },
           { w: 'u[s]ual', p: 'usual', ipa: '/ˈjuʒuəl/', id: 'biasa' },
           { w: 'trea[s]ure', p: 'treasure', ipa: '/ˈtɹɛʒɚ/', id: 'harta karun' },
-          { w: 'deci[si]on', p: 'decision', ipa: '/dɪˈsɪʒən/', id: 'keputusan' },
-          { w: 'bei[ge]', p: 'beige', ipa: '/beɪʒ/', id: 'warna krem' }
+          { w: 'deci[si]on', p: 'decision', ipa: '/dɪˈsɪʒən/', id: 'keputusan' }
         ],
         tip: 'Posisi bibir agak membulat sama seperti /ʃ/, lalu getarkan tenggorokan — hasilnya lembut di antara "sy" dan "j". Sering muncul pada akhiran -sure dan -sion.'
       },
@@ -1535,15 +1527,14 @@
       },
       'n': {
         id: 'n', ipa: 'n', type: 'consonant', voicing: 'voiced', name: 'N sengau depan',
-        cardWords: ['[n]ose', 'si[n]'],
+        cardWords: ['[n]ose', 'wi[n]'],
         wikiFile: 'Alveolar nasal.ogg',
         words: [
           { w: '[n]ose', p: 'nose', ipa: '/noʊz/', id: 'hidung' },
-          { w: 'si[n]', p: 'sin', ipa: '/sɪn/', id: 'dosa' },
+          { w: 'wi[n]', p: 'win', ipa: '/wɪn/', id: 'menang' },
           { w: '[n]ice', p: 'nice', ipa: '/naɪs/', id: 'ramah / bagus' },
           { w: 'su[n]', p: 'sun', ipa: '/sʌn/', id: 'matahari' },
-          { w: '[kn]ow', p: 'know', ipa: '/noʊ/', id: 'tahu' },
-          { w: 'di[nn]er', p: 'dinner', ipa: '/ˈdɪnɚ/', id: 'makan malam' }
+          { w: '[kn]ow', p: 'know', ipa: '/noʊ/', id: 'tahu' }
         ],
         tip: 'Tempelkan ujung lidah ke gusi atas dan keluarkan suara lewat hidung. Ingat: huruf "k" pada kombinasi "kn" (know, knife, knee) tidak dibaca!'
       },
@@ -1584,10 +1575,10 @@
           { w: '[y]et', p: 'yet', ipa: '/jɛt/', id: 'belum / namun' },
           { w: '[y]es', p: 'yes', ipa: '/jɛs/', id: 'ya' },
           { w: '[y]ellow', p: 'yellow', ipa: '/ˈjɛloʊ/', id: 'kuning' },
-          { w: '[u]se', p: 'use', ipa: '/juz/', id: 'menggunakan' },
+          { w: '[u]nit', p: 'unit', ipa: '/ˈjunɪt/', id: 'satuan' },
           { w: 'm[u]sic', p: 'music', ipa: '/ˈmjuzɪk/', id: 'musik' }
         ],
-        tip: 'Jangan terkecoh simbolnya! Dalam IPA, /j/ selalu dibaca "y" seperti "ya" (bukan "j" pada "job"). Huruf "u" pada use & music juga berbunyi /ju/.'
+        tip: 'Jangan terkecoh simbolnya! Dalam IPA, /j/ selalu dibaca "y" seperti "ya" (bukan "j" pada "job"). Huruf "u" pada unit & music juga berbunyi /ju/.'
       },
       'm': {
         id: 'm', ipa: 'm', type: 'consonant', voicing: 'voiced', name: 'M sengau bibir',
@@ -1598,10 +1589,9 @@
           { w: 'so[m]e', p: 'some', ipa: '/sʌm/', id: 'beberapa' },
           { w: '[m]an', p: 'man', ipa: '/mæn/', id: 'pria' },
           { w: 'ti[m]e', p: 'time', ipa: '/taɪm/', id: 'waktu' },
-          { w: 'su[mm]er', p: 'summer', ipa: '/ˈsʌmɚ/', id: 'musim panas' },
-          { w: 'co[mb]', p: 'comb', ipa: '/koʊm/', id: 'sisir' }
+          { w: 'su[mm]er', p: 'summer', ipa: '/ˈsʌmɚ/', id: 'musim panas' }
         ],
-        tip: 'Rapatkan kedua bibir penuh dan alirkan suara lewat hidung. Pastikan bibir benar-benar menutup pada akhir kata (time, home, some). Huruf "b" di "comb" tidak dibaca.',
+        tip: 'Rapatkan kedua bibir penuh dan alirkan suara lewat hidung. Pastikan bibir benar-benar menutup pada akhir kata (time, home, some).',
         customPairs: [
           { a: 'some', aIpa: '/sʌm/', b: 'sun', bIpa: '/sʌn/' },
           { a: 'mine', aIpa: '/maɪn/', b: 'nine', bIpa: '/naɪn/' }
@@ -1616,8 +1606,7 @@
           { w: '[h]at', p: 'hat', ipa: '/hæt/', id: 'topi' },
           { w: '[h]ot', p: 'hot', ipa: '/hɑt/', id: 'panas' },
           { w: '[h]appy', p: 'happy', ipa: '/ˈhæpi/', id: 'bahagia' },
-          { w: '[wh]o', p: 'who', ipa: '/hu/', id: 'siapa' },
-          { w: '[h]ello', p: 'hello', ipa: '/həˈloʊ/', id: 'halo' }
+          { w: '[wh]o', p: 'who', ipa: '/hu/', id: 'siapa' }
         ],
         tip: 'Hembuskan napas halus dari tenggorokan yang terbuka, tanpa getaran pita suara. Pada beberapa kata seperti "hour" dan "honest", huruf "h" tidak dibaca (silent h).',
         customPairs: [
@@ -1639,7 +1628,7 @@
             pairs: [
               { a: 'ship', aIpa: '/ʃɪp/', b: 'sheep', bIpa: '/ʃip/' },
               { a: 'sit', aIpa: '/sɪt/', b: 'seat', bIpa: '/sit/' },
-              { a: 'live', aIpa: '/lɪv/', b: 'leave', bIpa: '/liv/' }
+              { a: 'fit', aIpa: '/fɪt/', b: 'feet', bIpa: '/fit/' }
             ]
           },
           {
@@ -1674,8 +1663,7 @@
             compare: ['sofa', 'surfer'],
             pairs: [
               { a: 'sofa', aIpa: '/ˈsoʊfə/', b: 'surfer', bIpa: '/ˈsɚfɚ/' },
-              { a: 'about', aIpa: '/əˈbaʊt/', b: 'bird', bIpa: '/bɚd/' },
-              { a: 'open', aIpa: '/ˈoʊpən/', b: 'teacher', bIpa: '/ˈtitʃɚ/' }
+              { a: 'about', aIpa: '/əˈbaʊt/', b: 'bird', bIpa: '/bɚd/' }
             ]
           },
           {
@@ -1683,8 +1671,7 @@
             compare: ['say', 'so'],
             pairs: [
               { a: 'say', aIpa: '/seɪ/', b: 'so', bIpa: '/soʊ/' },
-              { a: 'late', aIpa: '/leɪt/', b: 'boat', bIpa: '/boʊt/' },
-              { a: 'rain', aIpa: '/ɹeɪn/', b: 'road', bIpa: '/ɹoʊd/' }
+              { a: 'gate', aIpa: '/ɡeɪt/', b: 'goat', bIpa: '/ɡoʊt/' }
             ]
           },
           {
@@ -1712,15 +1699,15 @@
             compare: ['pig', 'big'],
             pairs: [
               { a: 'pig', aIpa: '/pɪɡ/', b: 'big', bIpa: '/bɪɡ/' },
-              { a: 'cup', aIpa: '/kʌp/', b: 'cub', bIpa: '/kʌb/' },
-              { a: 'pack', aIpa: '/pæk/', b: 'back', bIpa: '/bæk/' }
+              { a: 'pack', aIpa: '/pæk/', b: 'back', bIpa: '/bæk/' },
+              { a: 'pie', aIpa: '/paɪ/', b: 'buy', bIpa: '/baɪ/' }
             ]
           },
           {
             id: 'c2', label: 'Letupan lidah · T vs D', ids: ['t', 'd'],
-            compare: ['ten', 'den'],
+            compare: ['tie', 'die'],
             pairs: [
-              { a: 'ten', aIpa: '/tɛn/', b: 'den', bIpa: '/dɛn/' },
+              { a: 'tie', aIpa: '/taɪ/', b: 'die', bIpa: '/daɪ/' },
               { a: 'time', aIpa: '/taɪm/', b: 'dime', bIpa: '/daɪm/' },
               { a: 'bat', aIpa: '/bæt/', b: 'bad', bIpa: '/bæd/' }
             ]
@@ -1758,7 +1745,7 @@
             pairs: [
               { a: 'sip', aIpa: '/sɪp/', b: 'zip', bIpa: '/zɪp/' },
               { a: 'price', aIpa: '/pɹaɪs/', b: 'prize', bIpa: '/pɹaɪz/' },
-              { a: 'see', aIpa: '/si/', b: 'zoo', bIpa: '/zu/' }
+              { a: 'bus', aIpa: '/bʌs/', b: 'buzz', bIpa: '/bʌz/' }
             ]
           },
           {
@@ -1766,8 +1753,7 @@
             compare: ['wash', 'measure'],
             pairs: [
               { a: 'wash', aIpa: '/wɑʃ/', b: 'measure', bIpa: '/ˈmɛʒɚ/' },
-              { a: 'nation', aIpa: '/ˈneɪʃən/', b: 'vision', bIpa: '/ˈvɪʒən/' },
-              { a: 'shoe', aIpa: '/ʃu/', b: 'usual', bIpa: '/ˈjuʒuəl/' }
+              { a: 'nation', aIpa: '/ˈneɪʃən/', b: 'vision', bIpa: '/ˈvɪʒən/' }
             ]
           },
           {
@@ -1775,8 +1761,7 @@
             compare: ['cheap', 'jeep'],
             pairs: [
               { a: 'cheap', aIpa: '/tʃip/', b: 'jeep', bIpa: '/dʒip/' },
-              { a: 'choke', aIpa: '/tʃoʊk/', b: 'joke', bIpa: '/dʒoʊk/' },
-              { a: 'chair', aIpa: '/tʃɛɹ/', b: 'job', bIpa: '/dʒɑb/' }
+              { a: 'choke', aIpa: '/tʃoʊk/', b: 'joke', bIpa: '/dʒoʊk/' }
             ]
           },
           {
@@ -1790,11 +1775,10 @@
           },
           {
             id: 'c10', label: 'Sengau · N vs NG', ids: ['n', 'ŋ'],
-            compare: ['sin', 'sing'],
+            compare: ['win', 'wing'],
             pairs: [
-              { a: 'sin', aIpa: '/sɪn/', b: 'sing', bIpa: '/sɪŋ/' },
-              { a: 'thin', aIpa: '/θɪn/', b: 'thing', bIpa: '/θɪŋ/' },
-              { a: 'win', aIpa: '/wɪn/', b: 'wing', bIpa: '/wɪŋ/' }
+              { a: 'win', aIpa: '/wɪn/', b: 'wing', bIpa: '/wɪŋ/' },
+              { a: 'thin', aIpa: '/θɪn/', b: 'thing', bIpa: '/θɪŋ/' }
             ]
           },
           {
@@ -1802,7 +1786,6 @@
             compare: ['wet', 'yet'],
             pairs: [
               { a: 'wet', aIpa: '/wɛt/', b: 'yet', bIpa: '/jɛt/' },
-              { a: 'west', aIpa: '/wɛst/', b: 'yes', bIpa: '/jɛs/' },
               { a: 'well', aIpa: '/wɛl/', b: 'yell', bIpa: '/jɛl/' }
             ]
           },
@@ -1816,31 +1799,52 @@
     ];
 
     /* ============================================================
-       2. HYBRID iOS-SAFE AUDIO ENGINE
-       - Isolated IPA phonemes: Wikimedia Commons MP3 transcodes
-       - Words: Free Dictionary US MP3 (cached) + Web Speech en-US fallback
-       - Single reusable HTMLAudioElement for reliable iOS Safari playback
+       2. ZERO-DELAY HYBRID AUDIO ENGINE (iOS Safari & Android Ready)
+       - Preloads MP3 bytes into Browser Cache API (persistent) + RAM
+       - Decodes into Web Audio AudioBuffer & trims leading silence (0ms!)
+       - NEVER blocks a tap waiting for download: instant local fallback
        ============================================================ */
-    const LS_DICT_KEY = 'eng_sounds_dict_cache_v1';
+    const LS_DICT_KEY = 'eng_sounds_dict_cache_v2';
     const LS_WIKI_KEY = 'eng_sounds_wiki_cache_v1';
     const LS_PROG_KEY = 'eng_sounds_progress_v1';
+    const AUDIO_CACHE_NAME = 'eng-sounds-audio-bytes-v1';
 
     let dictCache = safeParseLS(LS_DICT_KEY, {});
     let wikiCache = safeParseLS(LS_WIKI_KEY, {});
     let progress = safeParseLS(LS_PROG_KEY, { xp: 0, taps: {} });
 
+    // RAM caches for <10ms instant playback
+    const decodedBufferMap = new Map(); // url -> { buffer, startOffset }
+    const blobUrlMap = new Map();       // url -> objectURL
+    const preloadInFlight = new Set();
+
     const sharedAudio = new Audio();
     sharedAudio.preload = 'auto';
     sharedAudio.playsInline = true;
+
+    let audioCtx = null;
+    let activeBufferSource = null;
     let audioUnlocked = false;
     let sequenceToken = 0;
     let preferredVoice = null;
 
-    // Tiny silent WAV to unlock iOS Safari HTMLAudioElement on first user tap
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    // Unlock both AudioContext & HTMLAudioElement on first iOS user tap
     const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
     function unlockAudioForIOS() {
       if (audioUnlocked) return;
       audioUnlocked = true;
+      try { getAudioContext(); } catch {}
       try {
         sharedAudio.src = SILENT_WAV;
         const p = sharedAudio.play();
@@ -1886,6 +1890,10 @@
 
     function stopAllAudio() {
       sequenceToken++;
+      if (activeBufferSource) {
+        try { activeBufferSource.stop(); } catch {}
+        activeBufferSource = null;
+      }
       try {
         sharedAudio.pause();
         sharedAudio.currentTime = 0;
@@ -1895,18 +1903,102 @@
       }
     }
 
-    function playAudioUrl(url, rate = 1.0) {
-      return new Promise((resolve, reject) => {
-        if (!url) return reject(new Error('No URL'));
-        sharedAudio.onended = () => resolve();
-        sharedAudio.onerror = () => reject(new Error('Audio error'));
-        sharedAudio.src = url;
-        sharedAudio.playbackRate = rate;
-        const p = sharedAudio.play();
-        if (p && typeof p.then === 'function') {
-          p.catch(reject);
+    // Find first audible sample so recordings with leading silence feel instant
+    function findAudioStartOffset(audioBuffer) {
+      try {
+        const data = audioBuffer.getChannelData(0);
+        const threshold = 0.015;
+        for (let i = 0; i < data.length; i += 32) {
+          if (Math.abs(data[i]) > threshold) {
+            return Math.max(0, (i / audioBuffer.sampleRate) - 0.015);
+          }
         }
-      });
+      } catch {}
+      return 0;
+    }
+
+    // Download audio bytes into Browser Cache API (persistent) + RAM (instant)
+    async function preloadAudioBytes(url) {
+      if (!url || decodedBufferMap.has(url) || blobUrlMap.has(url) || preloadInFlight.has(url)) {
+        return true;
+      }
+      preloadInFlight.add(url);
+      try {
+        let response = null;
+        let cache = null;
+        if ('caches' in window) {
+          try {
+            cache = await caches.open(AUDIO_CACHE_NAME);
+            response = await cache.match(url);
+          } catch {}
+        }
+        if (!response) {
+          response = await fetch(url, { mode: 'cors' });
+          if (!response.ok) return false;
+          if (cache) {
+            try { await cache.put(url, response.clone()); } catch {}
+          }
+        }
+        const arrayBuf = await response.arrayBuffer();
+        // Store Blob URL as reliable fallback
+        const blob = new Blob([arrayBuf], { type: 'audio/mpeg' });
+        blobUrlMap.set(url, URL.createObjectURL(blob));
+
+        // Also decode into Web Audio Buffer for 0ms latency + silence trimming
+        const ctx = getAudioContext();
+        if (ctx) {
+          try {
+            const decoded = await ctx.decodeAudioData(arrayBuf.slice(0));
+            decodedBufferMap.set(url, {
+              buffer: decoded,
+              startOffset: findAudioStartOffset(decoded)
+            });
+          } catch {}
+        }
+        return true;
+      } catch {
+        // CORS-blocked external audio: will fall back to instant TTS or direct stream
+        return false;
+      } finally {
+        preloadInFlight.delete(url);
+      }
+    }
+
+    function playInstantFromMemory(url, rate = 1.0) {
+      // Fastest path: Web Audio AudioBuffer (0ms latency, trimmed leading silence!)
+      const entry = decodedBufferMap.get(url);
+      if (entry && audioCtx) {
+        return new Promise((resolve) => {
+          try {
+            if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+            const src = audioCtx.createBufferSource();
+            src.buffer = entry.buffer;
+            src.playbackRate.value = rate;
+            src.connect(audioCtx.destination);
+            activeBufferSource = src;
+            src.onended = () => {
+              if (activeBufferSource === src) activeBufferSource = null;
+              resolve();
+            };
+            src.start(0, entry.startOffset);
+          } catch {
+            resolve();
+          }
+        });
+      }
+      // Second fastest: Blob URL already in RAM (<15ms latency)
+      const blobUrl = blobUrlMap.get(url);
+      if (blobUrl) {
+        return new Promise((resolve, reject) => {
+          sharedAudio.onended = () => resolve();
+          sharedAudio.onerror = () => reject(new Error('Blob audio error'));
+          sharedAudio.src = blobUrl;
+          sharedAudio.playbackRate = rate;
+          const p = sharedAudio.play();
+          if (p && typeof p.then === 'function') p.catch(reject);
+        });
+      }
+      return null;
     }
 
     function speakTTS(text, slow = false) {
@@ -1933,7 +2025,10 @@
 
     async function fetchDictionaryUSUrl(word) {
       const key = word.toLowerCase();
-      if (key in dictCache) return dictCache[key];
+      if (key in dictCache) {
+        if (dictCache[key]) preloadAudioBytes(dictCache[key]);
+        return dictCache[key];
+      }
       try {
         const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`);
         if (!res.ok) { dictCache[key] = null; return null; }
@@ -1944,12 +2039,13 @@
             if (!ph.audio) continue;
             const url = ph.audio.startsWith('//') ? 'https:' + ph.audio : ph.audio;
             if (/-us\.mp3/i.test(url)) { chosen = url; break; }
-            if (!chosen && /\.mp3/i.test(url)) chosen = url;
+            if (!chosen && /\.mp3/i.test(url) && !/-(uk|au|gb|ca)\.mp3/i.test(url)) chosen = url;
           }
           if (chosen && /-us\.mp3/i.test(chosen)) break;
         }
         dictCache[key] = chosen;
         saveLS(LS_DICT_KEY, dictCache);
+        if (chosen) preloadAudioBytes(chosen);
         return chosen;
       } catch {
         return null;
@@ -1957,10 +2053,35 @@
     }
 
     async function prefetchWords(words) {
-      const missing = [...new Set(words.map(w => w.toLowerCase()))].filter(w => !(w in dictCache));
-      for (const w of missing) {
-        fetchDictionaryUSUrl(w);
-        await new Promise(r => setTimeout(r, 90));
+      const unique = [...new Set(words.map(w => w.toLowerCase()))];
+      for (const w of unique) {
+        if (w in dictCache) {
+          if (dictCache[w]) preloadAudioBytes(dictCache[w]);
+        } else {
+          fetchDictionaryUSUrl(w);
+          await new Promise(r => setTimeout(r, 80));
+        }
+      }
+    }
+
+    async function preloadAllWikimediaBytes() {
+      const urls = [...new Set(Object.values(wikiCache).filter(Boolean))];
+      const statusEl = document.getElementById('audioStatus');
+      let ready = 0;
+      const total = urls.length;
+      if (!total) return;
+
+      // Download in parallel batches of 6 so it finishes in ~1-2 seconds!
+      const batchSize = 6;
+      for (let i = 0; i < urls.length; i += batchSize) {
+        const batch = urls.slice(i, i + batchSize);
+        await Promise.all(batch.map(async (u) => {
+          const ok = await preloadAudioBytes(u);
+          if (ok) ready++;
+        }));
+        if (state.engine === 'studio') {
+          statusEl.textContent = ready >= total ? `⚡ ${ready} IPA instan` : `Cache ${ready}/${total}...`;
+        }
       }
     }
 
@@ -1968,79 +2089,87 @@
       const allFiles = Object.values(SOUNDS).map(s => s.wikiFile).filter(Boolean);
       const missing = allFiles.filter(f => !(f in wikiCache));
       const statusEl = document.getElementById('audioStatus');
-      if (!missing.length) {
-        statusEl.textContent = 'Audio IPA siap ✓';
-        return;
-      }
-      statusEl.textContent = 'Memuat audio IPA...';
-      try {
-        const titles = missing.map(f => 'File:' + f).join('|');
-        const url = `https://commons.wikimedia.org/w/api.php?action=query&redirects=1&format=json&origin=*&titles=${encodeURIComponent(titles)}&prop=videoinfo&viprop=derivatives|url`;
-        const res = await fetch(url);
-        const json = await res.json();
-        const pages = json?.query?.pages || {};
-        const reverseMap = {};
-        for (const n of (json?.query?.normalized || [])) {
-          reverseMap[n.to] = reverseMap[n.to] || [];
-          reverseMap[n.to].push(n.from);
-        }
-        for (const r of (json?.query?.redirects || [])) {
-          const sources = reverseMap[r.from] || [r.from];
-          reverseMap[r.to] = (reverseMap[r.to] || []).concat(sources);
-        }
-        for (const page of Object.values(pages)) {
-          const origTitles = reverseMap[page.title] || [page.title];
-          const vi = page.videoinfo?.[0];
-          const mp3 = vi ? (vi.derivatives || []).find(d => d.type === 'mp3' || /\.mp3$/i.test(d.src || '')) : null;
-          const rawUrl = mp3?.src || vi?.url || null;
-          const chosen = rawUrl ? (rawUrl.startsWith('//') ? 'https:' + rawUrl : rawUrl) : null;
-          for (const t of origTitles) {
-            const fileName = t.replace(/^File:/, '');
-            wikiCache[fileName] = chosen;
+      if (missing.length) {
+        statusEl.textContent = 'Menyiapkan IPA...';
+        try {
+          const titles = missing.map(f => 'File:' + f).join('|');
+          const url = `https://commons.wikimedia.org/w/api.php?action=query&redirects=1&format=json&origin=*&titles=${encodeURIComponent(titles)}&prop=videoinfo&viprop=derivatives|url`;
+          const res = await fetch(url);
+          const json = await res.json();
+          const pages = json?.query?.pages || {};
+          const reverseMap = {};
+          for (const n of (json?.query?.normalized || [])) {
+            reverseMap[n.to] = reverseMap[n.to] || [];
+            reverseMap[n.to].push(n.from);
           }
+          for (const r of (json?.query?.redirects || [])) {
+            const sources = reverseMap[r.from] || [r.from];
+            reverseMap[r.to] = (reverseMap[r.to] || []).concat(sources);
+          }
+          for (const page of Object.values(pages)) {
+            const origTitles = reverseMap[page.title] || [page.title];
+            const vi = page.videoinfo?.[0];
+            const mp3 = vi ? (vi.derivatives || []).find(d => d.type === 'mp3' || /\.mp3$/i.test(d.src || '')) : null;
+            const rawUrl = mp3?.src || vi?.url || null;
+            const chosen = rawUrl ? (rawUrl.startsWith('//') ? 'https:' + rawUrl : rawUrl) : null;
+            for (const t of origTitles) {
+              const fileName = t.replace(/^File:/, '');
+              wikiCache[fileName] = chosen;
+            }
+          }
+          saveLS(LS_WIKI_KEY, wikiCache);
+        } catch {
+          statusEl.textContent = '⚡ Suara HP';
+          return;
         }
-        saveLS(LS_WIKI_KEY, wikiCache);
-        const count = Object.values(wikiCache).filter(Boolean).length;
-        statusEl.textContent = count > 10 ? 'Audio IPA siap ✓' : 'Suara HP siap ✓';
-      } catch {
-        statusEl.textContent = 'Mode suara HP';
       }
+      // Immediately preload all MP3 bytes into Cache API + RAM!
+      preloadAllWikimediaBytes();
     }
 
     async function playWord(word, slow = state.slow) {
+      if (state.engine === 'tts') {
+        await speakTTS(word, slow);
+        return;
+      }
       const key = word.toLowerCase();
       const cachedUrl = dictCache[key];
       if (cachedUrl) {
-        try {
-          await playAudioUrl(cachedUrl, slow ? 0.72 : 1.0);
-          return;
-        } catch {
-          // fall through to TTS
+        const memPromise = playInstantFromMemory(cachedUrl, slow ? 0.72 : 1.0);
+        if (memPromise) {
+          try { await memPromise; return; } catch {}
         }
+        // Not in RAM yet? Trigger background download for next tap, play instant TTS NOW so zero delay!
+        preloadAudioBytes(cachedUrl);
       } else {
-        // Warm cache in background for next tap so iOS gesture stays synchronous now
         fetchDictionaryUSUrl(key);
       }
       await speakTTS(word, slow);
     }
 
-    async function playIsolatedPhoneme(soundId, slow = state.slow) {
+    async function playIsolatedPhoneme(soundId, slow = state.slow, fallbackToWord = false) {
       const s = SOUNDS[soundId];
-      if (!s) return;
-      const wikiUrl = s.wikiFile ? wikiCache[s.wikiFile] : null;
-      if (wikiUrl) {
-        try {
-          await playAudioUrl(wikiUrl, slow ? 0.8 : 1.0);
-          return;
-        } catch {
-          // fallback below
+      if (!s) return false;
+      if (state.engine !== 'tts') {
+        const wikiUrl = s.wikiFile ? wikiCache[s.wikiFile] : null;
+        if (wikiUrl) {
+          const memPromise = playInstantFromMemory(wikiUrl, slow ? 0.82 : 1.0);
+          if (memPromise) {
+            try { await memPromise; return true; } catch {}
+          }
+          // Preload in background so next tap is 0ms, don't make user wait now!
+          preloadAudioBytes(wikiUrl);
         }
       }
       if (s.isoFallbackWord) {
         await playWord(s.isoFallbackWord, slow);
-        return;
+        return true;
       }
-      await playWord(s.words[0].p, slow);
+      if (fallbackToWord) {
+        await playWord(s.words[0].p, slow);
+        return true;
+      }
+      return false;
     }
 
     /* ============================================================
@@ -2049,7 +2178,8 @@
     const state = {
       filter: 'all',
       slow: false,
-      tapMode: 'both', // 'both' (sound + word) | 'word' (word only)
+      tapMode: 'both', // 'both' (sound + word) | 'word' (2 words)
+      engine: 'studio', // 'studio' (preloaded MP3 + instant fallback) | 'tts' (instant device voice only)
       openRowId: null,
       openSoundId: null,
       openSide: 'left'
@@ -2250,7 +2380,7 @@
 
       drawer.querySelector('[data-act="iso"]').addEventListener('click', async () => {
         stopAllAudio();
-        await playIsolatedPhoneme(soundId, state.slow);
+        await playIsolatedPhoneme(soundId, state.slow, true);
         recordTap(soundId, 1);
       });
 
@@ -2320,9 +2450,9 @@
 
       try {
         if (state.tapMode === 'both') {
-          await playIsolatedPhoneme(soundId, state.slow);
+          const playedIso = await playIsolatedPhoneme(soundId, state.slow, false);
           if (myToken !== sequenceToken) return;
-          await wait(160);
+          if (playedIso) await wait(120);
           if (myToken !== sequenceToken) return;
           await playWord(s.words[0].p, state.slow);
         } else {
@@ -2502,6 +2632,16 @@
     document.getElementById('tapModeToggle').addEventListener('click', function () {
       state.tapMode = state.tapMode === 'both' ? 'word' : 'both';
       document.getElementById('tapModeLabel').textContent = state.tapMode === 'both' ? 'Bunyi + Kata' : '2 Kata Saja';
+    });
+
+    document.getElementById('engineToggle').addEventListener('click', function () {
+      state.engine = state.engine === 'studio' ? 'tts' : 'studio';
+      const isTts = state.engine === 'tts';
+      this.classList.toggle('active-slow', isTts);
+      document.getElementById('engineLabel').textContent = isTts ? '⚡ Suara HP' : '🎙️ Rekaman';
+      document.getElementById('audioStatus').textContent = isTts
+        ? '0ms · lokal HP'
+        : (decodedBufferMap.size + blobUrlMap.size > 0 ? `⚡ ${decodedBufferMap.size || blobUrlMap.size} cache siap` : 'Siap');
     });
 
     const quizModal = document.getElementById('quizModal');
