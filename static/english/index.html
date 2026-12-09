@@ -96,6 +96,14 @@
       color: var(--text);
     }
 
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
     .hero-badge {
       flex-shrink: 0;
       font-size: 11px;
@@ -105,7 +113,47 @@
       background: var(--blue-soft);
       color: var(--blue-dark);
       border: 1px solid var(--blue-border);
-      margin-top: 2px;
+    }
+
+    .hero-xp {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--gold-dark);
+      border: 1px solid #FDE68A;
+    }
+
+    .hero-cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-secondary-cta {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      background: var(--purple);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      padding: 13px 10px;
+      box-shadow: 0 4px 0 #6D28D9;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .btn-secondary-cta:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #6D28D9;
     }
 
     .hero-tagline {
@@ -132,16 +180,16 @@
       background: var(--blue);
       color: #FFFFFF;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 900;
-      letter-spacing: 0.4px;
-      padding: 13px 16px;
+      letter-spacing: 0.2px;
+      padding: 13px 10px;
       box-shadow: 0 4px 0 var(--blue-dark);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
 
@@ -993,6 +1041,253 @@
     .btn-next.show { display: block; }
     .btn-next:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-dark); }
 
+    /* Quiz Mode Tabs & Symbol Memorization Quiz */
+    .quiz-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-mode-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    .sym-scope-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .sym-scope-pill {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .sym-scope-pill.active {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: #6D28D9;
+    }
+
+    .sym-stage {
+      background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
+      border: 2px solid var(--blue-border);
+      border-radius: 20px;
+      padding: 18px 16px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .sym-stage.consonant {
+      background: linear-gradient(180deg, #F8FAFC 0%, #F0FDF4 100%);
+      border-color: var(--green-border);
+    }
+
+    .sym-type-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+
+    .sym-big-char {
+      font-size: 62px;
+      line-height: 1.15;
+      color: var(--text);
+      margin: 2px 0 4px;
+    }
+
+    .sym-stage-hint {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .sym-choice-card {
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 14px 10px 12px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      position: relative;
+      transition: all 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sym-choice-card:active {
+      transform: translateY(2px);
+    }
+
+    .sym-choice-card.selected {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: 0 3px 12px rgba(28, 176, 246, 0.18);
+    }
+
+    .sym-choice-card.playing {
+      border-color: var(--purple);
+    }
+
+    .sym-choice-card.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green-dark);
+    }
+
+    .sym-choice-card.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #B91C1C;
+    }
+
+    .sym-choice-icon {
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .sym-choice-label {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .sym-choice-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .btn-check {
+      width: 100%;
+      border: none;
+      background: var(--purple);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 13px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #6D28D9;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: opacity 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn-check:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: 0 2px 0 #6D28D9;
+    }
+
+    .btn-check:not(:disabled):active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #6D28D9;
+    }
+
+    .sym-examples-box {
+      display: none;
+      margin-bottom: 12px;
+    }
+
+    .sym-examples-box.show {
+      display: block;
+      animation: slideDown 0.18s ease-out;
+    }
+
+    .sym-examples-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-light);
+      margin-bottom: 7px;
+    }
+
+    .sym-examples-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .sym-ex-chip {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s ease;
+    }
+
+    .sym-ex-chip:active {
+      transform: scale(0.96);
+    }
+
+    .sym-ex-chip.playing {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .sym-ex-word {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .sym-ex-ipa {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .sym-ex-id {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
     /* Download Overlay Modal */
     .dl-backdrop {
       position: fixed;
@@ -1123,14 +1418,21 @@
     <header class="hero">
       <div class="hero-top">
         <h1>English Phonetics</h1>
-        <span class="hero-badge">US English · 39</span>
+        <div class="hero-badges">
+          <span class="hero-badge">US · 39</span>
+          <span class="hero-xp" id="xpBadge">0 XP</span>
+        </div>
       </div>
       <p class="hero-tagline">like Duolingo, but better</p>
       <p class="hero-credit">made by Rozy</p>
-      <button class="btn-primary" id="openQuizBtn" type="button">
-        <span>🎯 LATIHAN TEBAK BUNYI</span>
-        <span class="xp-pill" id="xpBadge">0 XP</span>
-      </button>
+      <div class="hero-cta-grid">
+        <button class="btn-primary" id="openQuizBtn" type="button">
+          <span>🎯 Tebak Bunyi</span>
+        </button>
+        <button class="btn-secondary-cta" id="openSymQuizBtn" type="button">
+          <span>🔤 Hafal Simbol</span>
+        </button>
+      </div>
     </header>
 
     <div class="sticky-bar">
@@ -1182,24 +1484,54 @@
     </div>
   </div>
 
-  <!-- Minimal-Pair Quiz Modal -->
+  <!-- Quiz Modal (2 Modes: Tebak Bunyi & Hafal Simbol) -->
   <div class="modal-backdrop" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizHeading">
     <div class="modal-sheet">
       <div class="quiz-top">
         <span class="quiz-score" id="quizScore">Skor: 0 · Streak: 0 🔥</span>
         <button class="drawer-close" id="closeQuizBtn" type="button" aria-label="Tutup">✕</button>
       </div>
-      <div class="quiz-prompt">
-        <h2 id="quizHeading">Bunyi mana yang kamu dengar?</h2>
-        <p id="quizHint">Latihan membedakan pasangan bunyi yang mirip</p>
+
+      <div class="quiz-mode-tabs" role="tablist">
+        <button class="quiz-mode-tab active" id="tabModeListen" type="button">🎯 Tebak Bunyi</button>
+        <button class="quiz-mode-tab" id="tabModeSymbol" type="button">🔤 Hafal Simbol</button>
       </div>
-      <div class="quiz-audio-controls">
-        <button class="quiz-play-big" id="quizPlayBtn" type="button">🔊 Putar Kata</button>
-        <button class="quiz-play-slow" id="quizSlowBtn" type="button">🐢 Pelan</button>
+
+      <!-- Mode 1: Tebak Bunyi (Minimal Pairs) -->
+      <div id="listenQuizPane">
+        <div class="quiz-prompt">
+          <h2 id="quizHeading">Bunyi mana yang kamu dengar?</h2>
+          <p id="quizHint">Latihan membedakan pasangan bunyi yang mirip</p>
+        </div>
+        <div class="quiz-audio-controls">
+          <button class="quiz-play-big" id="quizPlayBtn" type="button">🔊 Putar Kata</button>
+          <button class="quiz-play-slow" id="quizSlowBtn" type="button">🐢 Pelan</button>
+        </div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <button class="btn-next" id="quizNextBtn" type="button">Lanjut Soal Berikutnya →</button>
       </div>
-      <div class="quiz-options" id="quizOptions"></div>
-      <div class="quiz-feedback" id="quizFeedback"></div>
-      <button class="btn-next" id="quizNextBtn" type="button">Lanjut Soal Berikutnya →</button>
+
+      <!-- Mode 2: Hafal Simbol IPA -->
+      <div id="symbolQuizPane" style="display:none;">
+        <div class="sym-scope-row">
+          <button class="sym-scope-pill active" data-scope="unique" type="button">Simbol Unik (24)</button>
+          <button class="sym-scope-pill" data-scope="all" type="button">Semua Simbol (39)</button>
+        </div>
+        <div class="sym-stage" id="symStage">
+          <span class="sym-type-badge" id="symTypeBadge">Vokal</span>
+          <div class="sym-big-char ipa" id="symBigChar">ə</div>
+          <div class="sym-stage-hint" id="symStageHint">Dengar Pilihan A &amp; B, lalu pilih bunyi yang cocok</div>
+        </div>
+        <div class="quiz-options" id="symOptions"></div>
+        <button class="btn-check" id="symCheckBtn" type="button" disabled>✓ Periksa Jawaban</button>
+        <div class="quiz-feedback" id="symFeedback"></div>
+        <div class="sym-examples-box" id="symExamplesBox">
+          <div class="sym-examples-title" id="symExamplesTitle">3 Contoh Kata (ketuk untuk dengar):</div>
+          <div class="sym-examples-grid" id="symExamplesGrid"></div>
+        </div>
+        <button class="btn-next" id="symNextBtn" type="button">Lanjut Simbol Berikutnya →</button>
+      </div>
     </div>
   </div>
 
@@ -2987,6 +3319,243 @@
     }
 
     /* ============================================================
+       4B. SYMBOL MEMORIZATION QUIZ (HAFAL SIMBOL IPA)
+       - Shows big IPA symbol without example words
+       - 2 audio choices (A & B) with smart confusing distractor
+       - Reveals 3 clickable example words after answering
+       - Shuffled deck guarantees next question is ALWAYS a different sound
+       ============================================================ */
+    const UNIQUE_SYMBOL_IDS = [
+      'ɪ', 'i', 'ʊ', 'u', 'ɛ', 'æ', 'ʌ', 'ɑ', 'ə', 'ɚ', 'eɪ', 'oʊ', 'aɪ', 'aʊ', 'ɔɪ',
+      'θ', 'ð', 'ʃ', 'ʒ', 'tʃ', 'dʒ', 'ŋ', 'ɹ', 'j'
+    ];
+    const ALL_SYMBOL_IDS = Object.keys(SOUNDS);
+
+    // Map each sound to its best confusing partner(s) for sharp ear-symbol drills
+    const SYMBOL_DISTRACTORS = {};
+    for (const g of GROUPS) {
+      for (const r of g.rows) {
+        if (r.ids.length === 2 && !r.noCompare) {
+          SYMBOL_DISTRACTORS[r.ids[0]] = [r.ids[1]];
+          SYMBOL_DISTRACTORS[r.ids[1]] = [r.ids[0]];
+        }
+      }
+    }
+    SYMBOL_DISTRACTORS['ɔɪ'] = ['oʊ', 'aɪ', 'aʊ'];
+    SYMBOL_DISTRACTORS['j'] = ['dʒ', 'w'];
+    SYMBOL_DISTRACTORS['m'] = ['n', 'ŋ'];
+    SYMBOL_DISTRACTORS['h'] = ['f', 'θ'];
+
+    const symQuizState = {
+      mode: 'listen', // 'listen' | 'symbol'
+      scope: 'unique', // 'unique' (24) | 'all' (39)
+      deck: [],
+      lastSymbolId: null,
+      current: null,
+      selectedSide: null,
+      answered: false
+    };
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function drawNextSymbolId() {
+      const pool = symQuizState.scope === 'unique' ? UNIQUE_SYMBOL_IDS : ALL_SYMBOL_IDS;
+      if (symQuizState.deck.length === 0) {
+        symQuizState.deck = shuffleArray(pool);
+        // Guarantee new shuffled deck NEVER starts with the same symbol as the previous question
+        if (symQuizState.deck.length > 1 && symQuizState.deck[symQuizState.deck.length - 1] === symQuizState.lastSymbolId) {
+          const swapIdx = Math.floor(Math.random() * (symQuizState.deck.length - 1));
+          const lastIdx = symQuizState.deck.length - 1;
+          [symQuizState.deck[lastIdx], symQuizState.deck[swapIdx]] = [symQuizState.deck[swapIdx], symQuizState.deck[lastIdx]];
+        }
+      }
+      let nextId = symQuizState.deck.pop();
+      // Extra strict guard: NEVER repeat previous sound
+      if (nextId === symQuizState.lastSymbolId && symQuizState.deck.length > 0) {
+        const alt = symQuizState.deck.pop();
+        symQuizState.deck.unshift(nextId);
+        nextId = alt;
+      }
+      symQuizState.lastSymbolId = nextId;
+      return nextId;
+    }
+
+    function pickSymbolDistractor(targetId) {
+      const candidates = (SYMBOL_DISTRACTORS[targetId] || []).filter(id => id !== targetId && SOUNDS[id]);
+      if (candidates.length) {
+        return candidates[Math.floor(Math.random() * candidates.length)];
+      }
+      const sameType = ALL_SYMBOL_IDS.filter(id => id !== targetId && SOUNDS[id].type === SOUNDS[targetId].type);
+      return sameType[Math.floor(Math.random() * sameType.length)];
+    }
+
+    function nextSymbolQuestion() {
+      stopAllAudio();
+      symQuizState.answered = false;
+      symQuizState.selectedSide = null;
+
+      const targetId = drawNextSymbolId();
+      const distractorId = pickSymbolDistractor(targetId);
+      const answerSide = Math.random() < 0.5 ? 'A' : 'B';
+      const choiceAId = answerSide === 'A' ? targetId : distractorId;
+      const choiceBId = answerSide === 'B' ? targetId : distractorId;
+
+      symQuizState.current = {
+        targetId,
+        distractorId,
+        answerSide,
+        choices: { A: choiceAId, B: choiceBId }
+      };
+
+      const targetSound = SOUNDS[targetId];
+      const stage = document.getElementById('symStage');
+      stage.className = `sym-stage ${targetSound.type}`;
+      document.getElementById('symTypeBadge').textContent = targetSound.type === 'vowel' ? 'Vokal' : 'Konsonan';
+      document.getElementById('symBigChar').textContent = targetSound.ipa;
+      document.getElementById('symStageHint').textContent = 'Ketuk Pilihan A & B untuk dengar bunyinya, lalu periksa';
+
+      const checkBtn = document.getElementById('symCheckBtn');
+      checkBtn.disabled = true;
+      checkBtn.style.display = 'block';
+
+      const fb = document.getElementById('symFeedback');
+      fb.className = 'quiz-feedback';
+      fb.textContent = '';
+
+      const exBox = document.getElementById('symExamplesBox');
+      exBox.classList.remove('show');
+      document.getElementById('symExamplesGrid').innerHTML = '';
+      document.getElementById('symNextBtn').classList.remove('show');
+
+      const optsEl = document.getElementById('symOptions');
+      optsEl.innerHTML = '';
+
+      ['A', 'B'].forEach((side) => {
+        const sid = symQuizState.current.choices[side];
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'sym-choice-card';
+        card.dataset.side = side;
+        card.innerHTML = `
+          <span class="sym-choice-icon">🔊</span>
+          <span class="sym-choice-label">Pilihan ${side}</span>
+          <span class="sym-choice-sub">Ketuk untuk dengar</span>
+        `;
+        card.addEventListener('click', async () => {
+          stopAllAudio();
+          document.querySelectorAll('.sym-choice-card').forEach(c => c.classList.remove('playing'));
+          card.classList.add('playing');
+
+          if (!symQuizState.answered) {
+            symQuizState.selectedSide = side;
+            document.querySelectorAll('.sym-choice-card').forEach(c => {
+              c.classList.toggle('selected', c.dataset.side === side);
+              const sub = c.querySelector('.sym-choice-sub');
+              if (sub) sub.textContent = c.dataset.side === side ? '✓ Dipilih' : 'Ketuk untuk dengar';
+            });
+            checkBtn.disabled = false;
+          }
+
+          await playIsolatedPhoneme(sid, state.slow, true);
+          card.classList.remove('playing');
+        });
+        optsEl.appendChild(card);
+      });
+
+      // Pre-warm both isolated sounds + the 3 reveal example words in RAM
+      const exWordKeys = targetSound.words.slice(0, 3).map(w => `word:${w.p.toLowerCase()}`);
+      warmKeysFromIDB([`ipa:${choiceAId}`, `ipa:${choiceBId}`, ...exWordKeys]);
+    }
+
+    function checkSymbolAnswer() {
+      if (symQuizState.answered || !symQuizState.selectedSide) return;
+      symQuizState.answered = true;
+      stopAllAudio();
+
+      const q = symQuizState.current;
+      const isRight = symQuizState.selectedSide === q.answerSide;
+      const targetSound = SOUNDS[q.targetId];
+      const checkBtn = document.getElementById('symCheckBtn');
+      checkBtn.style.display = 'none';
+
+      // Reveal both choices' true IPA symbols & names
+      document.querySelectorAll('.sym-choice-card').forEach((card) => {
+        const side = card.dataset.side;
+        const sid = q.choices[side];
+        card.classList.remove('selected');
+        if (side === q.answerSide) card.classList.add('correct');
+        else if (side === symQuizState.selectedSide && !isRight) card.classList.add('wrong');
+
+        card.querySelector('.sym-choice-label').innerHTML = `Pilihan ${side} · <span class="ipa">/${SOUNDS[sid].ipa}/</span>`;
+        card.querySelector('.sym-choice-sub').textContent = SOUNDS[sid].words[0].p;
+      });
+
+      const fb = document.getElementById('symFeedback');
+      if (isRight) {
+        quizState.score += 10;
+        quizState.streak += 1;
+        recordTap(q.targetId, 10);
+        fb.className = 'quiz-feedback show ok';
+        fb.textContent = `Benar! /${targetSound.ipa}/ adalah ${targetSound.name}. +10 XP!`;
+      } else {
+        quizState.streak = 0;
+        fb.className = 'quiz-feedback show err';
+        fb.textContent = `Belum tepat! Jawaban benar: Pilihan ${q.answerSide} — /${targetSound.ipa}/ (${targetSound.name}).`;
+      }
+
+      progress.quizScore = quizState.score;
+      progress.quizStreak = quizState.streak;
+      saveLS(LS_PROG_KEY, progress);
+      document.getElementById('quizScore').textContent = `Skor: ${quizState.score} · Streak: ${quizState.streak} 🔥`;
+
+      // Show 3 clickable example words using this exact sound
+      const examples = targetSound.words.slice(0, 3);
+      document.getElementById('symExamplesTitle').textContent = `3 Contoh Kata dengan Bunyi /${targetSound.ipa}/ (ketuk untuk dengar):`;
+      const grid = document.getElementById('symExamplesGrid');
+      grid.innerHTML = '';
+      examples.forEach((item) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'sym-ex-chip';
+        chip.innerHTML = `
+          <div class="sym-ex-word">${formatHighlight(item.w, targetSound.type)}</div>
+          <div class="sym-ex-ipa ipa">${item.ipa}</div>
+          <div class="sym-ex-id">${item.id}</div>
+        `;
+        chip.addEventListener('click', async () => {
+          stopAllAudio();
+          grid.querySelectorAll('.sym-ex-chip').forEach(c => c.classList.remove('playing'));
+          chip.classList.add('playing');
+          await playWord(item.p, state.slow);
+          chip.classList.remove('playing');
+        });
+        grid.appendChild(chip);
+      });
+      document.getElementById('symExamplesBox').classList.add('show');
+      document.getElementById('symNextBtn').classList.add('show');
+    }
+
+    function openQuizModal(mode = 'listen') {
+      stopAllAudio();
+      symQuizState.mode = mode;
+      document.getElementById('quizScore').textContent = `Skor: ${quizState.score} · Streak: ${quizState.streak} 🔥`;
+      document.getElementById('tabModeListen').classList.toggle('active', mode === 'listen');
+      document.getElementById('tabModeSymbol').classList.toggle('active', mode === 'symbol');
+      document.getElementById('listenQuizPane').style.display = mode === 'listen' ? 'block' : 'none';
+      document.getElementById('symbolQuizPane').style.display = mode === 'symbol' ? 'block' : 'none';
+      quizModal.classList.add('open');
+      if (mode === 'listen') nextQuizQuestion();
+      else nextSymbolQuestion();
+    }
+
+    /* ============================================================
        5. EVENT BINDINGS & INIT
        ============================================================ */
     function syncControlUI() {
@@ -3048,12 +3617,24 @@
     });
 
     const quizModal = document.getElementById('quizModal');
-    document.getElementById('openQuizBtn').addEventListener('click', () => {
-      stopAllAudio();
-      document.getElementById('quizScore').textContent = `Skor: ${quizState.score} · Streak: ${quizState.streak} 🔥`;
-      quizModal.classList.add('open');
-      nextQuizQuestion();
+    document.getElementById('openQuizBtn').addEventListener('click', () => openQuizModal('listen'));
+    document.getElementById('openSymQuizBtn').addEventListener('click', () => openQuizModal('symbol'));
+    document.getElementById('tabModeListen').addEventListener('click', () => openQuizModal('listen'));
+    document.getElementById('tabModeSymbol').addEventListener('click', () => openQuizModal('symbol'));
+
+    document.querySelectorAll('.sym-scope-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.sym-scope-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        symQuizState.scope = pill.dataset.scope;
+        symQuizState.deck = [];
+        nextSymbolQuestion();
+      });
     });
+
+    document.getElementById('symCheckBtn').addEventListener('click', checkSymbolAnswer);
+    document.getElementById('symNextBtn').addEventListener('click', nextSymbolQuestion);
+
     document.getElementById('closeQuizBtn').addEventListener('click', () => {
       stopAllAudio();
       quizModal.classList.remove('open');
