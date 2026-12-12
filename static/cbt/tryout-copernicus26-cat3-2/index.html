@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tryout 2 CBT — Copernicus Mathematics Olympiad Category III (Grade 7–8) Preliminary</title>
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Inter (UI Sans), JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Early Theme Initialization (Defaults to Light Mode on First Visit) -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('fiso_cbt_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- KaTeX CSS & JS for Crisp Math Notation -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --q-font-scale: 1;
+      --bg-page: #f7f4ef;
+      --bg-card: #fffdf9;
+      --bg-subtle: #f1ece3;
+      --text-primary: #09090b;
+      --text-secondary: #57534e;
+      --text-muted: #78716c;
+      --border-main: #e5dfd3;
+      --border-strong: #d6cfc2;
+      --accent-main: #0f766e;
+      --accent-hover: #115e59;
+      --accent-tint: #f0fdfa;
+      --accent-border: #99f6e4;
+      --watermark-color: rgba(15, 118, 110, 0.065);
+      --stem-id-color: #000000;
+      --option-text-color: #000000;
+    }
+
+    html.dark {
+      --bg-page: #141311;
+      --bg-card: #1f1e1b;
+      --bg-subtle: #292723;
+      --text-primary: #f5f3ef;
+      --text-secondary: #a8a29e;
+      --text-muted: #78716c;
+      --border-main: #36332e;
+      --border-strong: #46423a;
+      --accent-main: #2dd4bf;
+      --accent-hover: #0d9488;
+      --accent-tint: rgba(45, 212, 191, 0.12);
+      --accent-border: rgba(45, 212, 191, 0.35);
+      --watermark-color: rgba(45, 212, 191, 0.07);
+      --stem-id-color: #fafafa;
+      --option-text-color: #fafafa;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .font-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .katex-display {
+      margin: 0.65em 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.25rem 0;
+    }
+    .math-content {
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      line-height: 1.72;
+    }
+
+    #q-stem-container,
+    .review-stem {
+      color: var(--stem-id-color);
+    }
+    #q-stem-container p,
+    .review-stem p {
+      margin: 0;
+    }
+    #q-stem-container p + p,
+    .review-stem p + p {
+      margin-top: 0.5rem;
+    }
+
+    .option-text {
+      color: var(--option-text-color);
+    }
+
+    /* Scalable Question Typography Controlled by A- / A+ */
+    .scalable-stem {
+      font-size: calc(1.03rem * var(--q-font-scale));
+      line-height: 1.74;
+    }
+    @media (min-width: 640px) {
+      .scalable-stem {
+        font-size: calc(1.09rem * var(--q-font-scale));
+      }
+    }
+    .scalable-option {
+      font-size: calc(0.95rem * var(--q-font-scale));
+      line-height: 1.6;
+    }
+    @media (min-width: 640px) {
+      .scalable-option {
+        font-size: calc(1.02rem * var(--q-font-scale));
+      }
+    }
+
+    .bg-grid-paper {
+      background-color: var(--bg-card);
+    }
+    .math-watermark {
+      color: var(--watermark-color);
+    }
+
+    .ribbon-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .ribbon-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .ribbon-scroll::-webkit-scrollbar-thumb {
+      background: rgba(120, 113, 108, 0.35);
+      border-radius: 9999px;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Interactive Clickable Diagram Wrapper — Always Crisp Light Canvas for SVG Contrast */
+    .diagram-zoomable {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      border-radius: 0.875rem;
+      padding: 0.75rem;
+      background-color: #fffdf9;
+      border: 1px solid #d6cfc2;
+      box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      max-width: 100%;
+    }
+    .diagram-zoomable svg {
+      max-width: 100%;
+      height: auto;
+    }
+    .diagram-zoomable:hover {
+      transform: translateY(-1px);
+      border-color: #0f766e;
+      box-shadow: 0 10px 24px -6px rgba(15, 118, 110, 0.22);
+    }
+    .diagram-zoom-badge {
+      margin-top: 0.5rem;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f766e;
+      background-color: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 0.2rem 0.75rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background-color 0.15s ease;
+    }
+    .diagram-zoomable:hover .diagram-zoom-badge {
+      background-color: #ccfbf1;
+    }
+
+    /* Proportional Scaling Inside Lightbox */
+    #lightbox-content-stage {
+      min-width: 0;
+      min-height: 0;
+    }
+    #lightbox-content-stage > svg {
+      width: clamp(280px, 66vw, 620px) !important;
+      max-width: 84vw !important;
+      height: auto !important;
+      max-height: 66vh !important;
+      flex-shrink: 0;
+    }
+    #lightbox-content-stage.zoomed-15x > svg {
+      width: clamp(420px, 95vw, 930px) !important;
+      max-width: none !important;
+      max-height: none !important;
+    }
+
+    /* =========================================================================
+       PRINT / SAVE AS PDF STYLESHEET (@media print)
+       ========================================================================= */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 12mm;
+      }
+
+      html,
+      html.dark,
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print,
+      #toast-container,
+      #modal-overlay,
+      #pause-overlay,
+      #image-lightbox,
+      .diagram-zoom-badge {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      #result-screen {
+        display: block !important;
+      }
+
+      #result-screen main {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+
+      .bg-grid-paper {
+        background-image: none !important;
+        background-color: #ffffff !important;
+      }
+
+      #result-screen article,
+      #result-screen section,
+      #result-screen .rounded-2xl,
+      #result-screen .rounded-xl {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border-color: #d4d4d8 !important;
+        box-shadow: none !important;
+      }
+
+      #result-screen .text-\[\#1c1917\],
+      #result-screen .text-\[\#57534e\],
+      #result-screen .dark\:text-\[\#f5f3ef\],
+      #result-screen .dark\:text-\[\#a8a29e\],
+      #q-stem-container,
+      .review-stem,
+      #q-stem-container p,
+      .review-stem p,
+      .option-text {
+        color: #000000 !important;
+      }
+
+      #res-score-box {
+        background-color: #f4f4f5 !important;
+        color: #000000 !important;
+        border: 1.5px solid #18181b !important;
+      }
+      #res-score-box * {
+        color: #000000 !important;
+      }
+
+      .topic-bar-track {
+        background-color: #e4e4e7 !important;
+        border-color: #a1a1aa !important;
+      }
+      .topic-bar-fill {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .review-option-key {
+        background-color: #ecfdf5 !important;
+        border-color: #10b981 !important;
+        color: #000000 !important;
+      }
+      .review-option-wrong {
+        background-color: #fff1f2 !important;
+        border-color: #f43f5e !important;
+        color: #000000 !important;
+      }
+
+      .diagram-zoomable {
+        cursor: default !important;
+        box-shadow: none !important;
+        border: 1px solid #d4d4d8 !important;
+        background-color: #ffffff !important;
+      }
+
+      .print-avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#ccfbf1] selection:text-[#115e59] dark:selection:bg-[#2dd4bf]/15 dark:selection:text-[#5eead4]">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="no-print fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-2 sm:px-0"></div>
+
+  <!-- Confirmation / Info Modal -->
+  <div id="modal-overlay" class="no-print fixed inset-0 bg-[#1c1917]/70 dark:bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl shadow-xl border border-[#e5dfd3] dark:border-[#36332e] max-w-md w-full p-6 fade-in">
+      <div class="flex items-start justify-between gap-4 mb-3">
+        <h3 id="modal-title" class="font-editorial text-xl font-bold text-[#1c1917] dark:text-[#f5f3ef]">Konfirmasi</h3>
+        <button onclick="closeModal()" aria-label="Tutup dialog" class="text-[#78716c] hover:text-[#1c1917] dark:text-[#a8a29e] dark:hover:text-[#f5f3ef] p-1 rounded-lg transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="text-sm text-[#57534e] dark:text-[#a8a29e] space-y-3 mb-6 leading-relaxed"></div>
+      <div id="modal-actions" class="flex flex-wrap justify-end gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay Modal (Hides Question Content While Paused) -->
+  <div id="pause-overlay" class="no-print fixed inset-0 bg-[#1c1917]/90 dark:bg-black/90 backdrop-blur-md z-40 hidden items-center justify-center p-4">
+    <div class="bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] shadow-2xl max-w-md w-full p-7 text-center space-y-5 fade-in">
+      <div class="w-14 h-14 rounded-2xl bg-[#f0fdfa] dark:bg-[#2dd4bf]/15 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] flex items-center justify-center mx-auto">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div class="space-y-1.5">
+        <h3 class="font-editorial text-2xl font-bold text-[#1c1917] dark:text-[#f5f3ef]">Tryout Dijeda</h3>
+        <p class="text-sm text-[#57534e] dark:text-[#a8a29e]">Waktu ujian sementara dihentikan dan tampilan soal disembunyikan. Klik tombol di bawah untuk melanjutkan mengerjakan.</p>
+      </div>
+      <div class="bg-[#f1ece3] dark:bg-[#292723] border border-[#e5dfd3] dark:border-[#36332e] rounded-xl py-2.5 px-4 font-mono text-lg font-bold text-[#1c1917] dark:text-[#f5f3ef]">
+        Sisa Waktu: <span id="pause-remaining-text">75 : 00</span>
+      </div>
+      <button onclick="togglePauseExam()" class="w-full py-3.5 rounded-xl bg-[#0f766e] hover:bg-[#115e59] dark:bg-[#2dd4bf] dark:hover:bg-[#0d9488] text-white dark:text-[#141311] font-bold text-sm transition cursor-pointer">
+        ▶ Lanjutkan Mengerjakan
+      </button>
+    </div>
+  </div>
+
+  <!-- Fullscreen / Enlarged Image Lightbox Modal -->
+  <div id="image-lightbox" onclick="closeDiagramLightbox(event)" class="no-print fixed inset-0 bg-[#1c1917]/85 dark:bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div id="lightbox-dialog" onclick="event.stopPropagation()" class="bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl shadow-2xl border border-[#e5dfd3] dark:border-[#36332e] w-full max-w-4xl max-h-[94vh] flex flex-col overflow-hidden fade-in">
+      <div class="px-4 sm:px-6 py-3.5 bg-[#f7f4ef] dark:bg-[#292723] border-b border-[#e5dfd3] dark:border-[#36332e] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-0.5 rounded-md bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] text-xs font-bold tracking-wider">ZOOM</span>
+          <span id="lightbox-title" class="font-editorial font-bold text-base text-[#1c1917] dark:text-[#f5f3ef]">Diagram Preview</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-toggle-zoom-scale" onclick="toggleLightboxZoomScale()" class="px-3 py-1.5 rounded-xl bg-[#f0fdfa] hover:bg-[#ccfbf1] dark:bg-[#2dd4bf]/15 dark:hover:bg-[#2dd4bf]/20 text-[#0f766e] dark:text-[#2dd4bf] border border-[#99f6e4] dark:border-[#2dd4bf]/35 text-xs font-bold transition cursor-pointer">
+            🔍 Perbesar 1.5×
+          </button>
+          <button type="button" id="btn-native-fullscreen" onclick="toggleNativeFullscreen()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#f1ece3] dark:bg-[#1f1e1b] dark:hover:bg-[#36332e] text-[#1c1917] dark:text-[#f5f3ef] border border-[#e5dfd3] dark:border-[#46423a] text-xs font-bold transition cursor-pointer">
+            ⛶ Layar Penuh
+          </button>
+          <button type="button" onclick="closeDiagramLightbox()" class="px-3 py-1.5 rounded-xl bg-[#1c1917] hover:bg-[#44403c] dark:bg-[#f5f3ef] dark:hover:bg-[#d6d0c4] text-white dark:text-[#141311] text-xs font-bold transition cursor-pointer">
+            ✕ Tutup
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-auto p-5 sm:p-8 flex items-center justify-center bg-[#f7f4ef] dark:bg-[#141311] min-h-[280px]">
+        <div class="bg-[#fffdf9] border border-[#d6cfc2] rounded-2xl p-5 sm:p-7 shadow-sm flex items-center justify-center m-auto">
+          <div id="lightbox-content-stage" class="transition-all duration-200 flex flex-wrap items-center justify-center gap-4"></div>
+        </div>
+      </div>
+
+      <div class="px-5 py-2.5 bg-[#f7f4ef] dark:bg-[#292723] border-t border-[#e5dfd3] dark:border-[#36332e] text-center text-[11px] font-medium text-[#57534e] dark:text-[#a8a29e]">
+        Klik area gelap di luar kotak atau tekan <kbd class="px-1.5 py-0.5 bg-white dark:bg-[#1f1e1b] border border-[#e5dfd3] dark:border-[#46423a] rounded text-[#1c1917] dark:text-[#f5f3ef] font-mono">Esc</kbd> untuk menutup
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 1: LANDING / IDENTITAS PESERTA (2-COLUMN EDITORIAL SPLIT)      -->
+  <!-- ===================================================================== -->
+  <div id="landing-screen" class="flex-1 flex flex-col">
+    <header class="bg-[#1c1917] dark:bg-[#0f0e0c] text-[#fffdf9] border-b border-stone-800">
+      <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="px-2.5 py-1 rounded-lg bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] font-mono font-bold text-xs tracking-wider shrink-0">CBT</span>
+          <div class="min-w-0">
+            <div class="font-bold text-xs sm:text-sm tracking-wide uppercase truncate">TRYOUT 2 COPERNICUS MATHEMATICS OLYMPIAD — CATEGORY III</div>
+            <div class="text-[11px] text-stone-300 truncate">Grades 7–8 • EN / ID Switch • Disusun oleh Mohammad Fahrurrozy</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="toggleTheme()" aria-label="Ganti tema gelap atau terang"
+            class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#fffdf9] border border-white/15 text-xs font-semibold transition cursor-pointer whitespace-nowrap">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-label">Mode Gelap</span>
+          </button>
+          <a href="https://www.threads.com/@mrozy.math" target="_blank" rel="noopener"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#fffdf9] border border-white/15 text-xs font-semibold transition">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+            <span>@mrozy.math</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-6 sm:pt-10 pb-3 flex items-center">
+      <form onsubmit="handleStartExam(event)" class="w-full bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] shadow-sm overflow-hidden fade-in grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-6 bg-grid-paper relative overflow-hidden p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#e5dfd3] dark:border-[#36332e] flex flex-col justify-between gap-6">
+          <div aria-hidden="true" class="math-watermark pointer-events-none select-none absolute inset-0 overflow-hidden font-editorial">
+            <span class="absolute -top-4 right-5 text-7xl sm:text-8xl font-bold">∑</span>
+            <span class="absolute bottom-3 right-20 text-6xl sm:text-7xl italic">π</span>
+            <span class="absolute top-14 right-32 text-6xl">√</span>
+            <span class="absolute -bottom-3 right-3 text-6xl">△</span>
+          </div>
+
+          <div class="relative z-10 space-y-3">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] text-[11px] font-bold uppercase tracking-wider">
+              Preliminary Round • Category III (Grades 7–8) • EN / ID Switch
+            </span>
+
+            <h1 class="font-editorial text-2xl sm:text-4xl font-bold text-[#1c1917] dark:text-[#f5f3ef] leading-tight tracking-tight">
+              Tryout 2 Copernicus Mathematics Olympiad — Preliminary Round
+            </h1>
+
+            <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs text-[#57534e] dark:text-[#a8a29e]">
+                Disusun oleh <strong class="text-[#1c1917] dark:text-[#f5f3ef] font-bold">Mohammad Fahrurrozy</strong>
+              </div>
+              <a href="https://www.threads.com/@mrozy.math" target="_blank" rel="noopener"
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1c1917] hover:bg-[#0f766e] dark:bg-[#f5f3ef] dark:hover:bg-[#2dd4bf] text-[#fffdf9] dark:text-[#141311] text-xs font-bold transition">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+                <span>@mrozy.math</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Participant Identity Box -->
+          <div class="relative z-10 bg-[#fffdf9]/95 dark:bg-[#1f1e1b]/95 border border-[#d6cfc2] dark:border-[#46423a] rounded-xl p-4 sm:p-5 space-y-4 shadow-2xs">
+            <div>
+              <label for="input-student-name" class="block text-xs font-bold uppercase tracking-wider text-[#1c1917] dark:text-[#f5f3ef] mb-1.5">
+                Nama Peserta <span class="text-[#be123c] dark:text-[#fb7185]">*</span>
+              </label>
+              <input type="text" id="input-student-name" required placeholder="Masukkan nama lengkap"
+                class="w-full px-4 py-3 rounded-xl bg-[#f7f4ef] dark:bg-[#292723] border border-[#d6cfc2] dark:border-[#46423a] focus:border-[#0f766e] dark:focus:border-[#2dd4bf] focus:ring-2 focus:ring-[#0f766e]/15 dark:focus:ring-[#2dd4bf]/20 outline-none text-sm font-medium text-[#1c1917] dark:text-[#f5f3ef] placeholder-[#78716c] transition" />
+            </div>
+
+            <div>
+              <label for="input-student-class" class="block text-xs font-bold uppercase tracking-wider text-[#1c1917] dark:text-[#f5f3ef] mb-1.5">
+                Kelas <span class="text-[#78716c] dark:text-[#a8a29e] font-normal">(Opsional)</span>
+              </label>
+              <input type="text" id="input-student-class" placeholder="Contoh: Grade 8"
+                class="w-full px-4 py-3 rounded-xl bg-[#f7f4ef] dark:bg-[#292723] border border-[#d6cfc2] dark:border-[#46423a] focus:border-[#0f766e] dark:focus:border-[#2dd4bf] focus:ring-2 focus:ring-[#0f766e]/15 dark:focus:ring-[#2dd4bf]/20 outline-none text-sm font-medium text-[#1c1917] dark:text-[#f5f3ef] placeholder-[#78716c] transition" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-5">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-[#f7f4ef] dark:bg-[#292723] border border-[#e5dfd3] dark:border-[#36332e] text-[#1c1917] dark:text-[#f5f3ef] text-xs font-semibold">
+                20 Soal Pilihan Ganda (A–D)
+              </span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#f7f4ef] dark:bg-[#292723] border border-[#e5dfd3] dark:border-[#36332e] text-[#1c1917] dark:text-[#f5f3ef] text-xs font-semibold font-mono">
+                75 Menit
+              </span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] text-xs font-semibold">
+                Maks 100 • Salah −1 • Kosong 0
+              </span>
+            </div>
+
+            <div class="space-y-2.5 border-t border-[#e5dfd3] dark:border-[#36332e] pt-4">
+              <h2 class="font-editorial font-bold text-lg text-[#1c1917] dark:text-[#f5f3ef]">Petunjuk &amp; Sistem Penilaian Copernicus:</h2>
+              <ul class="space-y-2 text-xs sm:text-sm text-[#57534e] dark:text-[#a8a29e] list-disc pl-5 leading-relaxed">
+                <li>Total soal terdiri dari <strong class="text-[#1c1917] dark:text-[#f5f3ef]">20 soal Pilihan Ganda (A–D)</strong> dengan durasi pengerjaan <strong class="text-[#1c1917] dark:text-[#f5f3ef]">75 menit</strong> (skor maksimal <strong class="text-[#1c1917] dark:text-[#f5f3ef]">100</strong>). Tersedia tombol switch bahasa <strong class="text-[#1c1917] dark:text-[#f5f3ef]">EN / ID</strong> di setiap soal.</li>
+                <li><strong class="text-[#1c1917] dark:text-[#f5f3ef]">Bobot Skor Bertingkat:</strong>
+                  <div class="mt-1.5 grid grid-cols-3 gap-1.5 text-[11px] font-mono">
+                    <span class="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-[#047857] dark:text-[#34d399] font-bold text-center">No. 1–5: +4</span>
+                    <span class="px-2 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-300 font-bold text-center">No. 6–15: +5</span>
+                    <span class="px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-[#be123c] dark:text-[#fb7185] font-bold text-center">No. 16–20: +6</span>
+                  </div>
+                </li>
+                <li><strong class="text-[#1c1917] dark:text-[#f5f3ef]">Pengurangan Nilai:</strong> Setiap jawaban <span class="text-[#be123c] dark:text-[#fb7185] font-bold">Salah dikurangi −1 poin</span>, sedangkan Tidak Dijawab (Kosong) bernilai <span class="font-bold">0 poin</span>.</li>
+                <li>Dilarang menggunakan kalkulator. Peserta diperbolehkan menggunakan kertas cakaran. Klik gambar/diagram untuk memperbesar tampilan.</li>
+                <li><strong class="text-[#1c1917] dark:text-[#f5f3ef]">Catatan Penting:</strong> Tryout ini merupakan <strong class="text-[#1c1917] dark:text-[#f5f3ef]">simulasi latihan non-resmi</strong> (soal modifikasi) yang disusun mandiri oleh Mohammad Fahrurrozy (<code class="font-mono text-xs bg-[#f1ece3] dark:bg-[#292723] text-[#1c1917] dark:text-[#f5f3ef] px-1.5 py-0.5 rounded">@mrozy.math</code>) dan tidak berafiliasi dengan penyelenggara resmi Copernicus Olympiad.</li>
+              </ul>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-xl bg-[#0f766e] hover:bg-[#115e59] dark:bg-[#2dd4bf] dark:hover:bg-[#0d9488] text-white dark:text-[#141311] font-bold text-base shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+            <span>Mulai Tryout Sekarang</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="max-w-5xl w-full mx-auto px-4 pt-2 pb-6 text-center">
+      <p class="text-xs text-[#57534e] dark:text-[#a8a29e] font-semibold flex flex-wrap items-center justify-center gap-2">
+        <span>Disusun oleh Mohammad Fahrurrozy</span>
+        <a href="https://www.threads.com/@mrozy.math" target="_blank" rel="noopener"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1c1917] hover:bg-[#0f766e] dark:bg-[#f5f3ef] dark:hover:bg-[#2dd4bf] text-[#fffdf9] dark:text-[#141311] text-xs font-bold transition">
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+          <span>@mrozy.math</span>
+        </a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 2: ACTIVE CBT EXAM INTERFACE                                   -->
+  <!-- ===================================================================== -->
+  <div id="exam-screen" class="hidden flex-1 flex flex-col pb-20 lg:pb-0">
+    <header class="bg-[#1c1917] dark:bg-[#0f0e0c] text-[#fffdf9] sticky top-0 z-30 shadow-xs border-b border-stone-800">
+      <div class="max-w-4xl lg:max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="px-2.5 py-1.5 rounded-lg bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] font-mono font-bold text-xs tracking-wider shrink-0">CBT</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="font-bold text-xs sm:text-sm uppercase tracking-wide truncate">TRYOUT 2 • COPERNICUS MATH — CATEGORY III (G7–8)</h2>
+              <span class="hidden md:inline-block px-2 py-0.5 rounded bg-white/10 text-stone-300 text-[10px] font-semibold">
+                Tryout Latihan • @mrozy.math
+              </span>
+            </div>
+            <p id="header-participant-info" class="text-[11px] sm:text-xs text-stone-300 truncate">Peserta: Nama (Grade 8)</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-2.5 ml-auto">
+          <button type="button" onclick="toggleTheme()" aria-label="Ganti tema gelap atau terang"
+            class="theme-toggle-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-100 text-xs font-semibold border border-stone-700 transition cursor-pointer whitespace-nowrap">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-label hidden sm:inline">Mode Gelap</span>
+          </button>
+
+          <div id="timer-pill" class="px-3.5 py-1.5 rounded-xl bg-stone-800 border border-stone-700 font-mono font-bold text-sm sm:text-base text-[#fffdf9] tracking-wider transition-colors">
+            75 : 00
+          </div>
+
+          <button onclick="togglePauseExam()" class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-100 text-xs font-semibold border border-stone-700 transition flex items-center gap-1.5 cursor-pointer">
+            <span class="w-4 h-4 rounded bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] inline-flex items-center justify-center text-[9px] font-black">❚❚</span>
+            <span class="hidden sm:inline">Jeda</span>
+          </button>
+
+          <button onclick="confirmFinishExam()" class="px-3.5 py-1.5 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+            Selesai
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full h-1 bg-stone-800 overflow-hidden">
+        <div id="exam-progress-bar" class="h-full bg-[#14b8a6] dark:bg-[#2dd4bf] transition-all duration-300 ease-out" style="width: 0%;"></div>
+      </div>
+    </header>
+
+    <main class="max-w-4xl lg:max-w-6xl w-full mx-auto px-4 py-4 sm:py-6 flex-1 flex flex-col gap-4 sm:gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start lg:gap-6">
+      <!-- Number Navigation: Top Ribbon (HP / Tablet Portrait) | Sticky Right Sidebar (Tablet Landscape / Laptop) -->
+      <aside id="nav-panel-aside" aria-label="Navigasi nomor soal" class="lg:order-2 lg:sticky lg:top-[5.25rem] bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] px-4 py-3.5 lg:p-5 space-y-3 lg:space-y-4">
+        <div class="flex flex-wrap lg:flex-col lg:items-stretch items-center justify-between gap-2 lg:gap-3">
+          <div class="flex items-center justify-between gap-2.5">
+            <span class="font-editorial font-bold text-[#1c1917] dark:text-[#f5f3ef] text-sm sm:text-base">Lembar Nomor Soal</span>
+            <span id="nav-progress-badge" class="px-2.5 py-0.5 rounded-full bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] font-mono text-[11px] font-bold shrink-0">0 / 20 Dijawab</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-[#57534e] dark:text-[#a8a29e]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-[#0f766e] dark:bg-[#2dd4bf] inline-block shrink-0"></span>
+              <span>Dijawab</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-[#fef3c7] dark:bg-[#78350f]/60 border border-[#f59e0b] inline-block shrink-0"></span>
+              <span>Ragu</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-[#fffdf9] dark:bg-[#292723] border border-[#d6cfc2] dark:border-[#46423a] inline-block shrink-0"></span>
+              <span>Kosong</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile: 1-row swipeable strip | Tablet Portrait: 2x10 | Tablet Landscape & Laptop (lg+): 5x4 sidebar grid -->
+        <div id="nav-grid-container" class="ribbon-scroll flex sm:grid sm:grid-cols-10 lg:grid-cols-5 gap-1.5 lg:gap-2 overflow-x-auto lg:overflow-visible py-2 px-2 lg:p-0.5"></div>
+
+        <!-- Compact Scoring Guide & Finish Action in Desktop Sidebar -->
+        <div class="hidden lg:block pt-3 border-t border-[#e5dfd3] dark:border-[#36332e] space-y-3">
+          <div class="text-[11px] font-mono text-[#57534e] dark:text-[#a8a29e] space-y-1">
+            <div class="flex justify-between"><span>No. 1–5 (Easy)</span><span class="font-bold text-[#047857] dark:text-[#34d399]">+4 / −1</span></div>
+            <div class="flex justify-between"><span>No. 6–15 (Medium)</span><span class="font-bold text-amber-800 dark:text-amber-300">+5 / −1</span></div>
+            <div class="flex justify-between"><span>No. 16–20 (Hard)</span><span class="font-bold text-[#be123c] dark:text-[#fb7185]">+6 / −1</span></div>
+          </div>
+          <button type="button" onclick="confirmFinishExam()" class="w-full py-2.5 px-4 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white text-xs font-bold transition cursor-pointer">
+            Selesai &amp; Kumpulkan
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Olympiad Question Sheet Card (Left Column on Tablet Landscape & Laptop) -->
+      <section class="lg:order-1 min-w-0 bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] overflow-hidden flex flex-col">
+        <!-- Kop Naskah Ujian -->
+        <div class="bg-[#f7f4ef] dark:bg-[#292723] border-b-4 border-double border-[#d6cfc2] dark:border-[#46423a] px-4 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <div class="flex items-baseline gap-1.5">
+              <span id="q-current-number" class="font-editorial text-3xl sm:text-4xl font-extrabold text-[#1c1917] dark:text-[#f5f3ef] leading-none tracking-tight">01</span>
+              <span class="font-mono text-xs sm:text-sm font-bold text-[#57534e] dark:text-[#a8a29e]">/ 20</span>
+            </div>
+            <span id="q-topic-label" class="pl-2.5 border-l border-[#d6cfc2] dark:border-[#46423a] text-[11px] font-mono font-bold uppercase tracking-wider text-[#0f766e] dark:text-[#2dd4bf]">
+              Algebra
+            </span>
+            <span id="q-tier-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border">
+              Easy • +4 / −1
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <!-- Question Language Switch (EN | ID) -->
+            <div class="inline-flex items-center rounded-lg border border-[#e5dfd3] dark:border-[#46423a] bg-[#fffdf9] dark:bg-[#1f1e1b] overflow-hidden" role="group" aria-label="Bahasa soal">
+              <button type="button" onclick="setQuestionLang('en')" data-lang-btn="en" title="Tampilkan soal dalam bahasa Inggris"
+                class="lang-toggle-btn px-2.5 py-1 text-xs font-mono font-bold transition cursor-pointer">
+                EN
+              </button>
+              <button type="button" onclick="setQuestionLang('id')" data-lang-btn="id" title="Tampilkan soal dalam bahasa Indonesia"
+                class="lang-toggle-btn px-2.5 py-1 text-xs font-mono font-bold border-l border-[#e5dfd3] dark:border-[#46423a] transition cursor-pointer">
+                ID
+              </button>
+            </div>
+
+            <!-- Font Size Controls (A- / A+) -->
+            <div class="inline-flex items-center rounded-lg border border-[#e5dfd3] dark:border-[#46423a] bg-[#fffdf9] dark:bg-[#1f1e1b] overflow-hidden" role="group" aria-label="Ukuran huruf soal">
+              <button type="button" id="btn-font-dec" onclick="changeQuestionFontScale(-1)" title="Perkecil ukuran huruf"
+                class="px-2.5 py-1 text-xs font-bold text-[#1c1917] dark:text-[#f5f3ef] hover:bg-[#f1ece3] dark:hover:bg-[#36332e] disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer">
+                A−
+              </button>
+              <span id="font-scale-label" class="px-2 py-1 text-[11px] font-mono font-semibold text-[#57534e] dark:text-[#a8a29e] border-x border-[#e5dfd3] dark:border-[#46423a] select-none">
+                100%
+              </span>
+              <button type="button" id="btn-font-inc" onclick="changeQuestionFontScale(1)" title="Perbesar ukuran huruf"
+                class="px-2.5 py-1 text-xs font-bold text-[#1c1917] dark:text-[#f5f3ef] hover:bg-[#f1ece3] dark:hover:bg-[#36332e] disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer">
+                A+
+              </button>
+            </div>
+
+            <button id="btn-clear-answer" onclick="clearCurrentAnswer()" class="hidden text-xs font-semibold text-[#57534e] dark:text-[#a8a29e] hover:text-[#1c1917] dark:hover:text-[#f5f3ef] hover:bg-[#f1ece3] dark:hover:bg-[#36332e] px-2.5 py-1 rounded-lg border border-[#e5dfd3] dark:border-[#46423a] transition cursor-pointer">
+              ✕ Kosongkan
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Body, Diagram & 2x2 Options (A-D) -->
+        <div class="p-5 sm:p-8 space-y-6 flex-1">
+          <div id="q-stem-container" class="math-content scalable-stem"></div>
+
+          <!-- Optional Custom SVG Diagram (Clickable Lightbox) -->
+          <div id="q-diagram-container" class="hidden py-2 flex justify-center"></div>
+
+          <!-- Multiple Choice Options: 1-col on mobile, 2x2 on sm+ -->
+          <div id="q-options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
+        </div>
+
+        <!-- Question Navigation Footer (Desktop / Tablet) -->
+        <div class="bg-[#f7f4ef] dark:bg-[#292723] border-t border-[#e5dfd3] dark:border-[#36332e] px-5 sm:px-7 py-3.5 hidden sm:flex flex-wrap items-center justify-between gap-2.5">
+          <button id="btn-prev-q" onclick="navigateTo(examState.currentIdx - 1)"
+            class="px-4 py-2.5 rounded-xl bg-[#fffdf9] dark:bg-[#1f1e1b] border border-[#d6cfc2] dark:border-[#46423a] hover:bg-[#f1ece3] dark:hover:bg-[#36332e] disabled:opacity-40 disabled:pointer-events-none text-[#1c1917] dark:text-[#f5f3ef] font-semibold text-xs sm:text-sm transition cursor-pointer">
+            ← Sebelumnya
+          </button>
+
+          <button id="btn-flag-q" onclick="toggleFlagCurrent()"
+            class="px-4 py-2.5 rounded-xl border font-semibold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#d97706] dark:bg-[#fbbf24]"></span>
+            <span>Ragu-ragu</span>
+          </button>
+
+          <button id="btn-next-q" onclick="navigateTo(examState.currentIdx + 1)"
+            class="px-5 py-2.5 rounded-xl bg-[#0f766e] hover:bg-[#115e59] dark:bg-[#2dd4bf] dark:hover:bg-[#0d9488] disabled:opacity-40 disabled:pointer-events-none text-white dark:text-[#141311] font-semibold text-xs sm:text-sm transition cursor-pointer">
+            Selanjutnya →
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Sticky Bottom Navigation Bar (lg:hidden) -->
+    <nav aria-label="Navigasi cepat ponsel" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#fffdf9]/95 dark:bg-[#1f1e1b]/95 backdrop-blur-xs border-t border-[#e5dfd3] dark:border-[#36332e] px-2.5 py-2 shadow-sm">
+      <div class="max-w-lg mx-auto grid grid-cols-4 gap-1.5">
+        <button id="mob-btn-prev" onclick="navigateTo(examState.currentIdx - 1)"
+          class="py-2.5 px-2 rounded-xl bg-[#f7f4ef] dark:bg-[#292723] border border-[#e5dfd3] dark:border-[#36332e] disabled:opacity-40 text-[#1c1917] dark:text-[#f5f3ef] font-bold text-xs transition cursor-pointer">
+          ← Prev
+        </button>
+
+        <button id="mob-btn-flag" onclick="toggleFlagCurrent()"
+          class="py-2.5 px-2 rounded-xl border border-[#e5dfd3] dark:border-[#36332e] bg-[#fffdf9] dark:bg-[#1f1e1b] text-[#1c1917] dark:text-[#f5f3ef] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <span class="w-2 h-2 rounded-full bg-[#d97706] dark:bg-[#fbbf24]"></span>
+          <span>Ragu</span>
+        </button>
+
+        <button onclick="document.getElementById('nav-panel-aside').scrollIntoView({behavior:'smooth', block:'center'})"
+          class="py-2.5 px-2 rounded-xl bg-[#f0fdfa] dark:bg-[#2dd4bf]/15 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] font-mono font-bold text-xs transition cursor-pointer">
+          ☰ <span id="mob-progress-text">0/20</span>
+        </button>
+
+        <button id="mob-btn-next" onclick="navigateTo(examState.currentIdx + 1)"
+          class="py-2.5 px-2 rounded-xl bg-[#0f766e] dark:bg-[#2dd4bf] disabled:opacity-40 text-white dark:text-[#141311] font-bold text-xs transition cursor-pointer">
+          Next →
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 3: RESULTS, TOPIC ANALYTICS & ANSWER KEY REVIEW                -->
+  <!-- ===================================================================== -->
+  <div id="result-screen" class="hidden flex-1 flex flex-col">
+    <header class="no-print bg-[#1c1917] dark:bg-[#0f0e0c] text-[#fffdf9] border-b border-stone-800">
+      <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="px-2.5 py-1 rounded-lg bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] font-mono font-bold text-xs shrink-0">HASIL</span>
+          <span class="font-bold text-xs sm:text-sm truncate">Hasil &amp; Kunci Jawaban Tryout 2 Copernicus Category III</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="toggleTheme()" aria-label="Ganti tema gelap atau terang"
+            class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#fffdf9] border border-white/15 text-xs font-semibold transition cursor-pointer whitespace-nowrap">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-label hidden sm:inline">Mode Gelap</span>
+          </button>
+          <button onclick="resetAndRetake()" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#fffdf9] text-xs font-semibold transition cursor-pointer">
+            Ulangi Tryout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-4xl w-full mx-auto px-4 pt-7 pb-4 space-y-6 flex-1 fade-in">
+      <!-- Score Card -->
+      <div class="print-avoid-break bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] shadow-sm overflow-hidden">
+        <div class="bg-grid-paper p-6 sm:p-8 border-b border-[#e5dfd3] dark:border-[#36332e] flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="text-center sm:text-left space-y-1.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] text-xs font-bold uppercase tracking-wider">
+              ✓ Tryout Selesai
+            </span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1c1917] dark:text-[#f5f3ef]">Copernicus Mathematics Cat III</h2>
+            <p id="res-participant-label" class="text-sm text-[#1c1917] dark:text-[#f5f3ef] font-semibold">Peserta • Kelas</p>
+            <div class="pt-1 flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3.5">
+              <p id="res-duration-label" class="text-xs text-[#57534e] dark:text-[#a8a29e] font-mono">Waktu pengerjaan: 0 menit 0 detik</p>
+              <button onclick="downloadResultPDF()" class="no-print px-3.5 py-1.5 rounded-xl bg-[#0f766e] hover:bg-[#115e59] dark:bg-[#2dd4bf] dark:hover:bg-[#0d9488] text-white dark:text-[#141311] text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Download Hasil PDF</span>
+              </button>
+            </div>
+            <p class="print-only hidden text-xs font-semibold pt-1">Disusun oleh Mohammad Fahrurrozy (@mrozy.math)</p>
+          </div>
+
+          <div id="res-score-box" class="bg-[#1c1917] dark:bg-[#141311] text-[#fffdf9] rounded-2xl px-7 py-5 text-center shrink-0 border border-stone-800 dark:border-[#36332e]">
+            <div class="text-[11px] uppercase tracking-widest font-bold text-[#5eead4] dark:text-[#2dd4bf]">Total Skor</div>
+            <div id="res-total-points" class="font-mono text-4xl sm:text-5xl font-bold text-white mt-1">0</div>
+            <div id="res-percentage-label" class="text-xs text-stone-300 mt-1 font-medium">Maksimal 100 Poin (0%)</div>
+          </div>
+        </div>
+
+        <!-- Correct / Wrong / Blank Breakdown -->
+        <div class="p-5 sm:p-6 grid grid-cols-3 gap-3 sm:gap-4 border-b border-[#e5dfd3] dark:border-[#36332e] text-center">
+          <div class="bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/60 rounded-xl p-3.5">
+            <div class="text-xs font-bold text-[#047857] dark:text-[#34d399] uppercase">Benar (+4/+5/+6)</div>
+            <div id="res-count-correct" class="font-mono text-2xl sm:text-3xl font-bold text-[#047857] dark:text-[#34d399] mt-0.5">0</div>
+          </div>
+          <div class="bg-rose-50/70 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/60 rounded-xl p-3.5">
+            <div class="text-xs font-bold text-[#be123c] dark:text-[#fb7185] uppercase">Salah (−1)</div>
+            <div id="res-count-wrong" class="font-mono text-2xl sm:text-3xl font-bold text-[#be123c] dark:text-[#fb7185] mt-0.5">0</div>
+          </div>
+          <div class="bg-[#f7f4ef] dark:bg-[#292723] border border-[#e5dfd3] dark:border-[#36332e] rounded-xl p-3.5">
+            <div class="text-xs font-bold text-[#57534e] dark:text-[#a8a29e] uppercase">Kosong (0)</div>
+            <div id="res-count-blank" class="font-mono text-2xl sm:text-3xl font-bold text-[#1c1917] dark:text-[#f5f3ef] mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Tiered Difficulty Breakdown -->
+        <div class="px-5 sm:px-6 py-4 bg-[#f7f4ef]/60 dark:bg-[#292723]/50 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
+          <div id="res-tier-easy" class="px-3.5 py-2.5 rounded-xl bg-[#fffdf9] dark:bg-[#1f1e1b] border border-[#e5dfd3] dark:border-[#36332e] flex items-center justify-between">
+            <span class="font-bold text-[#047857] dark:text-[#34d399]">Easy (1–5)</span>
+            <span class="font-bold text-[#1c1917] dark:text-[#f5f3ef]">0/5 Benar • 0 pt</span>
+          </div>
+          <div id="res-tier-medium" class="px-3.5 py-2.5 rounded-xl bg-[#fffdf9] dark:bg-[#1f1e1b] border border-[#e5dfd3] dark:border-[#36332e] flex items-center justify-between">
+            <span class="font-bold text-amber-800 dark:text-amber-300">Medium (6–15)</span>
+            <span class="font-bold text-[#1c1917] dark:text-[#f5f3ef]">0/10 Benar • 0 pt</span>
+          </div>
+          <div id="res-tier-hard" class="px-3.5 py-2.5 rounded-xl bg-[#fffdf9] dark:bg-[#1f1e1b] border border-[#e5dfd3] dark:border-[#36332e] flex items-center justify-between">
+            <span class="font-bold text-[#be123c] dark:text-[#fb7185]">Hard (16–20)</span>
+            <span class="font-bold text-[#1c1917] dark:text-[#f5f3ef]">0/5 Benar • 0 pt</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic Mastery Analytics Card -->
+      <section class="print-avoid-break bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border border-[#e5dfd3] dark:border-[#36332e] p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#e5dfd3] dark:border-[#36332e] pb-4">
+          <div>
+            <h3 class="font-editorial text-xl font-bold text-[#1c1917] dark:text-[#f5f3ef]">Rincian Akurasi per Topik</h3>
+            <p class="text-xs text-[#57534e] dark:text-[#a8a29e] mt-0.5">Pemetaan ketepatan jawaban berdasarkan 4 cabang materi Copernicus Category III</p>
+          </div>
+          <div id="topic-highlights-badges" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="topic-bars-container" class="space-y-4"></div>
+      </section>
+
+      <!-- Answer Key Review Section -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-editorial text-xl font-bold text-[#1c1917] dark:text-[#f5f3ef]">Kunci Jawaban</h3>
+          <div class="no-print inline-flex items-center rounded-lg border border-[#d6cfc2] dark:border-[#46423a] bg-[#fffdf9] dark:bg-[#1f1e1b] overflow-hidden" role="group" aria-label="Bahasa soal review">
+            <button type="button" onclick="setQuestionLang('en')" data-lang-btn="en"
+              class="lang-toggle-btn px-3 py-1 text-xs font-mono font-bold transition cursor-pointer">
+              EN
+            </button>
+            <button type="button" onclick="setQuestionLang('id')" data-lang-btn="id"
+              class="lang-toggle-btn px-3 py-1 text-xs font-mono font-bold border-l border-[#d6cfc2] dark:border-[#46423a] transition cursor-pointer">
+              ID
+            </button>
+          </div>
+        </div>
+        <div id="review-cards-container" class="space-y-4"></div>
+      </div>
+    </main>
+
+    <footer class="no-print max-w-4xl w-full mx-auto px-4 pt-1.5 pb-6 text-center">
+      <p class="text-xs text-[#57534e] dark:text-[#a8a29e] font-semibold flex flex-wrap items-center justify-center gap-2">
+        <span>Disusun oleh Mohammad Fahrurrozy</span>
+        <a href="https://www.threads.com/@mrozy.math" target="_blank" rel="noopener"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1c1917] hover:bg-[#0f766e] dark:bg-[#f5f3ef] dark:hover:bg-[#2dd4bf] text-[#fffdf9] dark:text-[#141311] text-xs font-bold transition">
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+          <span>@mrozy.math</span>
+        </a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: 20 MODIFIED COPERNICUS CAT III QUESTIONS & CBT ENGINE     -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // THEME (MODE TERANG / MODE GELAP) MANAGEMENT
+    // -------------------------------------------------------------------------
+    const THEME_STORAGE_KEY = 'fiso_cbt_theme';
+
+    function syncThemeButtons() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+        const iconEl = btn.querySelector('.theme-icon');
+        const labelEl = btn.querySelector('.theme-label');
+        if (iconEl) iconEl.textContent = isDark ? '☀️' : '🌙';
+        if (labelEl) labelEl.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+      });
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const willBeDark = !root.classList.contains('dark');
+      if (willBeDark) root.classList.add('dark');
+      else root.classList.remove('dark');
+      try { localStorage.setItem(THEME_STORAGE_KEY, willBeDark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeButtons();
+    }
+
+    // -------------------------------------------------------------------------
+    // CUSTOM SVG DIAGRAMS (HIGH-CONTRAST LIGHT CANVAS)
+    // -------------------------------------------------------------------------
+
+    // Helper: filled arrowhead at (x, y) pointing in direction `ang` (radians)
+    const arrowHead = (x, y, ang, size = 10, fill = '#be123c') => {
+      const a1 = ang + Math.PI - 0.42;
+      const a2 = ang + Math.PI + 0.42;
+      const p1 = `${(x + size * Math.cos(a1)).toFixed(1)},${(y + size * Math.sin(a1)).toFixed(1)}`;
+      const p2 = `${(x + size * Math.cos(a2)).toFixed(1)},${(y + size * Math.sin(a2)).toFixed(1)}`;
+      return `<polygon points="${x.toFixed(1)},${y.toFixed(1)} ${p1} ${p2}" fill="${fill}"/>`;
+    };
+
+    // Q1: four squares with multiplication arrows and the sum in the centre
+    const SVG_Q1_CHAIN = (() => {
+      const sq = (x, y) => `<rect x="${x}" y="${y}" width="60" height="60" rx="4" fill="#d6d3d1" stroke="#1c1917" stroke-width="2.2"/>`;
+      // arrow 1: TL -> TR (above)
+      const a1 = { p0: [90, 52], c: [180, 4], p1: [270, 52] };
+      const a2 = { p0: [318, 92], c: [356, 145], p1: [318, 198] };
+      const a3 = { p0: [270, 238], c: [180, 286], p1: [90, 238] };
+      const ang = (a) => Math.atan2(a.p1[1] - a.c[1], a.p1[0] - a.c[0]);
+      const path = (a) => `<path d="M ${a.p0[0]} ${a.p0[1]} Q ${a.c[0]} ${a.c[1]} ${a.p1[0]} ${a.p1[1]}" fill="none" stroke="#be123c" stroke-width="2.4"/>`;
+      return `
+        <svg viewBox="0 0 400 300" width="340" height="255" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          ${sq(50, 60)}${sq(250, 60)}${sq(250, 170)}${sq(50, 170)}
+          <rect x="125" y="105" width="110" height="80" rx="6" fill="#bae6fd" stroke="#0369a1" stroke-width="2.4"/>
+          <text x="180" y="156" font-size="30" font-weight="800" fill="#0c4a6e" text-anchor="middle">468</text>
+          ${path(a1)}${arrowHead(a1.p1[0], a1.p1[1], ang(a1))}
+          ${path(a2)}${arrowHead(a2.p1[0], a2.p1[1], ang(a2))}
+          ${path(a3)}${arrowHead(a3.p1[0], a3.p1[1], ang(a3))}
+          <text x="180" y="30" font-size="18" font-weight="800" fill="#1c1917" text-anchor="middle">× 2</text>
+          <text x="352" y="152" font-size="18" font-weight="800" fill="#1c1917" text-anchor="start">× 3</text>
+          <text x="180" y="292" font-size="18" font-weight="800" fill="#1c1917" text-anchor="middle">× 5</text>
+        </svg>
+      `;
+    })();
+
+    // Q5: four houses in a row
+    const SVG_Q5_HOUSES = (() => {
+      const houses = [
+        { name: 'Red', fill: '#fecaca', stroke: '#dc2626' },
+        { name: 'Blue', fill: '#bfdbfe', stroke: '#2563eb' },
+        { name: 'Green', fill: '#bbf7d0', stroke: '#16a34a' },
+        { name: 'Yellow', fill: '#fef08a', stroke: '#ca8a04' }
+      ];
+      let out = '';
+      houses.forEach((h, i) => {
+        const x = 16 + i * 94;
+        out += `
+          <polygon points="${x},62 ${x + 39},22 ${x + 78},62" fill="${h.fill}" stroke="${h.stroke}" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="${x + 8}" y="62" width="62" height="46" fill="${h.fill}" stroke="${h.stroke}" stroke-width="3"/>
+          <rect x="${x + 31}" y="80" width="16" height="28" fill="#ffffff" stroke="${h.stroke}" stroke-width="2"/>
+          <text x="${x + 39}" y="132" font-size="14" font-weight="800" fill="${h.stroke}" text-anchor="middle">${h.name}</text>
+        `;
+      });
+      return `<svg viewBox="0 0 392 144" width="380" height="140" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">${out}</svg>`;
+    })();
+
+    // Q9: vertical addition with letters
+    const SVG_Q9_CRYPT = `
+      <svg viewBox="0 0 250 170" width="240" height="163" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono', 'Courier New', monospace">
+        <g font-size="38" font-weight="800" fill="#1c1917" text-anchor="middle">
+          <text x="100" y="42">A</text><text x="140" y="42">A</text><text x="180" y="42">B</text>
+          <text x="48" y="92">+</text>
+          <text x="100" y="92">4</text><text x="140" y="92">A</text><text x="180" y="92">6</text>
+          <text x="100" y="152" fill="#0f766e">B</text><text x="140" y="152" fill="#0f766e">B</text><text x="180" y="152" fill="#0f766e">A</text>
+        </g>
+        <line x1="30" y1="108" x2="206" y2="108" stroke="#1c1917" stroke-width="3"/>
+      </svg>
+    `;
+
+    // Q10: square ABCD with midpoints M (on BC) and N (on CD), triangle AMN shaded
+    const SVG_Q10_SQUARE = `
+      <svg viewBox="0 0 290 270" width="285" height="265" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+        <rect x="50" y="30" width="180" height="180" fill="#fffdf9" stroke="#1c1917" stroke-width="2.6"/>
+        <polygon points="50,210 230,120 140,30" fill="#6366f1" fill-opacity="0.28" stroke="#312e81" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- midpoint ticks -->
+        <line x1="224" y1="75" x2="236" y2="75" stroke="#57534e" stroke-width="2"/>
+        <line x1="224" y1="165" x2="236" y2="165" stroke="#57534e" stroke-width="2"/>
+        <line x1="185" y1="24" x2="185" y2="36" stroke="#57534e" stroke-width="2"/>
+        <line x1="95" y1="24" x2="95" y2="36" stroke="#57534e" stroke-width="2"/>
+        <circle cx="230" cy="120" r="4.5" fill="#1c1917"/>
+        <circle cx="140" cy="30" r="4.5" fill="#1c1917"/>
+        <text x="34" y="226" font-size="15" font-weight="800" fill="#1c1917">A</text>
+        <text x="232" y="226" font-size="15" font-weight="800" fill="#1c1917">B</text>
+        <text x="236" y="24" font-size="15" font-weight="800" fill="#1c1917">C</text>
+        <text x="32" y="24" font-size="15" font-weight="800" fill="#1c1917">D</text>
+        <text x="240" y="125" font-size="15" font-weight="800" fill="#be123c">M</text>
+        <text x="134" y="20" font-size="15" font-weight="800" fill="#be123c">N</text>
+        <line x1="50" y1="244" x2="230" y2="244" stroke="#57534e" stroke-width="1.5"/>
+        <line x1="50" y1="239" x2="50" y2="249" stroke="#57534e" stroke-width="1.5"/>
+        <line x1="230" y1="239" x2="230" y2="249" stroke="#57534e" stroke-width="1.5"/>
+        <text x="140" y="262" font-size="13" font-weight="800" fill="#1c1917" text-anchor="middle">12 cm</text>
+      </svg>
+    `;
+
+    // Q11: triangle ABC with bisector AD and perpendiculars BE, CF (not to scale labels only)
+    const SVG_Q11_BISECTOR = `
+      <svg viewBox="0 0 270 235" width="290" height="252" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+        <polygon points="30,110 127,54 175.5,194" fill="#f0fdfa" stroke="#1c1917" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- bisector line A -> F -->
+        <line x1="30" y1="110" x2="200" y2="110" stroke="#0f766e" stroke-width="2.4"/>
+        <!-- perpendiculars -->
+        <line x1="127" y1="54" x2="127" y2="110" stroke="#be123c" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <line x1="175.5" y1="194" x2="175.5" y2="110" stroke="#be123c" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <!-- right angle markers -->
+        <polyline points="119,110 119,102 127,102" fill="none" stroke="#57534e" stroke-width="1.6"/>
+        <polyline points="167.5,110 167.5,118 175.5,118" fill="none" stroke="#57534e" stroke-width="1.6"/>
+        <!-- equal angle arcs at A -->
+        <path d="M 54.2 96 A 28 28 0 0 1 58 110" fill="none" stroke="#57534e" stroke-width="1.8"/>
+        <path d="M 58 110 A 28 28 0 0 1 54.2 124" fill="none" stroke="#57534e" stroke-width="1.8"/>
+        <circle cx="30" cy="110" r="3.6" fill="#1c1917"/>
+        <circle cx="127" cy="54" r="3.6" fill="#1c1917"/>
+        <circle cx="175.5" cy="194" r="3.6" fill="#1c1917"/>
+        <circle cx="146.4" cy="110" r="3.6" fill="#1c1917"/>
+        <circle cx="127" cy="110" r="3.6" fill="#1c1917"/>
+        <circle cx="175.5" cy="110" r="3.6" fill="#1c1917"/>
+        <text x="14" y="114" font-size="15" font-weight="800" fill="#1c1917">A</text>
+        <text x="120" y="46" font-size="15" font-weight="800" fill="#1c1917">B</text>
+        <text x="181" y="208" font-size="15" font-weight="800" fill="#1c1917">C</text>
+        <text x="143" y="130" font-size="15" font-weight="800" fill="#1c1917">D</text>
+        <text x="110" y="126" font-size="15" font-weight="800" fill="#be123c">E</text>
+        <text x="182" y="104" font-size="15" font-weight="800" fill="#be123c">F</text>
+      </svg>
+    `;
+
+    // Q14: five identical rectangles forming a large rectangle
+    const SVG_Q14_RECTS = (() => {
+      const w = 30, l = 90, x0 = 20, y0 = 20;
+      let out = '';
+      for (let i = 0; i < 3; i++) {
+        out += `<rect x="${x0}" y="${y0 + i * w}" width="${l}" height="${w}" fill="#fde68a" stroke="#1c1917" stroke-width="2.4"/>`;
+      }
+      for (let j = 0; j < 2; j++) {
+        out += `<rect x="${x0 + l + j * w}" y="${y0}" width="${w}" height="${l}" fill="#bfdbfe" stroke="#1c1917" stroke-width="2.4"/>`;
+      }
+      return `<svg viewBox="0 0 190 130" width="260" height="178" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+    })();
+
+    // Q15: tilted P-shaped figure on a dot grid
+    const SVG_Q15_TILTED = (() => {
+      const step = 40, mx = 30, my = 30, cols = 6, rows = 5;
+      const px = (x) => mx + x * step;
+      const py = (y) => my + (rows - y) * step;
+      let grid = '';
+      for (let x = 0; x <= cols; x++) grid += `<line x1="${px(x)}" y1="${py(0)}" x2="${px(x)}" y2="${py(rows)}" stroke="#e7e1d6" stroke-width="1.2"/>`;
+      for (let y = 0; y <= rows; y++) grid += `<line x1="${px(0)}" y1="${py(y)}" x2="${px(cols)}" y2="${py(y)}" stroke="#e7e1d6" stroke-width="1.2"/>`;
+      let dots = '';
+      for (let x = 0; x <= cols; x++) for (let y = 0; y <= rows; y++) dots += `<circle cx="${px(x)}" cy="${py(y)}" r="2.8" fill="#44403c"/>`;
+      const outline = [[3, 0], [5, 2], [3, 4], [2, 3], [1, 4], [0, 3]].map(([x, y]) => `${px(x)},${py(y)}`).join(' ');
+      const inner = [[[4, 1], [2, 3]], [[2, 1], [4, 3]], [[1, 2], [2, 3]]]
+        .map(([a, b]) => `<line x1="${px(a[0])}" y1="${py(a[1])}" x2="${px(b[0])}" y2="${py(b[1])}" stroke="#92400e" stroke-width="1.8" stroke-dasharray="5 3"/>`).join('');
+      return `
+        <svg viewBox="0 0 ${mx * 2 + cols * step} ${my * 2 + rows * step}" width="300" height="260" xmlns="http://www.w3.org/2000/svg">
+          ${grid}
+          <polygon points="${outline}" fill="#f59e0b" fill-opacity="0.3" stroke="#92400e" stroke-width="2.8" stroke-linejoin="round"/>
+          ${inner}
+          ${dots}
+        </svg>
+      `;
+    })();
+
+    // Q17: example Rectangle Representations of 12
+    const SVG_Q17_EXAMPLE = (() => {
+      const u = 16;
+      const rect = (x, y, c, r) => {
+        let s = `<rect x="${x}" y="${y}" width="${c * u}" height="${r * u}" fill="#e0e7ff" stroke="#1c1917" stroke-width="2"/>`;
+        for (let i = 1; i < c; i++) s += `<line x1="${x + i * u}" y1="${y}" x2="${x + i * u}" y2="${y + r * u}" stroke="#1c1917" stroke-width="1"/>`;
+        for (let j = 1; j < r; j++) s += `<line x1="${x}" y1="${y + j * u}" x2="${x + c * u}" y2="${y + j * u}" stroke="#1c1917" stroke-width="1"/>`;
+        return s;
+      };
+      return `
+        <svg viewBox="0 0 250 168" width="270" height="182" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <text x="14" y="16" font-size="12" font-weight="800" fill="#57534e">n = 12</text>
+          ${rect(14, 26, 12, 1)}
+          ${rect(14, 58, 6, 2)}
+          ${rect(14, 106, 4, 3)}
+        </svg>
+      `;
+    })();
+
+    // -------------------------------------------------------------------------
+    // COMPLETE 20 MODIFIED QUESTIONS — COPERNICUS CATEGORY III (GRADES 7–8)
+    // TRYOUT 2 — modelled on the Preliminary Round papers (7th Prelim 2025, 6th Prelim Round II)
+    // Q1–Q5: Easy (+4/-1) | Q6–Q15: Medium (+5/-1) | Q16–Q20: Hard (+6/-1)
+    // -------------------------------------------------------------------------
+    const QUESTIONS = [
+      // ===================== EASY: Q1–Q5 (+4 / -1) =====================
+      {
+        num: 1,
+        topic: 'Algebra',
+        difficulty: 'Easy',
+        points: 4,
+        stem: '<p>Alex wrote a number in the top-left square. Then he wrote three more numbers, each time taking the previous number and multiplying it by the factor on the arrow (for example, the second number is $2$ times the first). Finally, he wrote the sum of all four numbers in the centre, which turned out to be $468$, but a cosmic wind erased the four numbers. What was the <strong>third</strong> number he wrote?</p>',
+        stemId: '<p>Alex menulis sebuah bilangan di kotak kiri atas. Kemudian ia menulis tiga bilangan lagi, setiap kali mengambil bilangan sebelumnya dan mengalikannya dengan faktor pada panah (misalnya, bilangan kedua adalah $2$ kali bilangan pertama). Terakhir, ia menulis jumlah keempat bilangan tersebut di tengah, yang ternyata $468$, tetapi angin kosmik menghapus keempat bilangan itu. Berapakah bilangan <strong>ketiga</strong> yang ditulisnya?</p>',
+        diagram: SVG_Q1_CHAIN,
+        options: { A: '$48$', B: '$60$', C: '$72$', D: '$90$' },
+        answer: 'C'
+      },
+      {
+        num: 2,
+        topic: 'Combinatorics & Logic',
+        difficulty: 'Easy',
+        points: 4,
+        stem: '<p>Alex stacks $5$ energy cells in a single column: $2$ blue cells and $3$ red cells. Cells of the same colour are identical. In how many different ways can he stack them from bottom to top so that <strong>no two blue cells touch each other</strong>?</p>',
+        stemId: '<p>Alex menumpuk $5$ sel energi dalam satu tumpukan: $2$ sel biru dan $3$ sel merah. Sel dengan warna yang sama dianggap identik. Dengan berapa cara berbeda ia dapat menumpuknya dari bawah ke atas sehingga <strong>tidak ada dua sel biru yang bersentuhan</strong>?</p>',
+        diagram: null,
+        options: { A: '$4$', B: '$6$', C: '$8$', D: '$10$' },
+        answer: 'B'
+      },
+      {
+        num: 3,
+        topic: 'Geometry',
+        difficulty: 'Easy',
+        points: 4,
+        stem: '<p>Two motors in Alex&rsquo;s station are shaped like regular polygons: one is a square and the other is a regular pentagon. The power of each motor is its perimeter. The side of the pentagon is $3$ units shorter than the side of the square, and their combined power is $129\\text{ kWh}$. What is the power of the square motor?</p>',
+        stemId: '<p>Dua motor di stasiun Alex berbentuk poligon beraturan: yang satu persegi dan yang lain segi lima beraturan. Daya setiap motor adalah kelilingnya. Sisi segi lima lebih pendek $3$ satuan daripada sisi persegi, dan daya gabungan keduanya adalah $129\\text{ kWh}$. Berapakah daya motor persegi tersebut?</p>',
+        diagram: null,
+        options: { A: '$52\\text{ kWh}$', B: '$56\\text{ kWh}$', C: '$60\\text{ kWh}$', D: '$64\\text{ kWh}$' },
+        answer: 'D'
+      },
+      {
+        num: 4,
+        topic: 'Combinatorics & Logic',
+        difficulty: 'Easy',
+        points: 4,
+        stem: '<p>Alex rolls two different dice at the same time. Each die shows a number from $1$ to $6$. What is the probability that the product of the two numbers on the top faces is a perfect square? (Remember that $1$ is a perfect square.)</p>',
+        stemId: '<p>Alex melempar dua dadu berbeda pada saat yang sama. Setiap dadu menunjukkan angka dari $1$ sampai $6$. Berapakah peluang bahwa hasil kali kedua angka pada sisi atas merupakan bilangan kuadrat sempurna? (Ingat bahwa $1$ adalah bilangan kuadrat sempurna.)</p>',
+        diagram: null,
+        options: { A: '$\\dfrac{2}{9}$', B: '$\\dfrac{1}{4}$', C: '$\\dfrac{5}{18}$', D: '$\\dfrac{1}{3}$' },
+        answer: 'A'
+      },
+      {
+        num: 5,
+        topic: 'Combinatorics & Logic',
+        difficulty: 'Easy',
+        points: 4,
+        stem: '<p>Four birds live in four different houses in a row: a singing bird, a bird with a hat, a little bird and a bird with a scarf. They got lost and only remember that:</p><p>&bull; The singing bird is a neighbour of the bird with the hat.<br>&bull; The little bird lives in the <strong>Blue</strong> house and is <strong>not</strong> a neighbour of the singing bird.</p><p>In which house does the bird with the hat live?</p>',
+        stemId: '<p>Empat burung tinggal di empat rumah berbeda yang berjajar: burung yang bernyanyi, burung bertopi, burung kecil, dan burung berselendang. Mereka tersesat dan hanya ingat bahwa:</p><p>&bull; Burung yang bernyanyi adalah tetangga burung bertopi.<br>&bull; Burung kecil tinggal di rumah <strong>Biru</strong> dan <strong>bukan</strong> tetangga burung yang bernyanyi.</p><p>Di rumah manakah burung bertopi tinggal?</p>',
+        diagram: SVG_Q5_HOUSES,
+        options: { A: 'Red house', B: 'Blue house', C: 'Green house', D: 'Yellow house' },
+        optionsId: { A: 'Rumah Merah', B: 'Rumah Biru', C: 'Rumah Hijau', D: 'Rumah Kuning' },
+        answer: 'C'
+      },
+
+      // ===================== MEDIUM: Q6–Q15 (+5 / -1) =====================
+      {
+        num: 6,
+        topic: 'Number Theory',
+        difficulty: 'Medium',
+        points: 5,
+        stem: '<p>Alex was bored on the Copernicus Space Station, so he wrote all the integers from $1$ to $250$ in a row ($1\\,2\\,3\\,\\ldots\\,249\\,250$). How many times did he write the digit $2$?</p>',
+        stemId: '<p>Alex merasa bosan di Stasiun Luar Angkasa Copernicus, sehingga ia menulis semua bilangan bulat dari $1$ sampai $250$ secara berurutan ($1\\,2\\,3\\,\\ldots\\,249\\,250$). Berapa kali ia menulis angka $2$?</p>',
+        diagram: null,
+        options: { A: '$91$', B: '$96$', C: '$105$', D: '$106$' },
+        answer: 'D'
+      },
+      {
+        num: 7,
+        topic: 'Number Theory',
+        difficulty: 'Medium',
+        points: 5,
+        stem: '<p>Alex is calibrating a machine that only accepts codes that are two-digit positive integers. He only uses codes that are multiples of $6$ but <strong>not</strong> multiples of $4$. What is the sum of all such codes?</p>',
+        stemId: '<p>Alex sedang mengkalibrasi sebuah mesin yang hanya menerima kode berupa bilangan bulat positif dua digit. Ia hanya menggunakan kode yang merupakan kelipatan $6$ tetapi <strong>bukan</strong> kelipatan $4$. Berapakah jumlah semua kode tersebut?</p>',
+        diagram: null,
+        options: { A: '$378$', B: '$405$', C: '$432$', D: '$810$' },
+        answer: 'A'
+      },
+      {
+        num: 8,
+        topic: 'Combinatorics & Logic',
+        difficulty: 'Medium',
+        points: 5,
+        stem: '<p>Alex is investigating who took the Copernicus crystal. <strong>Exactly one</strong> of the three suspects took it. The suspects say:</p><p>&bull; Ana: &ldquo;Beto is lying.&rdquo;<br>&bull; Beto: &ldquo;Ana took the crystal.&rdquo;<br>&bull; Cici: &ldquo;Beto took the crystal.&rdquo;</p><p>It is known that <strong>exactly one</strong> of the three suspects is telling the truth. Who could have taken the crystal? Choose the most correct option.</p>',
+        stemId: '<p>Alex sedang menyelidiki siapa yang mengambil kristal Copernicus. <strong>Tepat satu</strong> dari tiga tersangka mengambilnya. Para tersangka berkata:</p><p>&bull; Ana: &ldquo;Beto berbohong.&rdquo;<br>&bull; Beto: &ldquo;Ana mengambil kristal itu.&rdquo;<br>&bull; Cici: &ldquo;Beto mengambil kristal itu.&rdquo;</p><p>Diketahui bahwa <strong>tepat satu</strong> dari ketiga tersangka mengatakan yang sebenarnya. Siapakah yang mungkin mengambil kristal itu? Pilih opsi yang paling tepat.</p>',
+        diagram: null,
+        options: { A: 'Only Ana', B: 'Only Beto', C: 'Beto or Cici', D: 'Ana or Cici' },
+        optionsId: { A: 'Hanya Ana', B: 'Hanya Beto', C: 'Beto atau Cici', D: 'Ana atau Cici' },
+        answer: 'D'
+      },
+      {
+        num: 9,
+        topic: 'Number Theory',
+        difficulty: 'Medium',
+        points: 5,
+        stem: '<p>Alex loves creating word sums in his free time. In the addition shown in the figure, $A$ and $B$ each represent one digit (from $1$ to $9$), and the same letter always stands for the same digit. What is the value of $A + B$?</p>',
+        stemId: '<p>Alex suka membuat hitungan huruf di waktu luangnya. Pada penjumlahan yang ditunjukkan di gambar, $A$ dan $B$ masing-masing mewakili satu digit (dari $1$ sampai $9$), dan huruf yang sama selalu mewakili digit yang sama. Berapakah nilai $A + B$?</p>',
+        diagram: SVG_Q9_CRYPT,
+        options: { A: '$4$', B: '$10$', C: '$11$', D: '$13$' },
+        answer: 'B'
+      },
+      {
+        num: 10,
+        topic: 'Geometry',
+        difficulty: 'Medium',
+        points: 5,
+        stem: '<p>Alex designs a square solar panel $ABCD$ with side length $12\\text{ cm}$. Point $M$ is the midpoint of side $BC$ and point $N$ is the midpoint of side $CD$. What is the area of the shaded triangle $AMN$?</p>',
+        stemId: '<p>Alex merancang panel surya berbentuk persegi $ABCD$ dengan panjang sisi $12\\text{ cm}$. Titik $M$ adalah titik tengah sisi $BC$ dan titik $N$ adalah titik tengah sisi $CD$. Berapakah luas segitiga $AMN$ yang diarsir?</p>',
+        diagram: SVG_Q10_SQUARE,
+        options: { A: '$36\\text{ cm}^2$', B: '$45\\text{ cm}^2$', C: '$54\\text{ cm}^2$', D: '$72\\text{ cm}^2$' },
+        answer: 'C'
+      },
+      {
+        num: 11,
+        topic: 'Geometry',
+        difficulty: 'Medium',
+        points: 5,
+        stem: '<p>In triangle $ABC$, $AB = 14\\text{ cm}$ and $AC = 21\\text{ cm}$. Let $AD$ be the bisector of $\\angle BAC$, with $D$ on side $BC$. The perpendiculars from $B$ and from $C$ to the line $AD$ meet it at $E$ and $F$, respectively (as in the figure, which is not drawn to scale). If $BE + CF = 30\\text{ cm}$, what is the length of $BE$?</p>',
+        stemId: '<p>Pada segitiga $ABC$, $AB = 14\\text{ cm}$ dan $AC = 21\\text{ cm}$. Misalkan $AD$ adalah garis bagi $\\angle BAC$, dengan $D$ pada sisi $BC$. Garis tegak lurus dari $B$ dan dari $C$ ke garis $AD$ berturut-turut memotongnya di $E$ dan $F$ (seperti pada gambar, yang tidak digambar sesuai skala). Jika $BE + CF = 30\\text{ cm}$, berapakah panjang $BE$?</p>',
+        diagram: SVG_Q11_BISECTOR,
+        options: { A: '$12\\text{ cm}$', B: '$15\\text{ cm}$', C: '$18\\text{ cm}$', D: '$20\\text{ cm}$' },
+        answer: 'A'
+      },
+      {
+        num: 12,
+        topic: 'Algebra',
+        difficulty: 'Medium',
+        points: 5,
+        stem: '<p>Alex creates a starship fuel by mixing three liquids: &lsquo;Solar Fluid&rsquo; (density $2\\text{ g/cm}^3$), &lsquo;Lunar Fluid&rsquo; (density $3\\text{ g/cm}^3$) and &lsquo;Nebula Fluid&rsquo; (density $5\\text{ g/cm}^3$). Exactly $20\\%$ of the <strong>volume</strong> of the mixture is Solar Fluid, and exactly $50\\%$ of the <strong>mass</strong> of the mixture is Lunar Fluid. What is the density of the whole mixture?</p>',
+        stemId: '<p>Alex membuat bahan bakar pesawat luar angkasa dengan mencampur tiga cairan: &lsquo;Cairan Surya&rsquo; (massa jenis $2\\text{ g/cm}^3$), &lsquo;Cairan Bulan&rsquo; (massa jenis $3\\text{ g/cm}^3$), dan &lsquo;Cairan Nebula&rsquo; (massa jenis $5\\text{ g/cm}^3$). Tepat $20\\%$ dari <strong>volume</strong> campuran adalah Cairan Surya, dan tepat $50\\%$ dari <strong>massa</strong> campuran adalah Cairan Bulan. Berapakah massa jenis seluruh campuran tersebut?</p>',
+        diagram: null,
+        options: { A: '$\\dfrac{16}{5}\\text{ g/cm}^3$', B: '$\\dfrac{33}{10}\\text{ g/cm}^3$', C: '$\\dfrac{17}{5}\\text{ g/cm}^3$', D: '$\\dfrac{7}{2}\\text{ g/cm}^3$' },
+        answer: 'B'
+      },
+      {
+        num: 13,
+        topic: 'Combinatorics & Logic',
+        difficulty: 'Medium',
+        points: 5,
+        stem: '<p>Alex has five cards numbered $1, 2, 3, 4, 5$ and places them in a row on the control panel. In how many different arrangements are there <strong>no two neighbouring cards whose numbers differ by exactly $1$</strong>?</p>',
+        stemId: '<p>Alex memiliki lima kartu bernomor $1, 2, 3, 4, 5$ dan meletakkannya dalam satu baris di panel kontrol. Ada berapa banyak susunan berbeda sehingga <strong>tidak ada dua kartu bersebelahan yang nomornya berselisih tepat $1$</strong>?</p>',
+        diagram: null,
+        options: { A: '$14$', B: '$16$', C: '$20$', D: '$24$' },
+        answer: 'A'
+      },
+      {
+        num: 14,
+        topic: 'Geometry',
+        difficulty: 'Medium',
+        points: 5,
+        stem: '<p>Alex builds a large rectangular solar panel from five identical small rectangular panels arranged as shown in the figure. The perimeter of the large panel is $96\\text{ cm}$. What is the area of the large panel?</p>',
+        stemId: '<p>Alex membuat panel surya persegi panjang besar dari lima panel persegi panjang kecil yang identik, yang disusun seperti pada gambar. Keliling panel besar tersebut adalah $96\\text{ cm}$. Berapakah luas panel besar tersebut?</p>',
+        diagram: SVG_Q14_RECTS,
+        options: { A: '$360\\text{ cm}^2$', B: '$450\\text{ cm}^2$', C: '$480\\text{ cm}^2$', D: '$540\\text{ cm}^2$' },
+        answer: 'D'
+      },
+      {
+        num: 15,
+        topic: 'Geometry',
+        difficulty: 'Medium',
+        points: 5,
+        stem: '<p>The figure below is drawn on a square dot grid. It is made of five identical squares joined edge to edge, and every side of the figure lies along the diagonal of a grid cell. The perimeter of the figure is $30\\sqrt{2}\\text{ cm}$. What is the area of the figure?</p>',
+        stemId: '<p>Gambar berikut digambar pada grid titik persegi. Gambar tersebut tersusun dari lima persegi identik yang saling berimpit sisinya, dan setiap sisi gambar terletak sepanjang diagonal sebuah kotak grid. Keliling gambar tersebut adalah $30\\sqrt{2}\\text{ cm}$. Berapakah luas gambar tersebut?</p>',
+        diagram: SVG_Q15_TILTED,
+        options: { A: '$72\\text{ cm}^2$', B: '$90\\text{ cm}^2$', C: '$108\\text{ cm}^2$', D: '$120\\text{ cm}^2$' },
+        answer: 'B'
+      },
+
+      // ===================== HARD: Q16–Q20 (+6 / -1) =====================
+      {
+        num: 16,
+        topic: 'Algebra',
+        difficulty: 'Hard',
+        points: 6,
+        stem: '<p>Which of the following pairs $(a, b)$ satisfy the equation</p><p>$$a(3b + 100) + 101a - 2^6 \\times 3b - 2^6 \\times 201 = 0\\ ?$$</p><p>i) $(2^6,\\ 67)$ &emsp; ii) $(-2^6,\\ -67)$ &emsp; iii) $(-2^6,\\ 67)$ &emsp; iv) $(2^6,\\ -67)$</p>',
+        stemId: '<p>Manakah dari pasangan $(a, b)$ berikut yang memenuhi persamaan</p><p>$$a(3b + 100) + 101a - 2^6 \\times 3b - 2^6 \\times 201 = 0\\ ?$$</p><p>i) $(2^6,\\ 67)$ &emsp; ii) $(-2^6,\\ -67)$ &emsp; iii) $(-2^6,\\ 67)$ &emsp; iv) $(2^6,\\ -67)$</p>',
+        diagram: null,
+        options: { A: 'All of them', B: 'Only iv)', C: 'i), ii) and iv) only', D: 'Only i) and ii)' },
+        optionsId: { A: 'Semuanya', B: 'Hanya iv)', C: 'Hanya i), ii), dan iv)', D: 'Hanya i) dan ii)' },
+        answer: 'C'
+      },
+      {
+        num: 17,
+        topic: 'Number Theory',
+        difficulty: 'Hard',
+        points: 6,
+        stem: '<p>A &lsquo;Rectangle Representation&rsquo; of a positive integer $n$ is a way of making a rectangle with integer side lengths using exactly $n$ unit squares ($1 \\times 1$). Two representations are considered the same if one can be rotated to obtain the other. For example, the number $12$ has exactly three different Rectangle Representations: $1 \\times 12$, $2 \\times 6$ and $3 \\times 4$ (see the figure). What is the <strong>smallest</strong> positive integer that has exactly six different Rectangle Representations?</p>',
+        stemId: '<p>&lsquo;Representasi Persegi Panjang&rsquo; dari suatu bilangan bulat positif $n$ adalah cara membuat persegi panjang dengan panjang sisi bilangan bulat menggunakan tepat $n$ persegi satuan ($1 \\times 1$). Dua representasi dianggap sama jika yang satu dapat diputar untuk mendapatkan yang lain. Sebagai contoh, bilangan $12$ memiliki tepat tiga Representasi Persegi Panjang yang berbeda: $1 \\times 12$, $2 \\times 6$, dan $3 \\times 4$ (lihat gambar). Berapakah bilangan bulat positif <strong>terkecil</strong> yang memiliki tepat enam Representasi Persegi Panjang yang berbeda?</p>',
+        diagram: SVG_Q17_EXAMPLE,
+        options: { A: '$48$', B: '$60$', C: '$64$', D: '$72$' },
+        answer: 'B'
+      },
+      {
+        num: 18,
+        topic: 'Combinatorics & Logic',
+        difficulty: 'Hard',
+        points: 6,
+        stem: '<p>Alex ordered $8$ packages of snacks from a galaxy nearby. This galaxy, called &lsquo;The Galaxy of Surprise Deliveries&rsquo;, does things in a random way, so each package it sent has either $4$, $6$ or $9$ snacks. How many <strong>different total amounts</strong> of snacks could Alex have received?</p>',
+        stemId: '<p>Alex memesan $8$ bungkus camilan dari sebuah galaksi di dekatnya. Galaksi ini, yang disebut &lsquo;Galaksi Kiriman Kejutan&rsquo;, melakukan segala sesuatu secara acak, sehingga setiap bungkus yang dikirim berisi $4$, $6$, atau $9$ camilan. Berapa banyak <strong>jumlah total camilan yang berbeda</strong> yang mungkin diterima Alex?</p>',
+        diagram: null,
+        options: { A: '$30$', B: '$33$', C: '$35$', D: '$45$' },
+        answer: 'C'
+      },
+      {
+        num: 19,
+        topic: 'Number Theory',
+        difficulty: 'Hard',
+        points: 6,
+        stem: '<p>Alex writes the positive integers one after another, writing each integer $n$ exactly $n$ times in a row, and puts all the digits together without spaces:</p><p>$$1\\,22\\,333\\,4444\\,55555\\,\\ldots$$</p><p>(For example, the number $10$ is written ten times as $10101010101010101010$.) What is the $201$st digit of this sequence?</p>',
+        stemId: '<p>Alex menulis bilangan bulat positif satu per satu, dengan menulis setiap bilangan $n$ tepat sebanyak $n$ kali berturut-turut, lalu menyatukan semua digitnya tanpa spasi:</p><p>$$1\\,22\\,333\\,4444\\,55555\\,\\ldots$$</p><p>(Misalnya, bilangan $10$ ditulis sepuluh kali menjadi $10101010101010101010$.) Berapakah digit ke-$201$ dari deretan ini?</p>',
+        diagram: null,
+        options: { A: '$1$', B: '$2$', C: '$5$', D: '$6$' },
+        answer: 'D'
+      },
+      {
+        num: 20,
+        topic: 'Algebra',
+        difficulty: 'Hard',
+        points: 6,
+        stem: '<p>Alex has plenty of &lsquo;CoperniCoins&rsquo; and no marbles at the start. He can exchange them for &lsquo;Copernimarbles&rsquo; in two ways:</p><p>&bull; Use one coin to buy $2$ black and $1$ red Copernimarbles.<br>&bull; Use one coin and $1$ black Copernimarble to buy $3$ red Copernimarbles.</p><p>For which of the following pairs $(a, b)$ is it possible for Alex to end up with exactly $a$ black and $b$ red Copernimarbles?</p><p>i) $(700,\\ 1400)$ &emsp; ii) $(1001,\\ 7)$ &emsp; iii) $(2100,\\ 1400)$</p>',
+        stemId: '<p>Alex memiliki banyak &lsquo;CoperniKoin&rsquo; dan belum memiliki kelereng sama sekali. Ia dapat menukarkannya dengan &lsquo;Copernikelereng&rsquo; dengan dua cara:</p><p>&bull; Menggunakan satu koin untuk membeli $2$ Copernikelereng hitam dan $1$ merah.<br>&bull; Menggunakan satu koin dan $1$ Copernikelereng hitam untuk membeli $3$ Copernikelereng merah.</p><p>Untuk pasangan $(a, b)$ manakah berikut ini Alex mungkin berakhir dengan tepat $a$ Copernikelereng hitam dan $b$ merah?</p><p>i) $(700,\\ 1400)$ &emsp; ii) $(1001,\\ 7)$ &emsp; iii) $(2100,\\ 1400)$</p>',
+        diagram: null,
+        options: { A: 'i) and iii)', B: 'Only i)', C: 'Only iii)', D: 'All three' },
+        optionsId: { A: 'i) dan iii)', B: 'Hanya i)', C: 'Hanya iii)', D: 'Ketiganya' },
+        answer: 'A'
+      }
+    ];
+
+    const OPTION_KEYS = ['A', 'B', 'C', 'D'];
+    const TOPIC_ORDER = [
+      'Algebra',
+      'Geometry',
+      'Combinatorics & Logic',
+      'Number Theory'
+    ];
+
+    // -------------------------------------------------------------------------
+    // QUESTION LANGUAGE SWITCH (EN | ID)
+    // -------------------------------------------------------------------------
+    const LANG_STORAGE_KEY = 'copernicus26_cbt_lang';
+    let questionLang = 'en';
+    try {
+      const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+      if (savedLang === 'id' || savedLang === 'en') questionLang = savedLang;
+    } catch (e) {}
+
+    function getQuestionStem(q) {
+      return questionLang === 'id' && q.stemId ? q.stemId : q.stem;
+    }
+
+    function getQuestionOptions(q) {
+      return questionLang === 'id' && q.optionsId ? q.optionsId : q.options;
+    }
+
+    function syncLangButtons() {
+      document.querySelectorAll('.lang-toggle-btn').forEach(btn => {
+        const active = btn.dataset.langBtn === questionLang;
+        btn.classList.toggle('bg-[#0f766e]', active);
+        btn.classList.toggle('dark:bg-[#2dd4bf]', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('dark:text-[#141311]', active);
+        btn.classList.toggle('text-[#57534e]', !active);
+        btn.classList.toggle('dark:text-[#a8a29e]', !active);
+        btn.classList.toggle('hover:bg-[#f1ece3]', !active);
+        btn.classList.toggle('dark:hover:bg-[#36332e]', !active);
+      });
+    }
+
+    function setQuestionLang(lang) {
+      if (lang !== 'en' && lang !== 'id') return;
+      questionLang = lang;
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
+      syncLangButtons();
+
+      const examVisible = !document.getElementById('exam-screen').classList.contains('hidden');
+      const resultVisible = !document.getElementById('result-screen').classList.contains('hidden');
+      if (examVisible) {
+        goToQuestion(examState.currentIdx);
+      } else if (resultVisible) {
+        renderReviewList();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // ACCESSIBILITY FONT SCALE CONTROLS (A- / A+)
+    // -------------------------------------------------------------------------
+    const FONT_SCALES = [0.9, 1.0, 1.12, 1.25];
+    let fontScaleIdx = 1;
+
+    function changeQuestionFontScale(delta) {
+      const nextIdx = fontScaleIdx + delta;
+      if (nextIdx < 0 || nextIdx >= FONT_SCALES.length) return;
+      fontScaleIdx = nextIdx;
+      const scaleVal = FONT_SCALES[fontScaleIdx];
+      document.documentElement.style.setProperty('--q-font-scale', scaleVal);
+      document.getElementById('font-scale-label').textContent = `${Math.round(scaleVal * 100)}%`;
+      document.getElementById('btn-font-dec').disabled = fontScaleIdx === 0;
+      document.getElementById('btn-font-inc').disabled = fontScaleIdx === FONT_SCALES.length - 1;
+    }
+
+    // -------------------------------------------------------------------------
+    // LIGHTBOX ZOOM & FULLSCREEN FUNCTIONS
+    // -------------------------------------------------------------------------
+    let lightboxZoomed = false;
+
+    function wrapZoomableDiagram(diagramHtml, qIdx) {
+      if (!diagramHtml) return '';
+      return `
+        <div role="button" tabindex="0"
+          onclick="openDiagramLightbox(${qIdx})"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDiagramLightbox(${qIdx});}"
+          title="Klik untuk memperbesar gambar"
+          class="diagram-zoomable group">
+          ${diagramHtml}
+          <span class="diagram-zoom-badge">
+            <span>🔍 Klik untuk perbesar</span>
+          </span>
+        </div>
+      `;
+    }
+
+    function openDiagramLightbox(qIdx) {
+      const q = QUESTIONS[qIdx];
+      if (!q || !q.diagram) return;
+
+      lightboxZoomed = false;
+      const stage = document.getElementById('lightbox-content-stage');
+      stage.classList.remove('zoomed-15x');
+      stage.innerHTML = q.diagram;
+      renderKaTeX(stage);
+
+      document.getElementById('lightbox-title').textContent = `Diagram — Question No. ${q.num} (${q.topic})`;
+      document.getElementById('btn-toggle-zoom-scale').textContent = '🔍 Perbesar 1.5×';
+
+      const overlay = document.getElementById('image-lightbox');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function toggleLightboxZoomScale() {
+      const stage = document.getElementById('lightbox-content-stage');
+      const btn = document.getElementById('btn-toggle-zoom-scale');
+      lightboxZoomed = !lightboxZoomed;
+      if (lightboxZoomed) {
+        stage.classList.add('zoomed-15x');
+        btn.textContent = '🔎 Ukuran Normal';
+      } else {
+        stage.classList.remove('zoomed-15x');
+        btn.textContent = '🔍 Perbesar 1.5×';
+      }
+    }
+
+    function toggleNativeFullscreen() {
+      const dialog = document.getElementById('lightbox-dialog');
+      if (!document.fullscreenElement) {
+        if (dialog.requestFullscreen) {
+          dialog.requestFullscreen().catch(() => {
+            showToast('Mode layar penuh tidak diizinkan browser.', 'info');
+          });
+        }
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function closeDiagramLightbox(event) {
+      if (event && event.target && event.target.id !== 'image-lightbox') return;
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+      const overlay = document.getElementById('image-lightbox');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      document.getElementById('lightbox-content-stage').innerHTML = '';
+    }
+
+    // -------------------------------------------------------------------------
+    // RUNTIME EXAM STATE & KATEX HELPER
+    // -------------------------------------------------------------------------
+    const STORAGE_KEY = 'copernicus26_cbt_cat3_tryout2_v1';
+    const EXAM_DURATION_SEC = 75 * 60;
+    const WRONG_PENALTY = 1;
+    const MAX_SCORE = QUESTIONS.reduce((acc, q) => acc + q.points, 0); // 100
+
+    let examState = {
+      studentName: '',
+      studentClass: '',
+      currentIdx: 0,
+      answers: {}, // { index: 'A' | 'B' | 'C' | 'D' }
+      flags: {},   // { index: true }
+      endTime: null,
+      remainingSeconds: EXAM_DURATION_SEC,
+      isPaused: false,
+      startTime: null,
+      timerHandle: null,
+      finished: false
+    };
+
+    function saveProgress() {
+      if (!examState.startTime || examState.finished) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          studentName: examState.studentName,
+          studentClass: examState.studentClass,
+          currentIdx: examState.currentIdx,
+          answers: examState.answers,
+          flags: examState.flags,
+          endTime: examState.endTime,
+          remainingSeconds: examState.remainingSeconds,
+          isPaused: examState.isPaused
+        }));
+      } catch (e) {}
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function clearProgress() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+
+    function resumeExam(saved) {
+      examState = {
+        studentName: saved.studentName,
+        studentClass: saved.studentClass,
+        currentIdx: saved.currentIdx || 0,
+        answers: saved.answers || {},
+        flags: saved.flags || {},
+        endTime: saved.endTime,
+        remainingSeconds: saved.remainingSeconds,
+        isPaused: false,
+        startTime: Date.now(),
+        timerHandle: null,
+        finished: false
+      };
+
+      document.getElementById('landing-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('exam-screen').classList.remove('hidden');
+      document.getElementById('header-participant-info').textContent =
+        `Peserta: ${examState.studentName} (${examState.studentClass})`;
+
+      if (!saved.isPaused) {
+        examState.remainingSeconds = Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000));
+      } else {
+        examState.remainingSeconds = saved.remainingSeconds;
+        examState.isPaused = true;
+        const overlay = document.getElementById('pause-overlay');
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      startCountdown();
+      goToQuestion(Math.min(examState.currentIdx, QUESTIONS.length - 1));
+    }
+
+    window.addEventListener('beforeunload', (e) => {
+      if (examState.startTime && !examState.finished) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncThemeButtons();
+      syncLangButtons();
+      const saved = loadProgress();
+      if (!saved || !saved.studentName) return;
+      const answered = Object.keys(saved.answers || {}).length;
+      openModal(
+        'Lanjutkan Tryout Sebelumnya?',
+        `<p>Ditemukan sesi tryout yang belum selesai atas nama <strong class="text-[#1c1917] dark:text-[#f5f3ef]">${saved.studentName}</strong> (${answered} dari ${QUESTIONS.length} soal sudah dijawab). Waktu ujian tetap berjalan selama halaman tertutup, kecuali saat sedang dijeda.</p>`,
+        [
+          {
+            label: 'Mulai Baru',
+            className: 'px-4 py-2 rounded-xl bg-[#f7f4ef] dark:bg-[#292723] hover:bg-[#f1ece3] dark:hover:bg-[#36332e] border border-[#d6cfc2] dark:border-[#46423a] text-[#1c1917] dark:text-[#f5f3ef] text-xs font-bold cursor-pointer',
+            onClick: () => { clearProgress(); closeModal(); }
+          },
+          {
+            label: 'Lanjutkan',
+            className: 'px-4 py-2 rounded-xl bg-[#0f766e] hover:bg-[#115e59] dark:bg-[#2dd4bf] dark:hover:bg-[#0d9488] text-white dark:text-[#141311] text-xs font-bold cursor-pointer',
+            onClick: () => { closeModal(); resumeExam(saved); }
+          }
+        ]
+      );
+    });
+
+    function renderKaTeX(targetEl) {
+      if (!targetEl) return;
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(targetEl, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (err) {
+          console.warn('KaTeX warning:', err);
+        }
+      } else {
+        setTimeout(() => renderKaTeX(targetEl), 120);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // EXAM FLOW: START, NAVIGATION, PAUSE, FINISH
+    // -------------------------------------------------------------------------
+    function handleStartExam(event) {
+      event.preventDefault();
+      const nameVal = document.getElementById('input-student-name').value.trim();
+      const classVal = document.getElementById('input-student-class').value.trim() || 'Grade 7–8';
+      if (!nameVal) return;
+
+      examState = {
+        studentName: nameVal,
+        studentClass: classVal,
+        currentIdx: 0,
+        answers: {},
+        flags: {},
+        endTime: Date.now() + EXAM_DURATION_SEC * 1000,
+        remainingSeconds: EXAM_DURATION_SEC,
+        isPaused: false,
+        startTime: Date.now(),
+        timerHandle: null,
+        finished: false
+      };
+
+      document.getElementById('landing-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('exam-screen').classList.remove('hidden');
+
+      document.getElementById('header-participant-info').textContent = `Peserta: ${examState.studentName} (${examState.studentClass})`;
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      startCountdown();
+      goToQuestion(0);
+    }
+
+    function startCountdown() {
+      clearInterval(examState.timerHandle);
+      updateTimerUI();
+      examState.timerHandle = setInterval(() => {
+        if (examState.isPaused || examState.finished) return;
+        examState.remainingSeconds = Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000));
+        updateTimerUI();
+
+        if (examState.remainingSeconds <= 0) {
+          clearInterval(examState.timerHandle);
+          showToast('Waktu 75 menit telah habis! Jawaban dikumpulkan otomatis.', 'info');
+          finishAndGradeExam();
+        }
+      }, 250);
+    }
+
+    function updateTimerUI() {
+      const sec = Math.max(0, examState.remainingSeconds);
+      const mins = Math.floor(sec / 60);
+      const remSec = sec % 60;
+      const formatted = `${String(mins).padStart(2, '0')} : ${String(remSec).padStart(2, '0')}`;
+
+      const pill = document.getElementById('timer-pill');
+      pill.textContent = formatted;
+      document.getElementById('pause-remaining-text').textContent = formatted;
+
+      pill.className = 'px-3.5 py-1.5 rounded-xl border font-mono font-bold text-sm sm:text-base tracking-wider transition-colors';
+
+      if (sec <= 300) {
+        pill.classList.add('bg-[#be123c]', 'text-white', 'border-rose-300', 'animate-pulse');
+      } else if (sec <= 600) {
+        pill.classList.add('bg-[#fef3c7]', 'dark:bg-[#78350f]', 'text-[#92400e]', 'dark:text-[#fde68a]', 'border-[#f59e0b]');
+      } else {
+        pill.classList.add('bg-stone-800', 'text-[#fffdf9]', 'border-stone-700');
+      }
+    }
+
+    function togglePauseExam() {
+      if (examState.finished) return;
+      const overlay = document.getElementById('pause-overlay');
+      if (!examState.isPaused) {
+        examState.remainingSeconds = Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000));
+        examState.isPaused = true;
+        updateTimerUI();
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      } else {
+        examState.endTime = Date.now() + examState.remainingSeconds * 1000;
+        examState.isPaused = false;
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }
+      saveProgress();
+    }
+
+    function getTierBadgeClass(diff) {
+      if (diff === 'Easy') return 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-[#047857] dark:text-[#34d399]';
+      if (diff === 'Medium') return 'bg-amber-50 dark:bg-amber-950/40 border-amber-300/70 dark:border-amber-700/60 text-amber-800 dark:text-amber-300';
+      return 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/60 text-[#be123c] dark:text-[#fb7185]';
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      examState.currentIdx = idx;
+      const q = QUESTIONS[idx];
+
+      document.getElementById('q-current-number').textContent = String(q.num).padStart(2, '0');
+      document.getElementById('q-topic-label').textContent = q.topic;
+
+      const tierBadge = document.getElementById('q-tier-badge');
+      tierBadge.textContent = `${q.difficulty} • +${q.points} / −${WRONG_PENALTY}`;
+      tierBadge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border ${getTierBadgeClass(q.difficulty)}`;
+
+      const stemEl = document.getElementById('q-stem-container');
+      stemEl.innerHTML = getQuestionStem(q);
+      renderKaTeX(stemEl);
+
+      const diagEl = document.getElementById('q-diagram-container');
+      if (q.diagram) {
+        diagEl.innerHTML = wrapZoomableDiagram(q.diagram, idx);
+        diagEl.classList.remove('hidden');
+        renderKaTeX(diagEl);
+      } else {
+        diagEl.innerHTML = '';
+        diagEl.classList.add('hidden');
+      }
+
+      const optsEl = document.getElementById('q-options-container');
+      optsEl.innerHTML = '';
+      const chosen = examState.answers[idx];
+
+      document.getElementById('btn-clear-answer').classList.toggle('hidden', !chosen);
+
+      const optsData = getQuestionOptions(q);
+      OPTION_KEYS.forEach((letter) => {
+        const isSelected = chosen === letter;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => toggleOption(letter);
+        btn.className = isSelected
+          ? 'w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-[#0f766e] dark:border-[#2dd4bf] bg-[#f0fdfa] dark:bg-[#2dd4bf]/15 transition cursor-pointer flex items-center gap-3.5 shadow-2xs'
+          : 'w-full text-left p-3.5 sm:p-4 rounded-xl border border-[#d6cfc2] dark:border-[#46423a] bg-[#fffdf9] dark:bg-[#1f1e1b] hover:border-[#0f766e]/60 dark:hover:border-[#2dd4bf]/60 hover:bg-[#f7f4ef] dark:hover:bg-[#292723] transition cursor-pointer flex items-center gap-3.5';
+
+        const badgeClass = isSelected
+          ? 'w-8 h-8 rounded-lg bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] font-mono font-bold text-sm flex items-center justify-center shrink-0'
+          : 'w-8 h-8 rounded-lg bg-[#f1ece3] dark:bg-[#292723] text-[#1c1917] dark:text-[#f5f3ef] border border-[#d6cfc2] dark:border-[#46423a] font-mono font-bold text-sm flex items-center justify-center shrink-0';
+
+        btn.innerHTML = `
+          <span class="${badgeClass}">${letter}</span>
+          <span class="math-content option-text scalable-option font-medium flex-1">${optsData[letter]}</span>
+        `;
+        optsEl.appendChild(btn);
+      });
+      renderKaTeX(optsEl);
+
+      const isFirst = idx === 0;
+      const isLast = idx === QUESTIONS.length - 1;
+      document.getElementById('btn-prev-q').disabled = isFirst;
+      document.getElementById('btn-next-q').disabled = isLast;
+      document.getElementById('mob-btn-prev').disabled = isFirst;
+      document.getElementById('mob-btn-next').disabled = isLast;
+
+      const isFlagged = !!examState.flags[idx];
+      const flagBtn = document.getElementById('btn-flag-q');
+      const mobFlagBtn = document.getElementById('mob-btn-flag');
+      if (isFlagged) {
+        flagBtn.className = 'px-4 py-2.5 rounded-xl border border-[#f59e0b] bg-[#fef3c7] dark:bg-[#78350f]/50 text-[#92400e] dark:text-[#fde68a] font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer';
+        mobFlagBtn.className = 'py-2.5 px-2 rounded-xl border border-[#f59e0b] bg-[#fef3c7] dark:bg-[#78350f]/50 text-[#92400e] dark:text-[#fde68a] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer';
+      } else {
+        flagBtn.className = 'px-4 py-2.5 rounded-xl border border-[#d6cfc2] dark:border-[#46423a] bg-[#fffdf9] dark:bg-[#1f1e1b] hover:bg-[#fef3c7]/50 dark:hover:bg-[#78350f]/15 text-[#1c1917] dark:text-[#f5f3ef] font-semibold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer';
+        mobFlagBtn.className = 'py-2.5 px-2 rounded-xl border border-[#e5dfd3] dark:border-[#36332e] bg-[#fffdf9] dark:bg-[#1f1e1b] text-[#1c1917] dark:text-[#f5f3ef] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer';
+      }
+
+      renderNavigationGrid();
+      saveProgress();
+    }
+
+    function navigateTo(idx) {
+      goToQuestion(idx);
+      const qCard = document.getElementById('q-current-number')?.closest('section');
+      const header = document.querySelector('#exam-screen header');
+      if (qCard) {
+        const headerHeight = header ? header.offsetHeight : 0;
+        const targetY = qCard.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+      }
+    }
+
+    function toggleOption(letter) {
+      const idx = examState.currentIdx;
+      if (examState.answers[idx] === letter) {
+        delete examState.answers[idx];
+      } else {
+        examState.answers[idx] = letter;
+      }
+      goToQuestion(idx);
+    }
+
+    function clearCurrentAnswer() {
+      delete examState.answers[examState.currentIdx];
+      goToQuestion(examState.currentIdx);
+    }
+
+    function toggleFlagCurrent() {
+      const idx = examState.currentIdx;
+      if (examState.flags[idx]) {
+        delete examState.flags[idx];
+      } else {
+        examState.flags[idx] = true;
+      }
+      goToQuestion(idx);
+    }
+
+    function renderNavigationGrid() {
+      const grid = document.getElementById('nav-grid-container');
+      grid.innerHTML = '';
+
+      const answeredCount = Object.keys(examState.answers).length;
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+
+      document.getElementById('nav-progress-badge').textContent = `${answeredCount} / ${QUESTIONS.length} Dijawab`;
+      document.getElementById('mob-progress-text').textContent = `${answeredCount}/${QUESTIONS.length}`;
+      document.getElementById('exam-progress-bar').style.width = `${pct}%`;
+
+      let activeBtn = null;
+
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.num;
+        btn.onclick = () => navigateTo(idx);
+
+        const isCurrent = idx === examState.currentIdx;
+        const isFlagged = !!examState.flags[idx];
+        const isAnswered = !!examState.answers[idx];
+
+        let style = 'bg-[#fffdf9] dark:bg-[#292723] text-[#1c1917] dark:text-[#f5f3ef] border-[#d6cfc2] dark:border-[#46423a] hover:bg-[#f1ece3] dark:hover:bg-[#36332e]';
+        if (isFlagged) {
+          style = 'bg-[#fef3c7] dark:bg-[#78350f]/60 text-[#92400e] dark:text-[#fde68a] border-[#f59e0b] font-bold';
+        } else if (isAnswered) {
+          style = 'bg-[#0f766e] dark:bg-[#2dd4bf] text-white dark:text-[#141311] border-[#115e59] dark:border-[#0d9488] font-bold';
+        }
+
+        const activeRing = isCurrent ? 'ring-2 ring-offset-1 ring-[#1c1917] dark:ring-[#f5f3ef] dark:ring-offset-[#1f1e1b]' : '';
+        btn.className = `relative shrink-0 w-9 h-9 sm:w-auto sm:h-9 rounded-full border font-mono text-xs font-semibold transition cursor-pointer flex items-center justify-center ${style} ${activeRing}`;
+        if (isFlagged && isAnswered) {
+          btn.insertAdjacentHTML('beforeend',
+            '<span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#0f766e] dark:bg-[#2dd4bf] border-2 border-[#fffdf9] dark:border-[#1f1e1b]"></span>');
+        }
+        if (isCurrent) activeBtn = btn;
+        grid.appendChild(btn);
+      });
+
+      if (window.innerWidth < 1024 && activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    function confirmFinishExam() {
+      const answered = Object.keys(examState.answers).length;
+      const blank = QUESTIONS.length - answered;
+      const flagged = Object.keys(examState.flags).length;
+
+      openModal(
+        'Kumpulkan Jawaban Tryout?',
+        `
+          <p>Apakah kamu sudah yakin ingin mengakhiri sesi tryout dan melihat skor akhir, rincian topik, beserta kunci jawabannya?</p>
+          <div class="bg-[#f7f4ef] dark:bg-[#292723] border border-[#e5dfd3] dark:border-[#36332e] rounded-xl p-3.5 space-y-1.5 text-xs font-semibold">
+            <div class="flex justify-between"><span>Soal Dijawab:</span> <span class="font-mono text-[#0f766e] dark:text-[#2dd4bf] font-bold">${answered} / ${QUESTIONS.length} soal</span></div>
+            <div class="flex justify-between"><span>Soal Kosong (0 poin):</span> <span class="font-mono text-[#57534e] dark:text-[#a8a29e] font-bold">${blank} soal</span></div>
+            <div class="flex justify-between"><span>Ditandai Ragu-ragu:</span> <span class="font-mono text-[#92400e] dark:text-[#fde68a] font-bold">${flagged} soal</span></div>
+          </div>
+        `,
+        [
+          {
+            label: 'Periksa Kembali',
+            className: 'px-4 py-2 rounded-xl bg-[#f7f4ef] dark:bg-[#292723] hover:bg-[#f1ece3] dark:hover:bg-[#36332e] border border-[#d6cfc2] dark:border-[#46423a] text-[#1c1917] dark:text-[#f5f3ef] text-xs font-bold cursor-pointer',
+            onClick: closeModal
+          },
+          {
+            label: 'Ya, Selesai & Lihat Nilai',
+            className: 'px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white text-xs font-bold cursor-pointer',
+            onClick: () => {
+              closeModal();
+              finishAndGradeExam();
+            }
+          }
+        ]
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // GRADING, TIER ANALYTICS, TOPIC ANALYTICS & ANSWER KEY REVIEW
+    // -------------------------------------------------------------------------
+    function finishAndGradeExam() {
+      if (examState.finished) return;
+      examState.finished = true;
+      clearInterval(examState.timerHandle);
+      closeModal();
+      closeDiagramLightbox();
+      clearProgress();
+
+      const elapsedSec = Math.max(1, EXAM_DURATION_SEC - Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000)));
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = elapsedSec % 60;
+
+      let correct = 0;
+      let wrong = 0;
+      let blank = 0;
+      let totalPoints = 0;
+
+      const tiers = {
+        Easy: { total: 0, correct: 0, score: 0 },
+        Medium: { total: 0, correct: 0, score: 0 },
+        Hard: { total: 0, correct: 0, score: 0 }
+      };
+
+      const topicStats = {};
+      TOPIC_ORDER.forEach(t => {
+        topicStats[t] = { topic: t, total: 0, correct: 0, wrong: 0, blank: 0 };
+      });
+
+      QUESTIONS.forEach((q, idx) => {
+        const picked = examState.answers[idx];
+        const st = topicStats[q.topic] || (topicStats[q.topic] = { topic: q.topic, total: 0, correct: 0, wrong: 0, blank: 0 });
+        const tr = tiers[q.difficulty];
+        st.total++;
+        tr.total++;
+
+        if (!picked) {
+          blank++;
+          st.blank++;
+        } else if (picked === q.answer) {
+          correct++;
+          st.correct++;
+          tr.correct++;
+          tr.score += q.points;
+          totalPoints += q.points;
+        } else {
+          wrong++;
+          st.wrong++;
+          tr.score -= WRONG_PENALTY;
+          totalPoints -= WRONG_PENALTY;
+        }
+      });
+
+      const percentage = Math.round((totalPoints / MAX_SCORE) * 100);
+
+      document.getElementById('exam-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      document.getElementById('res-participant-label').textContent = `${examState.studentName} • ${examState.studentClass}`;
+      document.getElementById('res-duration-label').textContent = `Waktu pengerjaan: ${mins} menit ${secs} detik`;
+      document.getElementById('res-total-points').textContent = totalPoints;
+      document.getElementById('res-percentage-label').textContent = `Maksimal ${MAX_SCORE} Poin (${percentage}%)`;
+
+      document.getElementById('res-count-correct').textContent = correct;
+      document.getElementById('res-count-wrong').textContent = wrong;
+      document.getElementById('res-count-blank').textContent = blank;
+
+      document.getElementById('res-tier-easy').innerHTML = `
+        <span class="font-bold text-[#047857] dark:text-[#34d399]">Easy (1–5)</span>
+        <span class="font-bold text-[#1c1917] dark:text-[#f5f3ef]">${tiers.Easy.correct}/${tiers.Easy.total} Benar • ${tiers.Easy.score} pt</span>
+      `;
+      document.getElementById('res-tier-medium').innerHTML = `
+        <span class="font-bold text-amber-800 dark:text-amber-300">Medium (6–15)</span>
+        <span class="font-bold text-[#1c1917] dark:text-[#f5f3ef]">${tiers.Medium.correct}/${tiers.Medium.total} Benar • ${tiers.Medium.score} pt</span>
+      `;
+      document.getElementById('res-tier-hard').innerHTML = `
+        <span class="font-bold text-[#be123c] dark:text-[#fb7185]">Hard (16–20)</span>
+        <span class="font-bold text-[#1c1917] dark:text-[#f5f3ef]">${tiers.Hard.correct}/${tiers.Hard.total} Benar • ${tiers.Hard.score} pt</span>
+      `;
+
+      const topicList = TOPIC_ORDER.map(t => {
+        const item = topicStats[t];
+        const acc = item.total > 0 ? Math.round((item.correct / item.total) * 100) : 0;
+        return { ...item, accuracy: acc };
+      });
+
+      renderTopicAnalytics(topicList);
+      renderReviewList();
+    }
+
+    function renderTopicAnalytics(topicList) {
+      const barsContainer = document.getElementById('topic-bars-container');
+      const badgesContainer = document.getElementById('topic-highlights-badges');
+      barsContainer.innerHTML = '';
+      badgesContainer.innerHTML = '';
+
+      const sorted = [...topicList].sort((a, b) => b.accuracy - a.accuracy);
+      const strongest = sorted[0];
+      const weakest = sorted[sorted.length - 1];
+
+      if (strongest && strongest.accuracy > 0) {
+        badgesContainer.insertAdjacentHTML('beforeend', `
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-[#047857] dark:text-[#34d399] text-[11px] font-bold">
+            Terkuat: ${strongest.topic} (${strongest.accuracy}%)
+          </span>
+        `);
+      }
+      if (weakest && weakest.accuracy < 100 && (!strongest || weakest.topic !== strongest.topic)) {
+        badgesContainer.insertAdjacentHTML('beforeend', `
+          <span class="px-2.5 py-1 rounded-full bg-[#fef3c7] dark:bg-[#78350f]/50 border border-[#f59e0b]/40 text-[#92400e] dark:text-[#fde68a] text-[11px] font-bold">
+            Perlu Latihan: ${weakest.topic} (${weakest.accuracy}%)
+          </span>
+        `);
+      }
+
+      topicList.forEach(item => {
+        let barColor = 'bg-[#0f766e] dark:bg-[#2dd4bf]';
+        if (item.accuracy >= 80) barColor = 'bg-[#047857] dark:bg-[#34d399]';
+        else if (item.accuracy < 40) barColor = 'bg-[#be123c] dark:bg-[#fb7185]';
+
+        const row = document.createElement('div');
+        row.className = 'space-y-1.5';
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs sm:text-sm">
+            <span class="font-bold text-[#1c1917] dark:text-[#f5f3ef]">${item.topic}</span>
+            <span class="font-mono font-bold text-[#57534e] dark:text-[#a8a29e]">
+              <strong class="text-[#1c1917] dark:text-[#f5f3ef]">${item.correct}</strong> / ${item.total} Benar (${item.accuracy}%)
+            </span>
+          </div>
+          <div class="topic-bar-track w-full h-2.5 rounded-full bg-[#f1ece3] dark:bg-[#292723] overflow-hidden border border-[#e5dfd3] dark:border-[#36332e]">
+            <div class="topic-bar-fill h-full ${barColor} rounded-full transition-all duration-500" style="width: ${item.accuracy}%;"></div>
+          </div>
+        `;
+        barsContainer.appendChild(row);
+      });
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById('review-cards-container');
+      container.innerHTML = '';
+
+      QUESTIONS.forEach((q, idx) => {
+        const picked = examState.answers[idx];
+        const isCorrect = picked === q.answer;
+        const isBlank = !picked;
+
+        let statusBadge = '';
+        let cardBorder = '';
+        if (isBlank) {
+          statusBadge = '<span class="px-2.5 py-1 rounded-lg bg-[#f1ece3] dark:bg-[#292723] text-[#57534e] dark:text-[#a8a29e] text-xs font-bold">Kosong (0)</span>';
+          cardBorder = 'border-[#e5dfd3] dark:border-[#36332e]';
+        } else if (isCorrect) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-[#047857] dark:text-[#34d399] text-xs font-bold">✓ Benar (+${q.points})</span>`;
+          cardBorder = 'border-emerald-300 dark:border-emerald-800/70';
+        } else {
+          statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-[#be123c] dark:text-[#fb7185] text-xs font-bold">✕ Salah (−${WRONG_PENALTY})</span>`;
+          cardBorder = 'border-rose-300 dark:border-rose-800/70';
+        }
+
+        const optsData = getQuestionOptions(q);
+        const optionsHtml = OPTION_KEYS.map(letter => {
+          const isKey = letter === q.answer;
+          const isPickedWrong = letter === picked && !isKey;
+
+          let optClass = 'bg-[#f7f4ef]/60 dark:bg-[#292723]/60 border-[#e5dfd3] dark:border-[#36332e]';
+          let tag = '';
+          if (isKey) {
+            optClass = 'review-option-key bg-emerald-50/85 dark:bg-emerald-950/40 border-emerald-400 dark:border-emerald-700 font-semibold';
+            tag = letter === picked
+              ? '<span class="ml-auto text-[11px] font-bold text-[#047857] dark:text-[#34d399] shrink-0">✓ Jawabanmu</span>'
+              : '<span class="ml-auto text-[11px] font-bold text-[#047857] dark:text-[#34d399] shrink-0">✓ Kunci</span>';
+          } else if (isPickedWrong) {
+            optClass = 'review-option-wrong bg-rose-50/85 dark:bg-rose-950/40 border-rose-400 dark:border-rose-700 font-semibold';
+            tag = '<span class="ml-auto text-[11px] font-bold text-[#be123c] dark:text-[#fb7185] shrink-0">✕ Jawabanmu</span>';
+          }
+
+          return `
+            <div class="px-3.5 py-2.5 rounded-xl border ${optClass} flex items-center gap-2.5 text-xs sm:text-sm option-text">
+              <span class="font-mono font-bold shrink-0">${letter}.</span>
+              <span class="math-content flex-1">${optsData[letter]}</span>
+              ${tag}
+            </div>
+          `;
+        }).join('');
+
+        const card = document.createElement('article');
+        card.className = `print-avoid-break bg-[#fffdf9] dark:bg-[#1f1e1b] rounded-2xl border ${cardBorder} p-5 sm:p-6 space-y-4`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e5dfd3] dark:border-[#36332e] pb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono font-bold text-sm text-[#1c1917] dark:text-[#f5f3ef]">Soal No. ${q.num}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#f0fdfa] dark:bg-[#2dd4bf]/12 border border-[#99f6e4] dark:border-[#2dd4bf]/30 text-[#0f766e] dark:text-[#2dd4bf] text-[11px] font-bold">${q.topic}</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold border ${getTierBadgeClass(q.difficulty)}">${q.difficulty} (+${q.points})</span>
+            </div>
+            ${statusBadge}
+          </div>
+
+          <div class="math-content review-stem text-sm sm:text-base">${getQuestionStem(q)}</div>
+
+          ${q.diagram ? `<div class="py-1 flex justify-center">${wrapZoomableDiagram(q.diagram, idx)}</div>` : ''}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+        `;
+
+        container.appendChild(card);
+        renderKaTeX(card);
+      });
+    }
+
+    function downloadResultPDF() {
+      const originalTitle = document.title;
+      const cleanStudentName = (examState.studentName || 'Peserta')
+        .trim()
+        .replace(/[^a-zA-Z0-9_-]+/g, '_')
+        .replace(/^_+|_+$/g, '') || 'Peserta';
+
+      document.title = `Hasil_Tryout2_Copernicus_Cat3_${cleanStudentName}`;
+      showToast("Pilih 'Simpan sebagai PDF' (Save as PDF) pada jendela cetak untuk mengunduh file PDF.", 'info');
+
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          document.title = originalTitle;
+        }, 500);
+      }, 150);
+    }
+
+    function executeResetAndRetake() {
+      clearProgress();
+      clearInterval(examState.timerHandle);
+      closeDiagramLightbox();
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('exam-screen').classList.add('hidden');
+      document.getElementById('landing-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetAndRetake() {
+      openModal(
+        'Ulangi Tryout?',
+        `<p>Skor dan tinjauan jawaban saat ini akan dihapus. Pastikan kamu sudah mengunduh <strong class="text-[#1c1917] dark:text-[#f5f3ef]">Hasil PDF</strong> jika masih diperlukan. Yakin ingin mengulang dari awal?</p>`,
+        [
+          {
+            label: 'Batal',
+            className: 'px-4 py-2 rounded-xl bg-[#f7f4ef] dark:bg-[#292723] hover:bg-[#f1ece3] dark:hover:bg-[#36332e] border border-[#d6cfc2] dark:border-[#46423a] text-[#1c1917] dark:text-[#f5f3ef] text-xs font-bold cursor-pointer',
+            onClick: closeModal
+          },
+          {
+            label: 'Ya, Ulangi Tryout',
+            className: 'px-4 py-2 rounded-xl bg-[#be123c] hover:bg-[#9f1239] text-white text-xs font-bold cursor-pointer',
+            onClick: () => {
+              closeModal();
+              executeResetAndRetake();
+            }
+          }
+        ]
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // KEYBOARD SHORTCUTS
+    // -------------------------------------------------------------------------
+    document.addEventListener('keydown', (e) => {
+      const lightboxOpen = !document.getElementById('image-lightbox').classList.contains('hidden');
+      if (lightboxOpen) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeDiagramLightbox();
+        }
+        return;
+      }
+
+      const examVisible = !document.getElementById('exam-screen').classList.contains('hidden');
+      const modalOpen = !document.getElementById('modal-overlay').classList.contains('hidden');
+      if (!examVisible || modalOpen || examState.isPaused || examState.finished) return;
+      if (e.target && e.target.tagName === 'INPUT') return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const k = e.key.toLowerCase();
+      const map = { a: 'A', b: 'B', c: 'C', d: 'D', '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
+      if (map[k]) { toggleOption(map[k]); }
+      else if (e.key === 'ArrowRight') { navigateTo(examState.currentIdx + 1); }
+      else if (e.key === 'ArrowLeft') { navigateTo(examState.currentIdx - 1); }
+      else if (k === 'f') { toggleFlagCurrent(); }
+    });
+
+    // -------------------------------------------------------------------------
+    // TOAST & MODAL UTILITIES
+    // -------------------------------------------------------------------------
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'success' ? 'bg-[#047857]' : type === 'error' ? 'bg-[#be123c]' : 'bg-[#1c1917]';
+      el.className = `${bg} text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold pointer-events-auto fade-in`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 3600);
+    }
+
+    function openModal(title, bodyHtml, buttons) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      const actionsEl = document.getElementById('modal-actions');
+      actionsEl.innerHTML = '';
+      buttons.forEach(b => {
+        const btn = document.createElement('button');
+        btn.textContent = b.label;
+        btn.className = b.className;
+        btn.onclick = b.onClick;
+        actionsEl.appendChild(btn);
+      });
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>
