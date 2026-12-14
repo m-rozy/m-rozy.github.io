@@ -1,10 +1,10 @@
 hugoblox:
   schema: "2.0"
   identity:
-    name: M. Fahrurrozy
+    name: Mohammad Fahrurrozy
     type: person
     tagline: Math Tutor | Master's in Mathematics
-    description: deskripsi
+    description: Math tutor and olympiad coach with a master’s degree in mathematics. Research on dynamical systems and image encryption.
   theme:
     mode: system
     pack: default
