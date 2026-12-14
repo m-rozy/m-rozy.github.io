@@ -1,0 +1,24 @@
+<script>
+// Highlight the navbar link of the homepage section currently in view (default: Bio).
+(function () {
+  if (location.pathname.replace(/\/$/, '') !== '') return;
+  var links = [].slice.call(document.querySelectorAll('header a[data-te-nav-link-ref], nav a[data-te-nav-link-ref]'))
+    .map(function (a) {
+      var u = new URL(a.href, location.href);
+      if (u.pathname !== '/') return null;
+      return { a: a, id: u.hash ? u.hash.slice(1) : 'about' };
+    }).filter(Boolean);
+  if (!links.length) return;
+  function update() {
+    var cur = links.filter(function (l) { return l.id === 'about'; })[0] || links[0];
+    links.forEach(function (l) {
+      var el = document.getElementById(l.id);
+      if (el && el.getBoundingClientRect().top <= 120 && (!cur.el || el.getBoundingClientRect().top >= cur.el.getBoundingClientRect().top)) { cur = l; cur.el = el; }
+    });
+    links.forEach(function (l) { l.a.classList.toggle('active', l === cur); });
+  }
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('load', update);
+  update();
+})();
+</script>
