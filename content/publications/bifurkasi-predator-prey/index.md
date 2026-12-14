@@ -15,11 +15,11 @@ publication:
   issue: 2
   pages: "19-32"
 peer_reviewed: true
-open_access: true
 summary: "Bifurkasi pada Model Predator-Prey Diskret dengan Fungsi Respon Ratio-Depedent dan  Pemanenan"
 tags:
 - Dynamical Systems
 featured: true
+reading_time: false
 hugoblox:
   ids:
     doi: 10.12962/limits.v22i2.3450

@@ -13,13 +13,13 @@ publication:
   issue: 1
   pages: "374-388"
 peer_reviewed: true
-open_access: true
 summary: "Image encryption and decryption using a logistic map with feedback control."
 abstract: "This article studies the implementation of a logistic map with feedback control for image encryption and decryption."
 tags:
 - Image Encryption
 - Dynamical Systems
 featured: true
+reading_time: false
 hugoblox:
   ids:
     doi: 10.18860/cauchy.v10i1.30783

@@ -24,7 +24,7 @@ hugoblox:
     style: navbar-simple
     sticky: true
     align: center
-    search: true
+    search: false
     theme_toggle: true
   footer:
     style: minimal
@@ -37,6 +37,6 @@ hugoblox:
     toc:
       enable: true
     reading_time:
-      enable: true
+      enable: false
   search:
-    enable: true
+    enable: false

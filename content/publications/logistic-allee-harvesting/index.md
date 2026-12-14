@@ -13,12 +13,12 @@ publication:
   issue: 2
   pages: "109-129"
 peer_reviewed: true
-open_access: true
 summary: "Dynamical analysis of logistic map with feedback control, additive Allee effect, and harvesting with  application in color image encryption"
 tags:
 - Image Encryption
 - Dynamical Systems
 featured: true
+reading_time: false
 hugoblox:
   ids:
     doi: 10.5206/mase/22353

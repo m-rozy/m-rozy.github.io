@@ -7,15 +7,15 @@ main:
   - name: Teaching
     identifier: teaching
     url: /#experience
-    weight: 10
+    weight: 20
   - name: Experience
     identifier: f5d3a953
     url: experience/
-    weight: 20
+    weight: 30
   - name: Bio
     identifier: 26e6f973
     url: /
-    weight: 30
+    weight: 10
   - name: Papers
     identifier: a7d15a78
     url: /#papers
