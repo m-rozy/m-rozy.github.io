@@ -6,7 +6,7 @@
 main:
   - name: Teaching
     identifier: teaching
-    url: /teaching
+    url: /#experience
     weight: 10
   - name: Experience
     identifier: f5d3a953
@@ -24,7 +24,3 @@ main:
     identifier: e561f2c2
     url: projects/
     weight: 50
-  - name: Courses
-    identifier: 9f00a03d
-    url: courses/
-    weight: 60
