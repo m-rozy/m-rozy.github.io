@@ -2,8 +2,8 @@
 title: "Logistic Map with Feedback Control for Resilient Image Encryption"
 authors:
 - me
-- Agus Suryanto
-- Isnani Darti
+- agus-suryanto
+- isnani-darti
 date: "2025-04-01T00:00:00Z"
 publishDate: "2025-04-01T00:00:00Z"
 publication_types: ["article-journal"]

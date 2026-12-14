@@ -1,10 +1,10 @@
 ---
 title: "Bifurkasi pada Model Predator-Prey Diskret dengan Fungsi Respon Ratio-Depedent dan  Pemanenan"
 authors:
-- Agus Suryanto
-- Vira Hari Krisnawati
-- Sri Puji Lestari
-- Denis Andre Matatula
+- agus-suryanto
+- vira-hari-krisnawati
+- sri-puji-lestari
+- denis-andre-matatula
 - me
 date: "2025-07-19T00:00:00Z"
 publishDate: "2025-07-19T00:00:00Z"

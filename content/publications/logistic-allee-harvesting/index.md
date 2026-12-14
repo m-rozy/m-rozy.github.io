@@ -2,8 +2,8 @@
 title: "Dynamical analysis of logistic map with feedback control, additive Allee effect, and harvesting with  application in color image encryption"
 authors:
 - me
-- Agus Suryanto
-- Isnani Darti
+- agus-suryanto
+- isnani-darti
 date: "2026-04-05T00:00:00Z"
 publishDate: "2026-04-05T00:00:00Z"
 publication_types: ["article-journal"]
