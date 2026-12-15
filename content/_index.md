@@ -95,6 +95,28 @@ sections:
     design:
       columns: "1"
 
+  - block: markdown
+    id: les-privat
+    content:
+      title: ""
+      subtitle: ""
+      text: |-
+        <div class="rozy-hub not-prose">
+          <a href="/jadwal-les/" class="rozy-card" style="max-width:720px;margin:0 auto;">
+            <div>
+              <div class="rozy-card-top">
+                <div class="rozy-icon-box">&pi;</div>
+                <span class="rozy-tag">LES PRIVAT</span>
+              </div>
+              <h3>Jadwal Les Privat Matematika</h3>
+              <p>Lihat jam yang masih tersedia untuk les privat matematika, olimpiade, dan persiapan SNBT, lalu pilih waktu yang cocok untuk Anda.</p>
+            </div>
+            <span class="rozy-pill">Lihat Jadwal &rarr;</span>
+          </a>
+        </div>
+    design:
+      columns: "1"
+
   - block: resume-experience
     id: experience
     content:
