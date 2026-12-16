@@ -129,10 +129,10 @@
     }
 
     .katex-display {
-      margin: 0.55em 0;
+      margin: 0.65em 0;
       overflow-x: auto;
       overflow-y: hidden;
-      padding: 0.2rem 0;
+      padding: 0.45rem 0.1rem;
       max-width: 100%;
     }
 
@@ -551,7 +551,7 @@
 
             <!-- Question Body -->
             <div class="p-4 sm:p-8 space-y-5 sm:space-y-6">
-              <div id="q-stem-container" class="math-content scalable-stem text-[#1E293B] dark:text-[#F8FAFC] font-medium overflow-x-auto"></div>
+              <div id="q-stem-container" class="math-content scalable-stem text-[#1E293B] dark:text-[#F8FAFC] font-medium"></div>
 
               <!-- 4 Multiple Choice Options -->
               <div id="q-options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3"></div>
@@ -570,7 +570,7 @@
                 <div id="q-feedback-box" class="rounded-2xl border p-4 sm:p-5 space-y-1.5">
                   <div id="q-feedback-header" class="font-display font-bold text-sm sm:text-lg flex items-center gap-2"></div>
                   <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider opacity-75 pt-0.5">Pembahasan Singkat</div>
-                  <div id="q-feedback-explanation" class="math-content text-xs sm:text-base leading-relaxed overflow-x-auto"></div>
+                  <div id="q-feedback-explanation" class="math-content text-xs sm:text-base leading-relaxed"></div>
                 </div>
 
                 <div class="flex justify-end">
@@ -1560,7 +1560,7 @@
       document.getElementById('mat-subtitle').textContent = t.subtitle;
 
       const renderMathExampleRows = (examples) => examples.map((ex, i) => `
-        <div class="math-content bg-transparent rounded-xl px-3.5 sm:px-4 py-3 border border-[#E2E8F0] dark:border-[#334155] text-[#1E293B] dark:text-[#F8FAFC] font-medium overflow-x-auto">
+        <div class="math-content bg-transparent rounded-xl px-3.5 sm:px-4 py-3 border border-[#E2E8F0] dark:border-[#334155] text-[#1E293B] dark:text-[#F8FAFC] font-medium">
           <span class="inline-block text-[11px] font-display font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] mr-2.5">Contoh${examples.length > 1 ? ' ' + (i + 1) : ''}:</span>
           ${ex}
         </div>
@@ -1599,7 +1599,7 @@
 
           <div class="bg-transparent rounded-2xl border border-[#E2E8F0] dark:border-[#334155] p-3.5 sm:p-4 space-y-1.5">
             <div class="text-[11px] font-display font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">Contoh Soal</div>
-            <div class="math-content font-medium text-[#1E293B] dark:text-[#F8FAFC] overflow-x-auto">${cs.example}</div>
+            <div class="math-content font-medium text-[#1E293B] dark:text-[#F8FAFC]">${cs.example}</div>
           </div>
 
           <div>
@@ -1609,7 +1609,7 @@
             </button>
           </div>
 
-          <div id="case-sol-${cIdx}" class="hidden rounded-2xl bg-transparent border-2 border-[#A7F3D0] dark:border-[#10B981]/45 p-3.5 sm:p-4 space-y-1.5 text-xs sm:text-sm text-[#1E293B] dark:text-[#F8FAFC] math-content overflow-x-auto fade-in">
+          <div id="case-sol-${cIdx}" class="hidden rounded-2xl bg-transparent border-2 border-[#A7F3D0] dark:border-[#10B981]/45 p-3.5 sm:p-4 space-y-1.5 text-xs sm:text-sm text-[#1E293B] dark:text-[#F8FAFC] math-content fade-in">
             <div class="text-[11px] font-display font-bold uppercase tracking-wider text-[#047857] dark:text-[#6EE7B7] pb-0.5">Cara Penyelesaian</div>
             ${cs.solution}
           </div>
@@ -2308,9 +2308,9 @@
               </div>
               ${badge}
             </div>
-            <div class="math-content text-sm sm:text-base font-medium text-[#1E293B] dark:text-[#F8FAFC] overflow-x-auto">${q.stem}</div>
+            <div class="math-content text-sm sm:text-base font-medium text-[#1E293B] dark:text-[#F8FAFC]">${q.stem}</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optionsHtml}</div>
-            <div class="rounded-2xl bg-[#F8FAFC] dark:bg-[#283548] border border-[#E2E8F0] dark:border-[#334155] px-3.5 sm:px-4 py-3 text-xs sm:text-sm text-[#475569] dark:text-[#CBD5E1] math-content overflow-x-auto">
+            <div class="rounded-2xl bg-[#F8FAFC] dark:bg-[#283548] border border-[#E2E8F0] dark:border-[#334155] px-3.5 sm:px-4 py-3 text-xs sm:text-sm text-[#475569] dark:text-[#CBD5E1] math-content">
               <strong class="text-[#1E293B] dark:text-[#F8FAFC]">Pembahasan:</strong> ${q.explanation}
             </div>
           `;
