@@ -6,7 +6,7 @@ hugoblox:
     tagline: Math Tutor | Master's in Mathematics
     description: Math tutor and olympiad coach with a master’s degree in mathematics. Research on dynamical systems and image encryption.
   theme:
-    mode: system
+    mode: light
     pack: default
     colors:
       primary: orange

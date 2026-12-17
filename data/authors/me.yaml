@@ -45,13 +45,13 @@ interests:
 education:
   - degree: "Master of Mathematics"
     institution: "University of Brawijaya"
-    start: "2023-09-01"
-    end: "2025-07-01"
+    start: "Sep 2023"
+    end: "Jul 2025"
     summary: "GPA: 4.00. Research on logistic map with feedback control for image encryption. Beasiswa Unggulan awardee (2024)."
   - degree: "Bachelor of Mathematics"
     institution: "University of Brawijaya"
-    start: "2020-08-01"
-    end: "2023-12-01"
+    start: "Aug 2020"
+    end: "Dec 2023"
     summary: "GPA: 3.86"
 experience:
   - role: "Private Math Tutor"

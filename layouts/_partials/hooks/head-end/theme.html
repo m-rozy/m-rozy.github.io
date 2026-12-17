@@ -1,0 +1,39 @@
+<style>
+/* "Ink and paper" theme */
+:root{--ink:#1c1e21;--ink2:#4b5058;--paper:#faf9f6;--line:rgba(28,30,33,.12);--accent:#1f4fbf;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Cambria,Georgia,serif;
+  --color-primary-50:#eef3fd;--color-primary-100:#dbe5fb;--color-primary-200:#bccdf6;--color-primary-300:#93afee;--color-primary-400:#7ea0ee;--color-primary-500:#2f62d4;--color-primary-600:#1f4fbf;--color-primary-700:#1b429d;--color-primary-800:#1a397f;--color-primary-900:#1a3268;--color-primary-950:#111f42}
+.dark{--ink:#ececea;--ink2:#b4b7bc;--paper:#141517;--line:rgba(236,236,234,.12);--accent:#8aaaf5}
+html body,html .page-header,html header nav{background-color:var(--paper)!important;color:var(--ink)}
+header{border-bottom:1px solid var(--line)}
+header a.active{color:var(--accent)!important}
+h1,h2,h3,#resources .text-3xl,#cbt-demo .text-3xl,#papers .text-3xl{font-family:var(--serif);font-weight:600!important;letter-spacing:0}
+/* hero: flat, quiet */
+#about>.absolute.inset-0{display:none}
+#about .group.rounded-xl{background:transparent!important;background-image:none!important;box-shadow:none;border:1px solid var(--line);border-radius:8px}
+#about{padding-top:0!important}
+section.hbb-section:not(#about){padding-top:40px!important;padding-bottom:40px!important}
+#about a.rounded-full,#about span.rounded-full{border-radius:8px}
+#about .resume-biography{padding-top:48px;padding-bottom:32px}
+#about .text-2xl.font-semibold{font-size:1.125rem;font-weight:500}
+#about :has(>svg)+h2,#about :has(>svg)+h3{margin:0}
+#about div:has(+h2)>svg,#about div:has(+h3)>svg,#about div.rounded-full:has(+h2),#about div.rounded-xl:has(+h2),#about div.rounded-full:has(+h3),#about div.rounded-xl:has(+h3){display:none}
+#about a[title]{width:40px;height:40px;box-shadow:none;background:transparent;border-color:var(--line);transform:none!important}
+#about a[title]:hover{color:var(--accent);border-color:var(--accent)}
+a[href$="resume.pdf"]{background:var(--accent)!important;background-image:none!important;color:var(--paper)!important;border-radius:8px!important;box-shadow:none!important;transform:none!important}
+/* numbered sections, like a textbook */
+body{counter-reset:sec}
+#experience h2.mb-10::before,#resources .mb-6.text-3xl::before,#cbt-demo .mb-6.text-3xl::before,#papers .mb-6.text-3xl::before{counter-increment:sec;content:"§" counter(sec);margin-right:12px;color:var(--accent);font-weight:400}
+/* focus list and schedule link */
+.x-wrap{width:min(720px,100%);margin:0 auto;text-align:left;color:var(--ink)}
+.x-record{margin:0 0 24px;font-size:.9rem;color:var(--ink2);font-variant-numeric:tabular-nums}
+.x-wrap a.x-row{display:block;padding:20px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.x-row b{display:block;font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--ink)}
+.x-row span{display:block;margin-top:4px;font-size:.95rem;line-height:1.6;color:var(--ink2)}
+.x-wrap a.x-row:hover b{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.x-wrap a.x-schedule{border:1px solid var(--accent);border-radius:8px;padding:20px 24px}
+.x-schedule b{color:var(--accent)}
+.x-fig{max-width:960px;margin:0 auto;padding:0 24px 24px}
+.x-fig canvas{display:block;width:100%;height:240px}
+.x-fig figcaption{font-size:.8rem;color:var(--ink2);text-align:center;margin-top:8px}
+</style>
