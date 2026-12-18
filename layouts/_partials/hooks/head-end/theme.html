@@ -34,9 +34,15 @@ body{counter-reset:sec}
 .x-wrap a.x-schedule{border:1px solid var(--accent);border-radius:8px;padding:20px 24px}
 .x-schedule b{color:var(--accent)}
 .x-fig{max-width:960px;margin:0 auto;padding:0 24px 24px}
-.x-fig canvas{display:block;width:100%;height:240px}
+.x-fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
 .x-fig figcaption,.x-record{text-wrap:balance}
 .x-fig figcaption{font-size:.8rem;color:var(--ink2);text-align:center;margin-top:8px}
+.x-shots{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+.x-shots figure{margin:0}
+.x-shots img{display:block;width:100%;height:auto;margin:0;border:1px solid var(--line);border-radius:8px}
+.x-note{margin:0 0 16px;font-size:.8rem;color:var(--ink2)}
+.x-shots figcaption{margin-top:8px;font-size:.8rem;color:var(--ink2);text-align:center}
+@media(max-width:767px){.x-shots{grid-template-columns:1fr}}
 /* CBT link in a project page body: a button; the duplicate top link is hidden */
 .prose a[href^="/cbt/"]{display:inline-block;margin-top:8px;padding:12px 24px;border-radius:8px;background:var(--accent);color:var(--paper)!important;font-weight:500;text-decoration:none!important;transition:background-color .15s}
 .prose a[href^="/cbt/"]:hover{background:color-mix(in srgb,var(--accent) 85%,black)}

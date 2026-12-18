@@ -1,24 +1,11 @@
 <script>
-// Logistic map bifurcation diagram under the bio (homepage only).
+// Figure from my own paper under the bio (homepage only).
 (function () {
   var about = document.getElementById('about');
   if (!about) return;
   var fig = document.createElement('figure');
   fig.className = 'x-fig';
-  fig.innerHTML = '<canvas role="img" aria-label="Bifurcation diagram of the logistic map"></canvas><figcaption>Logistic map bifurcation diagram, 2.8 ≤ r ≤ 4. The system behind my image encryption research</figcaption>';
+  fig.innerHTML = '<img src="/images/bifurcation.png" alt="Bifurcation diagrams and Lyapunov exponents of a logistic map system with feedback control" loading="lazy"><figcaption>Bifurcation diagrams and Lyapunov exponents from my research on the logistic map</figcaption>';
   about.appendChild(fig);
-  var c = fig.firstChild;
-  function draw() {
-    var w = c.width = c.clientWidth * 2, h = c.height = c.clientHeight * 2, g = c.getContext('2d');
-    g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent');
-    g.globalAlpha = 0.35;
-    for (var px = 0; px < w; px++) {
-      var r = 2.8 + 1.2 * px / w, x = 0.5;
-      for (var i = 0; i < 400; i++) { x = r * x * (1 - x); if (i > 250) g.fillRect(px, h - x * h, 1, 1); }
-    }
-  }
-  draw();
-  addEventListener('resize', draw);
-  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 })();
 </script>

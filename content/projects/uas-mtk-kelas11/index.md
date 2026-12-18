@@ -12,4 +12,12 @@ tags:
   - CBT
 ---
 
-Latihan interaktif dengan timer dan pembahasan otomatis. [Buka latihan →](/cbt/tryout-uas-mtk11/)
+<div class="x-shots">
+<figure><img src="shot-1-start.jpg" alt="Tampilan awal" loading="lazy"><figcaption>Tampilan awal</figcaption></figure>
+<figure><img src="shot-2-exam.jpg" alt="Mengerjakan soal" loading="lazy"><figcaption>Mengerjakan soal</figcaption></figure>
+<figure><img src="shot-3-result.jpg" alt="Laporan nilai" loading="lazy"><figcaption>Laporan nilai</figcaption></figure>
+</div>
+
+<p class="x-note">Screenshot dari percobaan demo dengan nama contoh.</p>
+
+[Buka latihan →](/cbt/tryout-uas-mtk11/)
