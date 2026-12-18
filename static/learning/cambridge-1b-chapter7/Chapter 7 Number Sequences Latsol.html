@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math practice · Think Mathematics 1B</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Outfit:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>try{if(localStorage.getItem('fiso_cbt_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<style>
+:root{--page:#F7F7F5;--card:#fff;--subtle:#EFEFEC;--text:#1C1E26;--text2:#4C4F59;--muted:#666973;--line:#E2E2DE;--line2:#CDCDC8;--accent:#27458F;--on-accent:#fff;--tint:#EEF1F8;--tint-line:#C5CDE6;--ok:#2F6B46;--ok-bg:#EDF5EF;--ok-line:#B9D6C3;--bad:#B8342A;--bad-bg:#FBEEEC;--bad-line:#EBC4BF}
+html.dark{--page:#121318;--card:#1C1E26;--subtle:#242630;--text:#F7F7F5;--text2:#B9BCC6;--muted:#9A9DA8;--line:#30323D;--line2:#4C4F59;--accent:#9DB1F0;--on-accent:#121318;--tint:rgba(157,177,240,.12);--tint-line:rgba(157,177,240,.35);--ok:#8FCBA4;--ok-bg:rgba(143,203,164,.12);--ok-line:rgba(143,203,164,.35);--bad:#F0978E;--bad-bg:rgba(240,151,142,.12);--bad-line:rgba(240,151,142,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Lexend',sans-serif;background:var(--page);color:var(--text);line-height:1.6}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.5rem}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding-top:.5rem;padding-bottom:.5rem}
+header small{display:block;font-size:.75rem;color:var(--muted)}
+header small a{color:inherit}
+.tools{display:flex;gap:.5rem;align-items:center;font-size:.75rem;font-weight:600}
+.seg{display:flex;align-items:center;border:1px solid var(--line2);border-radius:1rem;overflow:hidden}
+.seg button{border:0;background:none;padding:.375rem .75rem}
+.seg button:disabled{opacity:.4}
+.seg span{width:2.75rem;text-align:center;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:1px solid var(--line2);background:var(--card);border-radius:.75rem;padding:.625rem 1.25rem;font-weight:600;font-size:.875rem;transition:background-color .15s}
+.btn:hover:not(:disabled){background:var(--subtle)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.08)}
+.btn.small{padding:.375rem .75rem;font-size:.75rem}
+.btn.on{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.5rem}
+main{padding-top:1.5rem;padding-bottom:3rem}
+h1{font-size:1.875rem;font-weight:600;line-height:1.25}
+h2{font-size:1.125rem;font-weight:600}
+.lead{color:var(--text2);margin-top:.5rem}
+.row{display:flex;flex-wrap:wrap;gap:.625rem;align-items:center}
+.stack>*+*{margin-top:1rem}
+.muted{color:var(--muted);font-size:.8125rem}
+.home{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));align-items:start}
+.parts{list-style:none}
+.parts li{display:flex;justify-content:space-between;gap:1rem;padding:.625rem 0;border-bottom:1px solid var(--line)}
+.parts li:last-child{border:0}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin-bottom:1rem}
+.strip div{border:1px solid var(--line);background:var(--card);border-radius:.75rem;padding:.375rem .625rem;font-size:.75rem;font-variant-numeric:tabular-nums}
+.strip div b{display:block;font-weight:600}
+.strip div.done{background:var(--ok-bg);border-color:var(--ok-line)}
+.strip div.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.layout{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr) 16rem;align-items:start}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;border-bottom:1px solid var(--line);padding-bottom:.75rem;margin-bottom:1rem}
+.qnum{font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums}
+.part{margin-top:1.25rem}
+.fields{display:flex;flex-wrap:wrap;gap:.5rem .625rem;align-items:center;margin-top:.5rem}
+.f{display:inline-flex;align-items:center;gap:.375rem}
+input[type=text],select,textarea{background:var(--card);border:1px solid var(--line2);border-radius:.625rem;padding:.375rem .625rem}
+input[type=text]{width:6rem;text-align:center;font-variant-numeric:tabular-nums}
+input.wide{width:11rem}
+textarea{width:100%;min-height:4.5rem;resize:vertical;margin-top:.5rem}
+.ok{background:var(--ok-bg)!important;border-color:var(--ok)!important}
+.bad{background:var(--bad-bg)!important;border-color:var(--bad)!important}
+.mark{font-size:.75rem;font-weight:600}
+.mark.y{color:var(--ok)}.mark.x{color:var(--bad)}
+table{border-collapse:collapse;margin-top:.5rem;text-align:center}
+td,th{border:1px solid var(--line2);padding:.375rem .75rem;font-weight:400}
+th{font-weight:600;font-size:.8125rem}
+.scroll{overflow-x:auto}
+td input[type=text]{width:4.5rem}
+.fig{background:#fff;border:1px solid var(--line2);border-radius:.875rem;padding:.75rem;margin-top:.75rem;overflow-x:auto;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.solution{margin-top:1.25rem;background:var(--tint);border:1px solid var(--tint-line);border-radius:.875rem;padding:1rem 1.25rem}
+.solution p+p{margin-top:.375rem}
+.actions{margin-top:1.25rem}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin:.75rem 0}
+.dots div{border:1px solid var(--line);border-radius:.625rem;padding:.25rem 0;text-align:center;font-size:.875rem;font-weight:600;font-variant-numeric:tabular-nums;background:var(--subtle)}
+.dots div.ok{color:var(--ok)}.dots div.bad{color:var(--bad)}
+.dots div.now{outline:2px solid var(--accent);outline-offset:1px}
+.score{display:flex;gap:2rem;margin:1rem 0;font-variant-numeric:tabular-nums}
+.score b{display:block;font-size:2rem;font-weight:600}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+dialog{margin:auto;max-width:24rem;width:calc(100% - 2rem);background:var(--card);color:var(--text);border:1px solid var(--line2);border-radius:1rem;padding:1.5rem}
+dialog::backdrop{background:rgba(10,11,16,.6)}
+@media(max-width:52rem){.layout{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding-left:1rem;padding-right:1rem}.card{padding:1.125rem}td,th{padding:.25rem .3125rem;font-size:.75rem}td input[type=text]{width:3.25rem;padding:.25rem}.f{flex-wrap:wrap}}
+
+/* Duolingo look: flat part colours, chunky edges, disc path. */
+:root{--page:#F8FAFC;--line:#E2E8F0;--line2:#CBD5E1;--text:#1E293B;--text2:#475569;--muted:#64748B;--subtle:#F1F5F9;--accent:#0369A1;--edge:#034E78;--ink:#0369A1;--on-accent:#fff}
+html.dark{--page:#0F172A;--card:#1E293B;--subtle:#283548;--line:#334155;--line2:#475569;--text:#F8FAFC;--text2:#CBD5E1;--muted:#94A3B8;--accent:#0369A1;--on-accent:#fff;--ink:#6CC4F5}
+.p0{--accent:#0B7A57;--edge:#075E43;--ink:#0B7A57}.p1{--accent:#6D3FD9;--edge:#5230A8;--ink:#6D3FD9}.p2{--accent:#C2410C;--edge:#93300A;--ink:#C2410C}.p3{--accent:#0369A1;--edge:#034E78;--ink:#0369A1}.p4{--accent:#BE123C;--edge:#8F0D2D;--ink:#BE123C}
+html.dark .p0{--ink:#5FD3A7}html.dark .p1{--ink:#B9A0FF}html.dark .p2{--ink:#FF9F6B}html.dark .p3{--ink:#6CC4F5}html.dark .p4{--ink:#FF8FA8}
+h1,h2,.qnum,.btn,.strip b,.score b{font-family:'Outfit','Lexend',sans-serif}
+h1,.qnum,.score b{font-weight:700}
+.card{border-width:2px;border-radius:1.25rem}
+.btn{border-width:2px 2px 4px;border-radius:1rem;font-size:.9375rem}
+.btn:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}
+.btn.primary{border-color:var(--edge);background:var(--accent)}
+.btn.primary:hover:not(:disabled){background:var(--accent)}
+.btn:disabled{opacity:.45}
+.btn.on{color:var(--ink);border-color:var(--ink)}
+.btn.small{border-radius:.75rem}
+input[type=text],select,textarea{border-width:2px;border-radius:.75rem}
+.solution{border-width:2px;border-color:var(--line);background:var(--subtle)}
+.strip button{text-align:left;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);border-radius:1rem;padding:.375rem .75rem;font-size:.75rem;font-variant-numeric:tabular-nums}
+.strip button b{display:block;font-size:.875rem}
+.strip button.done{background:var(--ok-bg);border-color:var(--ok-line)}
+.strip button.active{background:var(--accent);border-color:var(--edge);color:#fff}
+.dots div{border-width:2px 2px 4px;border-radius:.75rem}
+.dots div.now{outline:0;background:var(--accent);border-color:var(--edge);color:#fff}
+.chapters{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));margin-top:1.5rem}
+.chapter{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:1.5rem;overflow:hidden}
+.chapter-top{background:var(--accent);color:#fff;padding:1.25rem 1.5rem}
+.chapter-top .meta{display:flex;justify-content:space-between;font-size:.8125rem;font-weight:600;font-variant-numeric:tabular-nums}
+.chapter-top .tile{display:inline-flex;align-items:center;justify-content:center;width:3.5rem;height:3.5rem;border-radius:1rem;background:#fff;color:var(--accent);font:700 1.375rem 'Outfit',sans-serif;margin:1rem 0 .75rem}
+.chapter-top h2{font-size:1.375rem;line-height:1.25;min-height:2.5em}
+.chapter ol{list-style:none;padding:1.25rem 1.5rem;flex:1}
+.chapter li{display:flex;gap:.75rem;align-items:flex-start;font-size:.875rem;margin-bottom:.75rem}
+.chapter li i{font-style:normal;flex:none;width:1.5rem;height:1.5rem;border:2px solid var(--line2);border-radius:50%;text-align:center;font-size:.75rem;line-height:1.25rem;color:var(--muted)}
+.chapter .btn{margin:0 1.5rem 1.5rem}
+.chapter .btn:active{margin-bottom:calc(1.5rem + 2px)}
+.journey{max-width:32rem;margin:0 auto}
+.banner{background:var(--accent);color:#fff;border-bottom:4px solid var(--edge);border-radius:1.25rem;padding:1rem 1.5rem}
+.banner h2{font-size:1.5rem;line-height:1.3}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.banner span{font-size:.8125rem;font-weight:600}
+.node{display:flex;align-items:center;gap:1rem;background:none;border:0;text-align:left;padding:.5rem .25rem;margin-top:.5rem;border-radius:1rem}
+.node svg{width:5.25rem;flex:none;overflow:visible;transition:transform .15s}
+.node:hover svg{transform:translateY(-2px)}
+.node b{display:block;font-family:'Outfit',sans-serif;font-size:1.0625rem}
+.node.now b{color:var(--ink)}
+.path{display:flex;flex-direction:column;align-items:flex-start;margin-top:1rem}
+
+/* Fixes: .wrap was cancelling main's vertical padding. */
+main.wrap{padding-top:1.5rem;padding-bottom:3rem}
+.btn{white-space:nowrap}
+input[type=text],select{height:2.75rem}
+.qhead{align-items:center}
+.dots div.now.ok,.dots div.now.bad{outline:2px solid var(--text);outline-offset:2px}
+.dots div.now.ok{color:var(--ok)}.dots div.now.bad{color:var(--bad)}
+.pick{text-align:center}
+.pick .chapters{grid-template-columns:repeat(auto-fit,minmax(17rem,22rem));justify-content:center;text-align:left}
+.path{max-width:19rem;margin-left:auto;margin-right:auto}
+@media(max-width:52rem){.strip{grid-template-columns:repeat(5,minmax(0,1fr));gap:.375rem}.strip button{text-align:center;padding:.375rem .125rem}header .wrap{gap:.5rem}.actions .btn{padding-left:.75rem;padding-right:.75rem}.row.actions{gap:.5rem}td input[type=text]{height:2.25rem}}
+.strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip .short{display:none}
+.banner{text-align:center}
+.path{align-items:flex-start;max-width:21rem}
+.node{margin-top:1.25rem}
+@media(max-width:52rem){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}.strip .long{display:none}.strip .short{display:inline}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <b style="font-weight:600">Think Mathematics 1B practice</b>
+    <small>Prepared by Mohammad Fahrurrozy, <a href="https://www.threads.com/@mrozy.math" target="_blank" rel="noopener">@mrozy.math</a></small>
+  </div>
+  <div class="tools">
+    <button class="btn small" id="back-btn" onclick="back()"></button>
+    <div class="seg" role="group" aria-label="Text size"><button onclick="font(-1)" id="fdec" aria-label="Smaller text">A−</button><span id="flabel">100%</span><button onclick="font(1)" id="finc" aria-label="Larger text">A+</button></div>
+    <button class="btn small" id="theme-btn" onclick="theme()">Dark mode</button>
+  </div>
+</div></header>
+<main class="wrap" id="app"></main>
+<dialog id="dlg">
+  <h2>Reset all answers?</h2>
+  <p class="lead">Every saved answer for this chapter will be deleted.</p>
+  <div class="row actions"><button class="btn" onclick="dlg.close()">Keep my answers</button><button class="btn" style="color:var(--bad)" onclick="resetAll()">Yes, reset</button></div>
+</dialog>
+
+<!-- ============ QUESTION BANK (edit only this block) ============ -->
+<script>
+// Field builders. num/expr are checked automatically; yes = yes/no; rule = operation + number.
+const N = (a, pre='', post='') => ({t:'num', a:String(a), pre, post});
+const E = (a, pre='', post='', v='n') => ({t:'num', a, pre, post, v, wide:true});
+const YN = (a, pre='') => ({t:'yn', a, pre});
+const R = seq => ({t:'rule', seq});
+const P = (text, ...f) => ({text, f});
+const S = (text) => ({text, self:true});
+const next2 = (seq, a, b) => P(`$${seq}, \\dots$`, N(a,'next terms'), N(b));
+
+// Figures
+const triangles = () => {
+  let s = '', x = 6;
+  for (let n = 1; n <= 3; n++) {
+    let d = `M${x} 44`;
+    for (let i = 0; i < n; i++) { const up = i%2 === 0, l = x + i*20; d += up ? `M${l} 44L${l+20} 10L${l+40} 44Z` : `M${l} 10L${l+20} 44L${l+40} 10Z`; }
+    s += `<path d="${d}" fill="none" stroke="#1C1E26" stroke-width="2" stroke-linejoin="round"/><text x="${x+10+n*10}" y="64" text-anchor="middle" font-size="13">Figure ${n}</text>`;
+    x += n*20 + 60;
+  }
+  return `<svg viewBox="0 0 ${x} 72" width="${x}">${s}</svg>`;
+};
+const tiles = () => {
+  let s = '', x = 6;
+  for (let n = 1; n <= 3; n++) {
+    for (let r = 0; r < 3; r++) for (let c = 0; c < n+2; c++)
+      s += `<rect x="${x+c*18}" y="${6+r*18}" width="18" height="18" fill="${r === 1 && c > 0 && c <= n ? '#fff' : '#9CA3AF'}" stroke="#1C1E26" stroke-width="1.5"/>`;
+    s += `<text x="${x+(n+2)*9}" y="78" text-anchor="middle" font-size="13">Figure ${n}</text>`;
+    x += (n+2)*18 + 28;
+  }
+  return `<svg viewBox="0 0 ${x} 86" width="${x}">${s}</svg>`;
+};
+
+// Checkpoints follow the order of difficulty in the module's exercises.
+const CH7_PARTS = [
+  {name:'Checkpoint 1', short:'CP 1', level:'Easy', topic:'Rules and next terms', q:[1,8]},
+  {name:'Checkpoint 2', short:'CP 2', level:'Medium', topic:'Special sequences and the nth term', q:[9,16]},
+  {name:'Checkpoint 3', short:'CP 3', level:'Hard', topic:'Reasoning with the nth term', q:[17,24]},
+  {name:'Checkpoint 4', short:'CP 4', level:'Hard', topic:'Patterns in figures and equations', q:[25,32]}
+];
+
+const RULEQ = (seq, a, b, sol) => ({stem:`For the sequence $${seq.join(', ')}, \\dots$ state the rule and write down the next two terms.`,
+  parts:[P('Rule', R(seq)), P('Next two terms', N(a), N(b))], sol});
+
+const CH7_Q = [
+ {n:1, ...RULEQ([4,13,22,31,40],49,58,'<p>$13-4=9$, so add $9$ each time.</p><p>$40+9=49$, $49+9=58$.</p>')},
+ {n:2, ...RULEQ([50,43,36,29,22],15,8,'<p>Subtract $7$ each time.</p><p>$22-7=15$, $15-7=8$.</p>')},
+ {n:3, ...RULEQ([2.4,3.2,4,4.8,5.6],6.4,7.2,'<p>Add $0.8$ each time.</p><p>$5.6+0.8=6.4$, $6.4+0.8=7.2$.</p>')},
+ {n:4, ...RULEQ([5,10,20,40,80],160,320,'<p>Multiply by $2$ each time.</p><p>$80\\times2=160$, $160\\times2=320$.</p>')},
+ {n:5, ...RULEQ([729,243,81,27],9,3,'<p>Divide by $3$ each time.</p><p>$27\\div3=9$, $9\\div3=3$.</p>')},
+ {n:6, ...RULEQ([4,-8,16,-32],64,-128,'<p>Multiply by $-2$ each time, so the signs alternate.</p><p>$-32\\times(-2)=64$, $64\\times(-2)=-128$.</p>')},
+ {n:7, stem:'Write down the next two terms of each sequence.', parts:[
+   next2('\\text{(a) } 2, 3, 5, 8, 12',17,23), next2('\\text{(b) } 70, 62, 55, 49, 44',40,37), next2('\\text{(c) } 8, 11, 13, 16, 18',21,23)],
+   sol:'<p>(a) Differences $+1,+2,+3,+4$, then $+5,+6$: $17, 23$.</p><p>(b) Differences $-8,-7,-6,-5$, then $-4,-3$: $40, 37$.</p><p>(c) Differences alternate $+3,+2$: $21, 23$.</p>'},
+ {n:8, stem:'The $n$th term of a sequence is $T_n = 5n + 3$.', parts:[
+   P('(i) Write down the first three terms.', N(8), N(13), N(18)), P('(ii) Find $T_{30}$.', N(153))],
+   sol:'<p>(i) $8, 13, 18$.</p><p>(ii) $T_{30}=5(30)+3=153$.</p>'},
+
+ {n:9, stem:'Write down the next two terms of each sequence and describe the pattern.', parts:[
+   next2('\\text{(a) } 4, 16, 36, 64, 100',144,196), next2('\\text{(b) } 1, -4, 9, -16, 25',-36,49), next2('\\text{(c) } 3, 8, 15, 24, 35',48,63), S('Describe the three patterns.')],
+   sol:'<p>(a) Squares of even numbers: $12^2=144$, $14^2=196$.</p><p>(b) Square numbers with alternating signs: $-36, 49$.</p><p>(c) $n(n+2)$: $6\\times8=48$, $7\\times9=63$.</p>'},
+ {n:10, stem:'Consider the sequence $8, 14, 20, 26, 32, \\dots$', parts:[
+   P('(i) Write down the next two terms.', N(38), N(44)), P('(ii) Find a formula for the $n$th term.', E('6n+2','$T_n =$')), P('(iii) Hence, find the $60$th term.', N(362,'$T_{60} =$'))],
+   sol:'<p>$a=8$, $d=6$, so $T_n=8+(n-1)6=6n+2$.</p><p>$T_{60}=362$.</p>'},
+ {n:11, stem:'Consider the sequence $61, 57, 53, 49, \\dots$', parts:[
+   P('(i) Find a formula for the $n$th term.', E('65-4n','$T_n =$')), P('(ii) Which term of the sequence is equal to $-23$?', N(22,'$n =$'))],
+   sol:'<p>$d=-4$, so $T_n=61-4(n-1)=65-4n$.</p><p>$65-4n=-23 \\Rightarrow n=22$.</p>'},
+ {n:12, stem:'The first four terms of a sequence are $2\\frac14, 2\\frac12, 2\\frac34, 3, \\dots$', parts:[
+   P('(i) Find an expression for the $n$th term.', E('n/4+2','$T_n =$')), P('(ii) One term of the sequence is $12$. Find $n$ for this term.', N(40,'$n =$'))],
+   sol:'<p>$d=\\frac14$, so $T_n=\\frac n4+2$.</p><p>$\\frac n4+2=12 \\Rightarrow n=40$.</p>'},
+ {n:13, stem:'The $n$th term of a sequence is $T_n = 3n^2 - 1$. Complete the table.',
+   table:[['$n$','$1$','$4$',N(6),'$9$'],['$T_n$',N(2),N(47),'$107$',N(242)]],
+   sol:'<p>$T_1=2$, $T_4=47$, $T_9=242$.</p><p>$3n^2-1=107 \\Rightarrow n^2=36 \\Rightarrow n=6$.</p>'},
+ {n:14, stem:'The $n$th term of a sequence is $T_n = n^3 + 2n$.', parts:[
+   P('(i) Write down the first four terms.', N(3), N(12), N(33), N(72)), P('(ii) Find $T_6$.', N(228))],
+   sol:'<p>(i) $3, 12, 33, 72$.</p><p>(ii) $T_6=216+12=228$.</p>'},
+ {n:15, stem:'The $n$th term of a sequence is $\\dfrac12 n(n+5)$.', parts:[
+   P('Write down the first three terms.', N(3), N(7), N(12)), P('Find the $14$th term.', N(133))],
+   sol:'<p>$T_1=3$, $T_2=7$, $T_3=12$.</p><p>$T_{14}=\\frac12(14)(19)=133$.</p>'},
+ {n:16, stem:'The first term of a sequence is $4$. The rule is: <em>multiply by 2, then add 3</em>.', parts:[
+   P('Write down the second, third and fourth terms.', N(11), N(25), N(53))],
+   sol:'<p>$4\\times2+3=11$, $11\\times2+3=25$, $25\\times2+3=53$.</p>'},
+
+ {n:17, stem:'Consider the sequence $9, 16, 23, 30, \\dots$', parts:[
+   P('(i) Find the $n$th term.', E('7n+2','$T_n =$')), P('(ii) Is $300$ a term of the sequence?', YN('No')), S('Explain your answer.')],
+   sol:'<p>$T_n=7n+2$.</p><p>$7n+2=300 \\Rightarrow n=\\frac{298}{7}$, which is not a whole number, so $300$ is not a term.</p>'},
+ {n:18, stem:'The $n$th term of a sequence is $T_n = 3n^2 + 4$.', parts:[
+   P('(i) Find the value of $n$ for which $T_n = 196$.', N(8,'$n =$')), P('(ii) Is $150$ a term of the sequence?', YN('No')), S('Explain your answer.')],
+   sol:'<p>(i) $3n^2=192 \\Rightarrow n^2=64 \\Rightarrow n=8$.</p><p>(ii) $3n^2=146$ gives $n^2=48\\frac23$, so no positive integer $n$ works.</p>'},
+ {n:19, stem:'The sequence $-15, -9, -3, 3, \\dots$ continues in the same way.', parts:[
+   P('Find the first term of the sequence that is greater than $300$.', N(303))],
+   sol:'<p>$T_n=6n-21$.</p><p>$6n-21>300 \\Rightarrow n>53.5$, so $n=54$ and $T_{54}=303$.</p>'},
+ {n:20, stem:'(a) The $n$th term of a sequence is $2n^2 + 1$. (b) The first four terms of another sequence are $4, 11, 22, 37$.', parts:[
+   P('(a) Write down the first four terms of $2n^2+1$.', N(3), N(9), N(19), N(33)),
+   P('(b)(i) By comparing with (a), find the $n$th term of $4, 11, 22, 37$.', E('2n^2+n+1','$T_n =$')),
+   P('(b)(ii) Hence, find the $15$th term.', N(466))],
+   sol:'<p>(a) $3, 9, 19, 33$.</p><p>(b)(i) The differences from (a) are $1,2,3,4$, so $T_n=2n^2+n+1$.</p><p>(ii) $450+15+1=466$.</p>'},
+ {n:21, stem:'A sequence follows the rule: <em>subtract 2, then multiply by 4</em>.', parts:[
+   P('(i) The first term is $3$. Write down the second and third terms.', N(4), N(8)), P('(ii) Another sequence uses the same rule and its third term is $40$. Find its first term.', N(5))],
+   sol:'<p>(i) $(3-2)\\times4=4$, $(4-2)\\times4=8$.</p><p>(ii) Work backwards with "divide by 4, add 2": $40\\div4+2=12$, then $12\\div4+2=5$.</p>'},
+ {n:22, stem:'Given that $n$ is an integer:', parts:[
+   P('(i) Write down the next two even numbers after $2n$.', E('2n+2'), E('2n+4')), P('(ii) Find the sum of the three even numbers in its simplest form.', E('6n+6')), P('(iii) Is the sum always a multiple of $6$?', YN('Yes')), S('Show why.')],
+   sol:'<p>(i) $2n+2$, $2n+4$.</p><p>(ii) $6n+6$.</p><p>(iii) $6n+6=6(n+1)$ and $n+1$ is an integer.</p>'},
+ {n:23, stem:'Given that $T_n = 9n - 4$:', parts:[
+   P('Find the value of $T_{35}-T_{20}$.', N(135)), S('Using the common difference, explain why your answer is correct.')],
+   sol:'<p>The common difference is $9$ and there are $15$ steps from term $20$ to term $35$: $15\\times9=135$.</p>'},
+ {n:24, stem:'In a family of compounds, a member with $c$ carbon atoms has $2c + 2$ hydrogen atoms.', parts:[
+   P('(i) How many hydrogen atoms are there when $c = 15$?', N(32)), P('(ii) A member has $44$ hydrogen atoms. How many carbon atoms does it have?', N(21)), P('(iii) Can a member have $35$ hydrogen atoms?', YN('No')), S('Explain your answer to (iii).')],
+   sol:'<p>(i) $2(15)+2=32$.</p><p>(ii) $2c+2=44 \\Rightarrow c=21$.</p><p>(iii) $2c+2$ is always even and $35$ is odd.</p>'},
+
+ {n:25, stem:'Matchsticks are used to make rows of triangles.', fig:triangles(),
+   tableTitle:'(i) Complete the table.',
+   table:[['Figure','Triangles','Matchsticks'],['$1$','$1$','$3$'],['$2$','$2$','$5$'],['$3$','$3$','$7$'],['$4$',N(4),N(9)],['$5$',N(5),N(11)],['$n$',E('n'),E('2n+1')]],
+   after:[P('(ii) How many matchsticks are needed for Figure $40$?', N(81)), P('(iii) Can a figure use exactly $100$ matchsticks?', YN('No')), S('Explain your answer to (iii).')],
+   sol:'<p>(i) Figure 4: $4, 9$. Figure 5: $5, 11$. Figure $n$: $n, 2n+1$.</p><p>(ii) $2(40)+1=81$.</p><p>(iii) $2n+1$ is always odd and $100$ is even.</p>'},
+ {n:26, stem:'Grey tiles surround a row of white tiles.', fig:tiles(), parts:[
+   P('(i) How many grey tiles are in Figure $4$?', N(14)), P('(ii) Find the number of grey tiles $G$ in Figure $n$.', E('2n+6','$G =$')), P('(iii) Find the total number of tiles in Figure $20$.', N(66)), P('(iv) Which figure has exactly $60$ grey tiles?', N(27,'Figure'))],
+   sol:'<p>Grey tiles go up by $2$: $8, 10, 12, \\dots$</p><p>(i) $14$. (ii) $G=2n+6$.</p><p>(iii) $3\\times(20+2)=66$.</p><p>(iv) $2n+6=60 \\Rightarrow n=27$.</p>'},
+ {n:27, stem:'Square tables are pushed end to end. One table seats $8$ students and each extra table adds $6$ seats.', parts:[
+   P('(i) Write a formula for the number of seats with $n$ tables.', E('6n+2')), P('(ii) How many students can sit at $20$ tables?', N(122)), P('(iii) How many tables are needed to seat exactly $86$ students?', N(14)), P('(iv) Can exactly $75$ students be seated with no empty seat?', YN('No')), S('Explain your answer to (iv).')],
+   sol:'<p>(i) $8+6(n-1)=6n+2$.</p><p>(ii) $122$.</p><p>(iii) $6n+2=86 \\Rightarrow n=14$.</p><p>(iv) $6n+2$ is always even and $75$ is odd.</p>'},
+ {n:28, stem:'Consider the sequence $3, 10, 5, 12, 7, 14, \\dots$', parts:[
+   P('(i) Write down a formula for $T_n$ when $n$ is odd.', E('n+2','$T_n =$')), P('(ii) Write down a formula for $T_n$ when $n$ is even.', E('n+8','$T_n =$')), P('(iii) Find the $20$th and $21$st terms.', N(28,'$T_{20} =$'), N(23,'$T_{21} =$'))],
+   sol:'<p>(i) Odd positions $3,5,7$: $T_n=n+2$.</p><p>(ii) Even positions $10,12,14$: $T_n=n+8$.</p><p>(iii) $T_{20}=28$, $T_{21}=23$.</p>'},
+ {n:29, stem:'Consider the pattern: $$\\begin{aligned}1\\times5+4&=9=3^2\\\\2\\times6+4&=16=4^2\\\\3\\times7+4&=25=5^2\\\\4\\times8+4&=36=6^2\\end{aligned}$$', parts:[
+   P('(i) Write down the next line.', N(5), N(9,'×'), N(49,'+ 4 ='), N(7,'=','²')),
+   P('(ii) Write down the $n$th line.', E('n+4','$n \\times ($',')'), E('n+2','$+\\,4 = ($',')²')),
+   P('(iii) Hence, find $38\\times42+4$.', N(1600)), P('(iv) Hence, find $98\\times102$.', N(9996))],
+   sol:'<p>(i) $5\\times9+4=49=7^2$.</p><p>(ii) $n(n+4)+4=(n+2)^2$.</p><p>(iii) $40^2=1600$.</p><p>(iv) $100^2-4=9996$.</p>'},
+ {n:30, stem:'Consider the pattern: $$\\begin{aligned}2&=1\\times2\\\\2+4&=2\\times3\\\\2+4+6&=3\\times4\\\\2+4+6+8&=4\\times5\\end{aligned}$$', parts:[
+   P('(i) $6$th line: $2+4+\\dots$', N(12,'+ last number'), N(42,'=')), P('(ii) Write the sum in the $n$th line in terms of $n$.', E('n(n+1)')), P('(iii) Hence, find $2+4+6+\\dots+100$.', N(2550)), P('(iv) Can a line have a sum of $100$?', YN('No')), S('Explain your answer to (iv).')],
+   sol:'<p>(i) $2+4+\\dots+12=42$.</p><p>(ii) $n(n+1)$.</p><p>(iii) $n=50$: $50\\times51=2550$.</p><p>(iv) $9\\times10=90$ and $10\\times11=110$, so $100$ is skipped.</p>'},
+ {n:31, stem:'In the sequence $2, 5, 7, 12, 19, \\dots$ each term after the second is the sum of the two terms before it.', parts:[
+   P('(i) Write down the next two terms.', N(31), N(50)), P('(ii) Find the $9$th term.', N(131)), P('(iii) Is $212$ a term of the sequence?', YN('Yes')), S('Explain your answer to (iii).')],
+   sol:'<p>(i) $31, 50$.</p><p>(ii) $2,5,7,12,19,31,50,81,131$.</p><p>(iii) $81+131=212$, the $10$th term.</p>'},
+ {n:32, stem:'Oranges are stacked in a pyramid. With $n$ layers, the number of oranges is $\\dfrac16 n(n+1)(n+2)$.', parts:[
+   P('(i) Find the number of oranges for $1$ to $5$ layers.', N(1), N(4), N(10), N(20), N(35)), P('(ii) How many oranges are there with $10$ layers?', N(220))],
+   sol:'<p>(i) $1, 4, 10, 20, 35$.</p><p>(ii) $\\frac16(10)(11)(12)=220$.</p>'}
+];
+
+// To add a chapter: write its checkpoints and questions like the ones above, then add one line here.
+// Each chapter needs its own storage key.
+const CHAPTERS = [
+ {num:7, title:'Number Sequences', sym:'Tₙ', key:'latsol_ch7_sequences_v2', parts:CH7_PARTS, q:CH7_Q}
+];
+</script>
+
+<!-- ============ ENGINE ============ -->
+<script>
+const TEST = new URLSearchParams(location.search).get('test') === '1' ? '_test' : '';
+let CH, PARTS, Q, KEY;
+const $ = s => document.querySelector(s);
+const app = $('#app'), dlg = $('#dlg');
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+let store;                                // {qNo: {v:{field:value}, checked, self, status}}
+let view = {screen:'home', i:0, cpDone:null, retry:null, filter:'all'};
+function useChapter(n) {
+  CH = CHAPTERS[n]; PARTS = CH.parts; Q = CH.q; KEY = CH.key + TEST; store = load();
+}
+useChapter(0);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+const partOf = q => PARTS.findIndex(p => q.n >= p.q[0] && q.n <= p.q[1]);
+const inPart = p => Q.map((q,i) => partOf(q) === p ? i : -1).filter(i => i >= 0);
+const item = i => (view.retry ? view.retry.draft : store)[Q[i].n] || {v:{}};
+const stat = i => (store[Q[i].n] || {}).status;
+const unmarked = it => !!(it && it.checked && !it.status);
+function count(list = Q.map((q,i) => i)) {
+  const c = {correct:0, wrong:0, blank:0, total:list.length};
+  list.forEach(i => c[stat(i) || 'blank']++);
+  c.done = c.correct + c.wrong;
+  return c;
+}
+
+// All input fields of a question, in page order.
+function fields(q) {
+  const out = [];
+  (q.parts||[]).forEach(p => (p.f||[]).forEach(f => out.push(f)));
+  (q.table||[]).forEach(r => r.forEach(c => typeof c === 'object' && out.push(c)));
+  (q.after||[]).forEach(p => (p.f||[]).forEach(f => out.push(f)));
+  return out;
+}
+const hasSelf = q => [...(q.parts||[]), ...(q.after||[])].some(p => p.self);
+
+// Evaluate a typed number or formula. Only digits, the variable and + - * / ^ ( ) survive the whitelist.
+function evaluate(src, v, x) {
+  let s = String(src).trim().replace(/^[^=]*=/,'').replace(/[−–]/g,'-').replace(/×/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3')
+    .replace(/(\d),(?=\d{3}\b)/g,'$1').replace(/(\d),(\d)/g,'$1.$2')
+    .replace(/(\d+)\s+(\d+)\s*\/\s*(\d+)/g,'($1+$2/$3)').replace(/\s+/g,'');
+  if (v) s = s.replace(new RegExp(v,'gi'), 'x');
+  if (!s || !(v ? /^[\d.x+\-*/^()]+$/ : /^[\d.+\-*/^()]+$/).test(s)) return NaN;
+  s = s.replace(/([\dx)])(?=[x(])/g,'$1*').replace(/(x|\))(?=\d)/g,'$1*').replace(/\^/g,'**').replace(/--/g,'+')
+    .replace(/(^|[(+\-*/])-(x|[\d.]+)\*\*/g,'$1-1*$2**');
+  try { return Function('x', `"use strict";return (${s})`)(x); } catch (e) { return NaN; }
+}
+const same = (a, b) => Math.abs(a - b) < 1e-9;
+
+function isRight(f, val) {
+  if (f.t === 'yn') return val === f.a;
+  if (f.t === 'rule') {
+    const [op, num] = (val || '|').split('|'), k = evaluate(num);
+    if (!op || Number.isNaN(k)) return false;
+    const fn = {add:x=>x+k, sub:x=>x-k, mul:x=>x*k, div:x=>x/k}[op];
+    return f.seq.slice(1).every((t,i) => same(fn(f.seq[i]), t));
+  }
+  if (!val) return false;
+  if (!f.v) return same(evaluate(val), evaluate(f.a));
+  return [1,2,3,5,7].every(x => same(evaluate(val, f.v, x), evaluate(f.a, f.v, x)));
+}
+const filled = (f, val) => f.t === 'rule' ? /^\w+\|.+/.test(val || '') : !!(val || '').trim();
+
+function statusOf(q, it) {
+  if (!it.checked) return undefined;
+  const auto = fields(q).every((f,k) => isRight(f, it.v[k]));
+  if (!auto) return 'wrong';
+  if (hasSelf(q)) return it.self === undefined ? undefined : it.self ? 'correct' : 'wrong';
+  return 'correct';
+}
+
+function put(i, it) {
+  const q = Q[i];
+  it.status = statusOf(q, it);
+  if (view.retry) view.retry.draft[q.n] = it;
+  if (!view.retry || it.checked) { store[q.n] = it; save(); }
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function fieldHTML(f, k, it) {
+  const val = it.v[k] || '', dis = it.checked ? 'disabled' : '';
+  const ok = it.checked ? isRight(f, val) : null;
+  const cls = ok === null ? '' : ok ? 'ok' : 'bad';
+  const mark = ok === null ? '' : `<span class="mark ${ok?'y':'x'}">${ok?'✓':'✕'}</span>`;
+  if (f.t === 'yn') return `<span class="f" role="group" aria-label="Yes or no">${['Yes','No'].map(o =>
+    `<button class="btn small ${val===o?(cls||'on'):''}" data-yn="${k}" data-val="${o}" aria-pressed="${val===o}" ${dis}>${o}</button>`).join('')}${mark}</span>`;
+  if (f.t === 'rule') {
+    const [op, num] = (val || '|').split('|');
+    return `<span class="f"><select class="${cls}" data-rule="${k}" data-half="0" aria-label="Operation" ${dis}>
+      ${[['','choose'],['add','add'],['sub','subtract'],['mul','multiply by'],['div','divide by']].map(([v,t]) => `<option value="${v}" ${op===v?'selected':''}>${t}</option>`).join('')}
+      </select><input type="text" class="${cls}" data-rule="${k}" data-half="1" value="${esc(num)}" aria-label="Number" ${dis}> each time ${mark}</span>`;
+  }
+  return `<span class="f">${f.pre||''}<input type="text" class="${cls} ${f.wide?'wide':''}" data-k="${k}" value="${esc(val)}" aria-label="Answer ${k+1}" autocomplete="off" ${dis}>${f.post||''}${mark}</span>`;
+}
+
+function questionHTML(q, it) {
+  let k = 0;
+  const part = p => p.self
+    ? `<div class="part"><div>${p.text}</div><textarea data-note="${esc(p.text)}" aria-label="Your explanation" placeholder="Write your reasoning here" ${it.checked?'disabled':''}>${esc((it.notes||{})[p.text])}</textarea></div>`
+    : `<div class="part"><div>${p.text}</div><div class="fields">${p.f.map(f => fieldHTML(f, k++, it)).join('')}</div></div>`;
+  let h = `<div>${q.stem}</div>`;
+  if (q.fig) h += `<div class="fig" style="color:#1C1E26">${q.fig}</div>`;
+  (q.parts||[]).forEach(p => h += part(p));
+  if (q.table) h += `<div class="part">${q.tableTitle||''}<div class="scroll"><table>${q.table.map((r,ri) =>
+    `<tr>${r.map(c => { const tag = ri === 0 && q.tableTitle ? 'th' : 'td';
+      return `<${tag}>${typeof c === 'object' ? fieldHTML(c, k++, it) : c}</${tag}>`; }).join('')}</tr>`).join('')}</table></div></div>`;
+  (q.after||[]).forEach(p => h += part(p));
+  return h;
+}
+
+const badge = s => s === 'correct' ? '<span class="mark y">Correct</span>' : s === 'wrong' ? '<span class="mark x">Not yet right</span>' : '<span class="muted">Not answered</span>';
+
+function renderHome() {
+  const current = CHAPTERS.indexOf(CH);
+  const cards = CHAPTERS.map((ch,n) => {
+    useChapter(n); const s = count();
+    return `<article class="chapter p${n%5}">
+      <div class="chapter-top"><div class="meta"><span>Chapter ${ch.num}</span><span>${s.done}/${s.total} done</span></div>
+        <span class="tile" aria-hidden="true">${ch.sym}</span><h2>${ch.title}</h2></div>
+      <ol>${ch.parts.map((p,i) => `<li><i>${i+1}</i>${p.topic} (${p.level.toLowerCase()})</li>`).join('')}</ol>
+      <button class="btn primary" onclick="openChapter(${n})">${s.done === s.total ? 'Review' : s.done ? 'Continue' : 'Start'} Chapter ${ch.num}</button>
+    </article>`;
+  }).join('');
+  useChapter(current);
+  return `<div class="pick"><h1>Choose a chapter</h1><div class="chapters">${cards}</div></div>`;
+}
+function openChapter(n) {
+  useChapter(n);
+  const i = Q.findIndex((q,j) => !stat(j));
+  openPart(i < 0 ? 0 : partOf(Q[i]));
+  scrollTo(0,0);
+}
+
+// Disc seen from above, with a darker side for depth.
+function disc(state, now) {
+  const top = state === 'correct' ? 'var(--accent)' : state === 'wrong' ? '#B8342A' : now ? 'var(--card)' : 'var(--subtle)';
+  const side = state === 'wrong' ? '#8C261F' : state === 'correct' || now ? 'var(--edge)' : 'var(--line2)';
+  const rim = now ? 'var(--accent)' : state ? '#fff' : 'var(--line2)';
+  const mark = state === 'correct' ? '<path d="M34 25l6.5 6 11-11.5"/>' : state === 'wrong' ? '<path d="M36 19l12 12M48 19L36 31"/>' : '';
+  return `<svg viewBox="0 0 84 58" aria-hidden="true"><ellipse cx="42" cy="33" rx="36" ry="19" fill="${side}"/><ellipse cx="42" cy="25" rx="36" ry="19" fill="${top}" stroke="${rim}" stroke-width="${now?3.5:2}"/>
+    <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${mark}</g></svg>`;
+}
+
+function renderPath() {
+  const all = count(), now = PARTS.findIndex((p,k) => { const s = count(inPart(k)); return s.done < s.total; });
+  return `<div class="journey">
+    <div class="banner"><span>Chapter ${CH.num} · ${all.done}/${all.total} done · ${all.correct} correct</span><h2>${CH.title}</h2></div>
+    <div class="path">${PARTS.map((p,k) => { const s = count(inPart(k)), full = s.done === s.total;
+      const state = full ? (s.wrong ? 'wrong' : 'correct') : '';
+      return `<button class="node p${k} ${k===now?'now':''}" style="margin-left:${[0,3,3,0][k%4]}rem" onclick="openCp(${k})">${disc(state, k===now)}
+        <span><b>${p.name}</b><span class="muted">Questions ${p.q[0]}–${p.q[1]} · ${p.level}<br>${s.done}/${s.total} done${s.wrong ? `, ${s.wrong} to fix` : ''}</span></span></button>`; }).join('')}</div>
+    <div class="row actions" style="justify-content:center">${now >= 0 ? `<button class="btn primary" onclick="openCp(${now})">${all.done ? 'Continue' : 'Start'} ${PARTS[now].name}</button>` : ''}
+      ${all.done ? `<button class="btn" onclick="go('summary')">View summary</button><button class="btn" onclick="dlg.showModal()">Reset</button>` : ''}</div>
+  </div>`;
+}
+function openCp(k) {
+  const list = inPart(k), i = list.find(j => !stat(j));
+  openQ(i ?? list[0]);
+  if (i === undefined) { view.cpDone = k; render(); }
+}
+const openPart = pi => { view = {...view, screen:'path', part:pi, retry:null, cpDone:null}; render(); };
+const openQ = i => { view = {screen:'practice', i, cpDone:null, retry:null, filter:'all'}; render(); };
+
+function renderPractice() {
+  const i = view.i, q = Q[i], it = item(i);
+  const pi = view.cpDone ?? partOf(q), list = view.retry ? view.retry.list : inPart(pi);
+  const strip = `<div class="strip">${PARTS.map((p,k) => { const s = count(inPart(k));
+    return `<button onclick="openCp(${k})" class="${!view.retry && k===pi ? 'active' : s.done===s.total ? 'done' : ''}"><b><span class="long">${p.name}</span><span class="short">${p.short}</span></b>${p.level} · ${s.done}/${s.total}</button>`; }).join('')}</div>`;
+  const side = `<aside class="card"><h2>${view.retry ? 'Fixing mistakes' : PARTS[pi].name + ' · ' + PARTS[pi].level}</h2>
+    <div class="dots">${list.map(j => { const s = view.retry ? (view.retry.draft[Q[j].n]||{}).status : stat(j);
+      return `<div class="${s==='correct'?'ok':s==='wrong'?'bad':''} ${j===i && view.cpDone===null?'now':''}">${Q[j].n}</div>`; }).join('')}</div>
+    <p class="muted">${count().correct} of ${Q.length} correct so far</p></aside>`;
+
+  let card;
+  if (view.cpDone !== null) {
+    const s = count(inPart(view.cpDone)), next = PARTS[view.cpDone+1];
+    card = `<div class="card"><h1>${PARTS[view.cpDone].name} ${s.correct === s.total ? 'all correct' : 'finished'}</h1>
+      <div class="score"><div><b>${s.correct}</b>correct</div><div><b>${s.wrong}</b>to fix</div><div><b>${s.blank}</b>left</div></div>
+      <div class="row">${s.wrong ? `<button class="btn" onclick="retry(${view.cpDone})">Retry ${s.wrong} mistake${s.wrong>1?'s':''}</button>` : ''}
+      ${next ? `<button class="btn primary" onclick="nextPart()">Continue to ${next.name}</button>` : `<button class="btn primary" onclick="go('summary')">See summary</button>`}
+      <button class="btn" onclick="go('home')">Take a break</button></div></div>`;
+  } else {
+    const needSelf = it.checked && hasSelf(q);
+    const last = view.retry ? view.retry.step === view.retry.list.length-1 : i === Q.length-1;
+    card = `<div class="card" id="qcard">
+      <div class="qhead"><span><span class="qnum">${q.n}</span> <span class="muted">${PARTS[partOf(q)].level}</span></span>${unmarked(it) ? '<span class="muted">Mark your answer below</span>' : badge(it.status)}</div>
+      ${questionHTML(q, it)}
+      <p class="mark x" id="msg" role="alert" style="margin-top:1rem"></p>
+      ${it.checked ? `<div class="solution"><h2>Worked solution</h2>${q.sol}
+        ${needSelf ? `<p style="margin-top:.75rem"><b style="font-weight:600">Compare your written answer. Was it right?</b></p>
+        <div class="row" style="margin-top:.5rem"><button class="btn small ${it.self===true?'on':''}" onclick="selfMark(true)">Yes, it matches</button><button class="btn small ${it.self===false?'on':''}" onclick="selfMark(false)">Not yet</button></div>` : ''}</div>` : ''}
+      <div class="row actions" style="justify-content:space-between">
+        <button class="btn" onclick="prev()" ${(view.retry ? view.retry.step === 0 : i === 0) ? 'disabled' : ''}>Back</button>
+        <span class="row">${it.checked
+          ? `<button class="btn" onclick="again()">Try again</button><button class="btn primary" onclick="next()" ${needSelf && it.self===undefined ? 'disabled' : ''}>${last ? (view.retry?'Finish':'See summary') : 'Next question'}</button>`
+          : `<button class="btn" onclick="skip()">Skip</button><button class="btn primary" onclick="check()">Check answer</button>`}</span>
+      </div></div>`;
+  }
+  return strip + `<div class="layout">${card}${side}</div>`;
+}
+
+function renderSummary() {
+  const c = count(), f = view.filter;
+  const cards = Q.map((q,i) => {
+    const s = stat(i) || 'blank';
+    if (f !== 'all' && f !== s) return '';
+    const it = store[q.n];
+    return `<article class="card"><div class="qhead"><span class="qnum">${q.n}</span>${badge(stat(i))}</div>
+      ${it && it.checked ? `${questionHTML(q, it)}<div class="solution"><h2>Worked solution</h2>${q.sol}</div>`
+        : `<div>${q.stem}</div><p class="muted" style="margin-top:.75rem">Answer this question to open its solution.</p>`}</article>`;
+  }).join('');
+  return `<div class="stack"><div class="card"><h1>Summary</h1>
+    <div class="score"><div><b>${c.correct}</b>correct</div><div><b>${c.wrong}</b>to fix</div><div><b>${c.blank}</b>left</div></div>
+    ${PARTS.map((p,k) => { const s = count(inPart(k)); return `<p class="muted">${p.name} (${p.level}): ${s.correct} of ${s.total} correct</p>`; }).join('')}
+    <div class="row actions">${c.wrong ? `<button class="btn primary" onclick="retry(null)">Retry ${c.wrong} mistake${c.wrong>1?'s':''}</button>` : ''}
+    ${c.done < Q.length ? `<button class="btn" onclick="start()">Continue practising</button>` : ''}<button class="btn" onclick="dlg.showModal()">Reset all</button></div></div>
+    <div class="row">${[['all','All',c.total],['wrong','To fix',c.wrong],['blank','Left',c.blank],['correct','Correct',c.correct]].map(([id,t,n]) =>
+      `<button class="btn small ${f===id?'on':''}" onclick="view.filter='${id}';render(true)">${t} (${n})</button>`).join('')}</div>
+    ${cards || '<div class="card muted">No questions in this filter.</div>'}</div>`;
+}
+
+function render(keep) {
+  const y = scrollY, el = document.activeElement;
+  const focus = keep && el?.dataset.yn !== undefined ? `[data-yn="${el.dataset.yn}"][data-val="${el.dataset.val}"]` : null;
+  app.className = 'wrap' + (view.screen === 'practice' ? ' p' + (view.cpDone ?? partOf(Q[view.i])) : view.screen === 'path' ? ' p' + CHAPTERS.indexOf(CH) % 5 : '');
+  app.innerHTML = {home:renderHome, path:renderPath, practice:renderPractice, summary:renderSummary}[view.screen]();
+  $('#back-btn').hidden = view.screen === 'home';
+  $('#back-btn').textContent = view.screen === 'path' ? '‹ Chapters' : '‹ Chapter ' + CH.num;
+  renderMathInElement(app, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});
+  scrollTo(0, keep ? y : 0);
+  if (focus) $(focus)?.focus({preventScroll:true});
+}
+
+function back() {
+  if (view.screen === 'path') return go('home');
+  openPart(view.cpDone ?? (view.screen === 'practice' ? partOf(Q[view.i]) : view.part ?? 0));
+}
+function go(screen) { view = {...view, screen, retry:null, cpDone:null, filter:'all'}; render(); }
+function start() {
+  const i = Q.findIndex((q,j) => !stat(j));
+  if (i < 0) return go('summary');
+  view = {screen:'practice', i, cpDone:null, retry:null, filter:'all'}; render();
+}
+function retry(pi) {
+  const list = (pi === null ? Q.map((q,i) => i) : inPart(pi)).filter(i => stat(i) === 'wrong');
+  if (!list.length) return;
+  view = {screen:'practice', i:list[0], cpDone:null, retry:{list, step:0, draft:{}, from:pi}, filter:'all'}; render();
+}
+function check() {
+  const it = item(view.i), q = Q[view.i];
+  const missing = fields(q).map((f,k) => filled(f, it.v[k]) ? -1 : k).filter(k => k >= 0);
+  if (missing.length) {
+    $('#msg').textContent = `Fill in every answer first (${missing.length} still empty). Use Skip to come back later.`;
+    const k = missing[0];
+    $(`#qcard [data-k="${k}"], #qcard [data-rule="${k}"], #qcard [data-yn="${k}"]`)?.focus();
+    return;
+  }
+  it.checked = true; put(view.i, it); render(true);
+}
+function selfMark(v) { const it = item(view.i); it.self = v; put(view.i, it); render(true); }
+function again() {
+  const it = {v:{}, notes:item(view.i).notes};
+  if (view.retry) view.retry.draft[Q[view.i].n] = it;
+  store[Q[view.i].n] = it; save(); render(true);
+}
+function move(step) {
+  const r = view.retry;
+  if (r) { r.step += step; view.i = r.list[r.step]; } else view.i += step;
+  render();
+}
+function prev() { move(-1); }
+function skip() { next(); }
+function next() {
+  const r = view.retry;
+  if (r) {
+    if (r.step < r.list.length-1) return move(1);
+    view.retry = null;
+    if (r.from === null) return go('summary');
+    view.cpDone = r.from; return render();
+  }
+  const pi = partOf(Q[view.i]);
+  if (view.i === inPart(pi).at(-1)) { view.cpDone = pi; return render(); }
+  move(1);
+}
+function nextPart() {
+  const list = inPart(view.cpDone + 1);
+  view.i = list.find(j => !stat(j)) ?? list[0]; view.cpDone = null; render();
+}
+function resetAll() { store = {}; save(); dlg.close(); openPart(0); }
+
+// Answers are saved on every keystroke, without re-rendering (keeps the cursor in place).
+app.addEventListener('input', e => {
+  const t = e.target;
+  if (view.screen !== 'practice') return;
+  const it = item(view.i);
+  if (t.dataset.k !== undefined) it.v[t.dataset.k] = t.value;
+  else if (t.dataset.rule !== undefined) {
+    const parts = (it.v[t.dataset.rule] || '|').split('|'); parts[t.dataset.half] = t.value; it.v[t.dataset.rule] = parts.join('|');
+  } else if (t.dataset.note !== undefined) (it.notes ||= {})[t.dataset.note] = t.value;
+  else return;
+  put(view.i, it);
+});
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-yn]');
+  if (!b || view.screen !== 'practice') return;
+  const it = item(view.i); it.v[b.dataset.yn] = b.dataset.val; put(view.i, it); render(true);
+});
+app.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('input') && !item(view.i).checked) { e.preventDefault(); check(); }
+});
+
+const SCALES = [0.9, 1, 1.12, 1.25];
+let scale = 1;
+try { const s = +localStorage.getItem('latsol_font'); if (localStorage.getItem('latsol_font') !== null && SCALES[s]) scale = s; } catch (e) {}
+function font(d) {
+  scale = Math.max(0, Math.min(SCALES.length-1, scale + d));
+  document.documentElement.style.fontSize = SCALES[scale]*100 + '%';
+  $('#flabel').textContent = Math.round(SCALES[scale]*100) + '%';
+  $('#fdec').disabled = scale === 0; $('#finc').disabled = scale === SCALES.length-1;
+  try { localStorage.setItem('latsol_font', scale); } catch (e) {}
+}
+function theme(flip = true) {
+  const r = document.documentElement;
+  if (flip) { r.classList.toggle('dark'); try { localStorage.setItem('fiso_cbt_theme', r.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {} }
+  $('#theme-btn').textContent = r.classList.contains('dark') ? 'Light mode' : 'Dark mode';
+}
+font(0); theme(false); render();
+</script>
+</body>
+</html>
