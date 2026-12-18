@@ -37,4 +37,8 @@ body{counter-reset:sec}
 .x-fig canvas{display:block;width:100%;height:240px}
 .x-fig figcaption,.x-record{text-wrap:balance}
 .x-fig figcaption{font-size:.8rem;color:var(--ink2);text-align:center;margin-top:8px}
+/* CBT link in a project page body: a button; the duplicate top link is hidden */
+.prose a[href^="/cbt/"]{display:inline-block;margin-top:8px;padding:12px 24px;border-radius:8px;background:var(--accent);color:var(--paper)!important;font-weight:500;text-decoration:none!important;transition:background-color .15s}
+.prose a[href^="/cbt/"]:hover{background:color-mix(in srgb,var(--accent) 85%,black)}
+a.hb-attachment-link[href^="/cbt/"]{display:none}
 </style>
