@@ -1,13 +1,15 @@
 ---
-title: "Latihan Matematika Kelas IV: Pecahan & Pola Gambar/Bilangan"
+title: "Latihan Matematika Kelas IV: Pecahan dan Pola"
 date: 2026-11-30
-summary: "Interactive computer-based test (CBT) with a timer and automatic discussion."
+summary: "Latihan pecahan dan pola gambar/bilangan, dengan timer dan pembahasan otomatis"
 links:
   - type: site
     url: /cbt/asas-kelas4-semester1-cenna/
+    label: "Buka latihan"
+reading_time: false
 tags:
   - School Exam
   - CBT
 ---
 
-Interactive computer-based tryout. [Open the test](/cbt/asas-kelas4-semester1-cenna/).
+Latihan interaktif dengan timer dan pembahasan otomatis. [Buka latihan →](/cbt/asas-kelas4-semester1-cenna/)

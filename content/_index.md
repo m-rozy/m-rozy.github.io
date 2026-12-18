@@ -32,7 +32,7 @@ sections:
       subtitle: ""
       text: |-
         <div class="x-wrap not-prose">
-          <p class="x-record">Students mentored to 10+ gold, 10+ silver and 20+ bronze medals, primary to senior high</p>
+          <p class="x-record">Students coached to 10+ gold, 10+ silver and 20+ bronze medals, from primary to senior high</p>
           <a href="#experience" class="x-row"><b>International olympiad coaching</b><span>Intensive problem-solving training for HKIMO, AMO, SASMO, SEAMO, JISMO, and national mathematics competitions</span></a>
           <a href="#experience" class="x-row"><b>School and Cambridge curricula</b><span>Personalized concept mastery and exam preparation across national and international school mathematics syllabi</span></a>
           <a href="/projects/" class="x-row"><b>Modules and past paper sets</b><span>Tiered worksheets, geometric TikZ diagrams, and curated competition handouts built for structured learning</span></a>

@@ -1,13 +1,15 @@
 ---
-title: "FISO Math Category 6 (Grade 9–10) 2026 — Tryout"
+title: "FISO Category 6, Tryout"
 date: 2026-12-02
-summary: "Interactive computer-based test (CBT) with a timer and automatic discussion."
+summary: "Grade 9–10, FISO Math 2026. Timed, with automatic discussion"
 links:
   - type: site
     url: /cbt/tryout-fiso26-cat6/
+    label: "Open the test"
+reading_time: false
 tags:
   - FISO
   - CBT
 ---
 
-Interactive computer-based tryout. [Open the test](/cbt/tryout-fiso26-cat6/).
+Interactive tryout with a timer and automatic discussion. [Open the test →](/cbt/tryout-fiso26-cat6/)

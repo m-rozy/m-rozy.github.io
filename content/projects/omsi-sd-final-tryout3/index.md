@@ -1,13 +1,15 @@
 ---
-title: "OMSI Final Matematika (SD) — Tryout 3"
+title: "OMSI Elementary Final, Tryout 3"
 date: 2026-12-12
-summary: "Interactive computer-based test (CBT) with a timer and automatic discussion."
+summary: "Elementary school, final round. Timed, with automatic discussion"
 links:
   - type: site
     url: /cbt/tryout-omsi11-sd-3/
+    label: "Open the test"
+reading_time: false
 tags:
   - OMSI
   - CBT
 ---
 
-Interactive computer-based tryout. [Open the test](/cbt/tryout-omsi11-sd-3/).
+Interactive tryout with a timer and automatic discussion. [Open the test →](/cbt/tryout-omsi11-sd-3/)
