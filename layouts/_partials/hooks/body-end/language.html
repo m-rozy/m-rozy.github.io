@@ -1,0 +1,16 @@
+<script>
+// Remember the ID | EN choice, keep the section (#papers etc.) when switching, and show the switch outside the phone menu too.
+(function () {
+  var box = document.querySelector('.page-header .x-lang');
+  if (!box) return;
+  var copy = box.cloneNode(true);
+  copy.classList.add('x-lang-m');
+  document.querySelector('.page-header nav').appendChild(copy);
+  document.querySelectorAll('.x-lang a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { localStorage.setItem('site-lang', a.hreflang); } catch (e) {}
+      a.hash = location.hash;
+    });
+  });
+})();
+</script>

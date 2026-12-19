@@ -1,11 +1,11 @@
 <script>
 // Highlight the navbar link of the homepage section currently in view (default: Bio).
 (function () {
-  if (location.pathname.replace(/\/$/, '') !== '') return;
+  if (!/^\/(id\/?)?$/.test(location.pathname)) return;
   var links = [].slice.call(document.querySelectorAll('header a[data-te-nav-link-ref], nav a[data-te-nav-link-ref]'))
     .map(function (a) {
       var u = new URL(a.href, location.href);
-      if (u.pathname !== '/') return null;
+      if (u.origin !== location.origin || !/^\/(id\/?)?$/.test(u.pathname)) return null;
       return { a: a, id: u.hash ? u.hash.slice(1) : 'about' };
     }).filter(Boolean);
   if (!links.length) return;

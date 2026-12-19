@@ -32,7 +32,6 @@ sections:
       subtitle: ""
       text: |-
         <div class="x-wrap not-prose">
-          <p class="x-record">Students coached to 10+ gold, 10+ silver and 20+ bronze medals, from primary to senior high</p>
           <a href="#experience" class="x-row"><b>International olympiad coaching</b><span>Intensive problem-solving training for HKIMO, AMO, SASMO, SEAMO, JISMO, and national mathematics competitions</span></a>
           <a href="#experience" class="x-row"><b>School and Cambridge curricula</b><span>Personalized concept mastery and exam preparation across national and international school mathematics syllabi</span></a>
           <a href="/projects/" class="x-row"><b>Modules and past paper sets</b><span>Tiered worksheets, geometric TikZ diagrams, and curated competition handouts built for structured learning</span></a>
@@ -48,7 +47,7 @@ sections:
       subtitle: ""
       text: |-
         <div class="x-wrap not-prose">
-          <a href="/jadwal-les/" class="x-row x-schedule"><b>Jadwal Les Privat Matematika →</b><span>Lihat jam yang masih tersedia untuk les privat matematika, olimpiade, dan persiapan SNBT, lalu pilih waktu yang cocok untuk Anda.</span></a>
+          <a href="/jadwal-les/" class="x-row x-schedule"><b>Private math lesson schedule →</b><span>See which hours are still open for private math, olympiad, and SNBT lessons, then pick a time that suits you. The schedule page is in Indonesian.</span></a>
         </div>
     design:
       columns: "1"
@@ -76,9 +75,9 @@ sections:
     id: cbt-demo
     content:
       title: Interactive CBT Simulation
-      subtitle: Contoh Simulasi Ujian Olimpiade Matematika Berbasis Web
+      subtitle: Sample web-based math olympiad exams
       text: |-
-        Orang tua dan siswa dapat mencoba langsung simulasi ujian (*Computer-Based Test*) interaktif, lengkap dengan penghitung waktu dan pembahasan otomatis. Pilih tryout FISO, Copernicus, OMSI, dan latihan sekolah di [halaman Projects](/projects/).
+        Parents and students can try an interactive computer-based test right away, with a timer and an answer key. Choose a FISO, Copernicus, OMSI, JISMO, or school practice test on the [Projects page](/projects/).
 
     design:
       columns: '1'

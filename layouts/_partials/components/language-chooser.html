@@ -1,0 +1,7 @@
+{{/* ID | EN links instead of the theme's dropdown. The choice is remembered (see head-start/language.html). */}}
+{{- $page := .page -}}
+<div class="x-lang" role="group" aria-label="{{ T "languages" }}">
+  {{- range sort $page.AllTranslations "Lang" "desc" -}}
+    <a href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}" title="{{ cond (eq .Lang "id") "Bahasa Indonesia" "English" }}"{{ if eq .Lang $page.Lang }} aria-current="true"{{ end }}>{{ upper .Lang }}</a>
+  {{- end -}}
+</div>

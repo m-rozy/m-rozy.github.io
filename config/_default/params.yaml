@@ -28,7 +28,7 @@ hugoblox:
     theme_toggle: true
   footer:
     style: minimal
-    language_switcher: true
+    language_switcher: false # the header switch (ID | EN) remembers the choice, this list does not
   copyright:
     notice: © {year} {name}
   content:

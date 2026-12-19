@@ -1,3 +1,4 @@
+{{- $id := eq .Lang "id" -}}
 <script>
 // Figure from my own paper under the bio (homepage only).
 (function () {
@@ -5,7 +6,7 @@
   if (!about) return;
   var fig = document.createElement('figure');
   fig.className = 'x-fig';
-  fig.innerHTML = '<img src="/images/bifurcation.webp" width="1920" height="1200" alt="Bifurcation diagram and largest Lyapunov exponent of a discrete fractional logistic map with feedback control, showing period doubling into chaos as h grows" loading="lazy"><figcaption>Period doubling into chaos, from my research on the logistic map. Shaded blue marks chaos</figcaption>';
+  fig.innerHTML = '<img src="/images/bifurcation.webp" width="1920" height="1200" alt="{{ if $id }}Diagram bifurkasi dan eksponen Lyapunov terbesar dari pemetaan logistik fraksional diskret dengan kontrol umpan balik, yang menunjukkan period doubling menuju chaos saat h membesar{{ else }}Bifurcation diagram and largest Lyapunov exponent of a discrete fractional logistic map with feedback control, showing period doubling into chaos as h grows{{ end }}" loading="lazy"><figcaption>{{ if $id }}Period doubling menuju chaos, dari penelitian saya tentang pemetaan logistik. Arsiran biru menandai daerah chaos{{ else }}Period doubling into chaos, from my research on the logistic map. Shaded blue marks chaos{{ end }}</figcaption>';
   about.appendChild(fig);
 })();
 </script>

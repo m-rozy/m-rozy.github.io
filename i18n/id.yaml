@@ -1,0 +1,12 @@
+- id: present
+  translation: Sekarang
+- id: minute_read
+  translation: menit baca
+- id: figure
+  translation: 'Gambar %d:'
+- id: btn_copied
+  translation: Tersalin
+- id: awards
+  translation: Penghargaan
+- id: peer_reviewed
+  translation: Telah ditelaah sejawat

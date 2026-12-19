@@ -1,0 +1,10 @@
+{{- if and .IsHome (eq .Lang "en") }}
+<script>
+// First visit: Indonesian browsers get /id/. A choice made with ID | EN always wins.
+(function () {
+  var pick = null;
+  try { pick = localStorage.getItem('site-lang'); } catch (e) {}
+  if (pick ? pick === 'id' : /^(id|in)\b/i.test(navigator.language || '')) location.replace('/id/' + location.search + location.hash);
+})();
+</script>
+{{- end }}

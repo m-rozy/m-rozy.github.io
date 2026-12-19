@@ -1,11 +1,11 @@
 ---
-title: "Ujian Semester Matematika Kelas 11"
+title: "Grade 11 Semester Exam Practice"
 date: 2026-12-06
-summary: "Latihan ujian semester dengan timer dan pembahasan otomatis"
+summary: "Semester exam practice. Timed, with automatic discussion"
 links:
   - type: site
     url: /cbt/tryout-uas-mtk11/
-    label: "Buka latihan"
+    label: "Open the test"
 reading_time: false
 image:
   filename: shot-2-exam.jpg
@@ -16,11 +16,11 @@ tags:
 ---
 
 <div class="x-shots">
-<figure><img src="shot-1-start.jpg" alt="Tampilan awal" loading="lazy"><figcaption>Tampilan awal</figcaption></figure>
-<figure><img src="shot-2-exam.jpg" alt="Mengerjakan soal" loading="lazy"><figcaption>Mengerjakan soal</figcaption></figure>
-<figure><img src="shot-3-result.jpg" alt="Laporan nilai" loading="lazy"><figcaption>Laporan nilai</figcaption></figure>
+<figure><img src="shot-1-start.jpg" alt="Start screen" loading="lazy"><figcaption>Start screen</figcaption></figure>
+<figure><img src="shot-2-exam.jpg" alt="Taking the test" loading="lazy"><figcaption>Taking the test</figcaption></figure>
+<figure><img src="shot-3-result.jpg" alt="Score report" loading="lazy"><figcaption>Score report</figcaption></figure>
 </div>
 
-<p class="x-note">Screenshot dari percobaan demo dengan nama contoh.</p>
+<p class="x-note">Screenshots are from a demo run with a sample name.</p>
 
-[Buka latihan →](/cbt/tryout-uas-mtk11/)
+[Open the test →](/cbt/tryout-uas-mtk11/)

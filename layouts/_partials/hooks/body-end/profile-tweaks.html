@@ -2,11 +2,11 @@
 // Template quirks: aria-label shows the raw icon name, and Education is rendered twice on the homepage.
 (function () {
   document.querySelectorAll('a[aria-label][title]').forEach(function (a) { a.setAttribute('aria-label', a.title); });
-  if (location.pathname.replace(/\/$/, '') !== '') return;
+  if (!/^\/(id\/?)?$/.test(location.pathname)) return;
   var exp = document.getElementById('experience');
   if (!exp) return;
   [].slice.call(exp.querySelectorAll('h2')).forEach(function (h) {
-    if (h.textContent.trim() === 'Education' && h.parentElement.classList.contains('w-full')) h.parentElement.remove();
+    if (/^(Education|Pendidikan)$/.test(h.textContent.trim()) && h.parentElement.classList.contains('w-full')) h.parentElement.remove();
   });
 })();
 </script>
