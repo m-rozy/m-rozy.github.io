@@ -427,7 +427,7 @@
         <dl class="border-y border-[#E2E2DE] dark:border-[#30323D] divide-y divide-[#E2E2DE] dark:divide-[#30323D] text-sm">
           <div class="flex justify-between gap-4 py-1"><dt class="text-[#666973] dark:text-[#9A9DA8]">Soal</dt><dd class="text-right tabular-nums">10 isian singkat</dd></div>
           <div class="flex justify-between gap-4 py-1"><dt class="text-[#666973] dark:text-[#9A9DA8]">Waktu</dt><dd class="text-right tabular-nums">40 menit</dd></div>
-          <div class="flex justify-between gap-4 py-1"><dt class="text-[#666973] dark:text-[#9A9DA8]">Nilai</dt><dd class="text-right tabular-nums">Benar +4, salah −1, kosong 0</dd></div>
+          <div class="flex justify-between gap-4 py-1"><dt class="text-[#666973] dark:text-[#9A9DA8]">Nilai</dt><dd class="text-right tabular-nums">Benar +4, salah atau kosong 0</dd></div>
           <div class="flex justify-between gap-4 py-1"><dt class="text-[#666973] dark:text-[#9A9DA8]">Bahasa soal</dt><dd class="text-right tabular-nums">Inggris dan Indonesia</dd></div>
           <div class="flex justify-between gap-4 py-1"><dt class="text-[#666973] dark:text-[#9A9DA8]">Jawaban</dt><dd class="text-right tabular-nums">Angka saja, tanpa satuan</dd></div>
         </dl>
@@ -665,7 +665,7 @@
             <div id="res-count-correct" class="font-mono text-2xl sm:text-3xl font-bold text-[#047857] dark:text-[#34d399] mt-0.5">0</div>
           </div>
           <div class="bg-rose-50/70 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/60 rounded-2xl p-3.5">
-            <div class="text-xs font-bold text-[#be123c] dark:text-[#fb7185] uppercase">Salah (−1)</div>
+            <div class="text-xs font-bold text-[#be123c] dark:text-[#fb7185] uppercase">Salah (0)</div>
             <div id="res-count-wrong" class="font-mono text-2xl sm:text-3xl font-bold text-[#be123c] dark:text-[#fb7185] mt-0.5">0</div>
           </div>
           <div class="bg-[#F7F7F5] dark:bg-[#242630] border border-[#E2E2DE] dark:border-[#30323D] rounded-2xl p-3.5">
@@ -1474,7 +1474,7 @@
         else { wrong++; st.wrong++; }
       });
 
-      const totalPoints = correct * 4 - wrong;
+      const totalPoints = correct * 4;
       const percentage = Math.round((totalPoints / maxPoints) * 100);
 
       document.getElementById('exam-screen').classList.add('hidden');
@@ -1565,7 +1565,7 @@
           statusBadge = '<span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-[#047857] dark:text-[#34d399] text-xs font-bold">✓ Benar (+4)</span>';
           cardBorder = 'border-emerald-300 dark:border-emerald-800/70';
         } else {
-          statusBadge = '<span class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-[#be123c] dark:text-[#fb7185] text-xs font-bold">✕ Salah (−1)</span>';
+          statusBadge = '<span class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-[#be123c] dark:text-[#fb7185] text-xs font-bold">✕ Salah (0)</span>';
           cardBorder = 'border-rose-300 dark:border-rose-800/70';
         }
 
