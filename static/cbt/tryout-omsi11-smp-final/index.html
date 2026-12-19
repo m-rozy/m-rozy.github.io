@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tryout CBT — OMSI Final Matematika (Level SMP)</title>
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Inter (UI Sans), JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['IBM Plex Sans', 'sans-serif'],
+            sans: ['IBM Plex Sans', 'sans-serif'],
+            mono: ['IBM Plex Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Early Theme Initialization (Defaults to Light Mode on First Visit) -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('fiso_cbt_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- KaTeX CSS & JS for Crisp Math Notation -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --q-font-scale: 1;
+      --bg-page: #F7F7F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EFEFEC;
+      --text-primary: #09090b;
+      --text-secondary: #4C4F59;
+      --text-muted: #666973;
+      --border-main: #E2E2DE;
+      --border-strong: #CDCDC8;
+      --accent-main: #27458F;
+      --accent-hover: #1B3270;
+      --accent-tint: #EEF1F8;
+      --accent-border: #C5CDE6;
+      --watermark-color: rgba(39, 69, 143, 0.065);
+      --stem-en-color: #000000;
+      --stem-id-color: #1C1E26;
+      --option-text-color: #000000;
+    }
+
+    html.dark {
+      --bg-page: #121318;
+      --bg-card: #1C1E26;
+      --bg-subtle: #242630;
+      --text-primary: #F7F7F5;
+      --text-secondary: #9A9DA8;
+      --text-muted: #666973;
+      --border-main: #30323D;
+      --border-strong: #4C4F59;
+      --accent-main: #9DB1F0;
+      --accent-hover: #3A5BB0;
+      --accent-tint: rgba(157, 177, 240, 0.12);
+      --accent-border: rgba(157, 177, 240, 0.35);
+      --watermark-color: rgba(157, 177, 240, 0.07);
+      --stem-en-color: #ffffff;
+      --stem-id-color: #e7e5e4;
+      --option-text-color: #fafafa;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .font-editorial {
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+    .katex-display {
+      margin: 0.65em 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.25rem 0;
+    }
+    .math-content {
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      line-height: 1.72;
+    }
+
+    /* High-Contrast Bilingual Stem Typography */
+    #q-stem-container,
+    .review-stem {
+      color: var(--stem-id-color);
+    }
+    #q-stem-container .stem-en,
+    .review-stem .stem-en {
+      font-weight: 700;
+      font-style: normal;
+      color: var(--stem-en-color);
+    }
+    #q-stem-container .stem-id,
+    .review-stem .stem-id {
+      font-weight: 400;
+      font-style: normal;
+      color: var(--stem-id-color);
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .option-text {
+      color: var(--option-text-color);
+    }
+
+    /* Scalable Question Typography Controlled by A- / A+ */
+    .scalable-stem {
+      font-size: calc(1.02rem * var(--q-font-scale));
+      line-height: 1.72;
+    }
+    @media (min-width: 640px) {
+      .scalable-stem {
+        font-size: calc(1.08rem * var(--q-font-scale));
+      }
+    }
+
+    .bg-grid-paper {
+      background-color: var(--bg-card);
+    }
+    .math-watermark {
+      color: var(--watermark-color);
+    }
+
+    .ribbon-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .ribbon-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .ribbon-scroll::-webkit-scrollbar-thumb {
+      background: rgba(120, 113, 108, 0.35);
+      border-radius: 9999px;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Interactive Clickable Diagram Wrapper — Always Crisp Light Canvas */
+    .diagram-zoomable {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      border-radius: 0.875rem;
+      padding: 0.75rem;
+      background-color: #FFFFFF;
+      border: 1px solid #CDCDC8;
+      box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .diagram-zoomable:hover {
+      transform: translateY(-1px);
+      border-color: #27458F;
+      box-shadow: 0 10px 24px -6px rgba(39, 69, 143, 0.22);
+    }
+    .diagram-zoom-badge {
+      margin-top: 0.45rem;
+      font-size: 11px;
+      font-weight: 700;
+      color: #27458F;
+      background-color: #EEF1F8;
+      border: 1px solid #C5CDE6;
+      padding: 0.2rem 0.75rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background-color 0.15s ease;
+    }
+    .diagram-zoomable:hover .diagram-zoom-badge {
+      background-color: #DEE3F2;
+    }
+
+    /* Proportional Scaling Inside Lightbox */
+    #lightbox-content-stage {
+      min-width: 0;
+      min-height: 0;
+    }
+    #lightbox-content-stage > svg {
+      width: clamp(280px, 66vw, 620px) !important;
+      max-width: 84vw !important;
+      height: auto !important;
+      max-height: 66vh !important;
+      flex-shrink: 0;
+    }
+    #lightbox-content-stage.zoomed-15x > svg {
+      width: clamp(420px, 95vw, 930px) !important;
+      max-width: none !important;
+      max-height: none !important;
+    }
+
+    /* =========================================================================
+       PRINT / SAVE AS PDF STYLESHEET (@media print)
+       ========================================================================= */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 12mm;
+      }
+
+      html,
+      html.dark,
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print,
+      #toast-container,
+      #modal-overlay,
+      #pause-overlay,
+      #image-lightbox,
+      .diagram-zoom-badge {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      #result-screen {
+        display: block !important;
+      }
+
+      #result-screen main {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+
+      .bg-grid-paper {
+        background-image: none !important;
+        background-color: #ffffff !important;
+      }
+
+      #result-screen article,
+      #result-screen section,
+      #result-screen .rounded-3xl,
+      #result-screen .rounded-2xl {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border-color: #d4d4d8 !important;
+        box-shadow: none !important;
+      }
+
+      .stem-en,
+      .stem-id,
+      #q-stem-container,
+      .review-stem,
+      .option-text,
+      .solution-box {
+        color: #000000 !important;
+      }
+
+      #res-score-box {
+        background-color: #f4f4f5 !important;
+        color: #000000 !important;
+        border: 1.5px solid #18181b !important;
+      }
+      #res-score-box * {
+        color: #000000 !important;
+      }
+
+      .topic-bar-track {
+        background-color: #e4e4e7 !important;
+        border-color: #a1a1aa !important;
+      }
+      .topic-bar-fill {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .review-option-key {
+        background-color: #ecfdf5 !important;
+        border-color: #10b981 !important;
+        color: #000000 !important;
+      }
+      .review-option-wrong {
+        background-color: #fff1f2 !important;
+        border-color: #f43f5e !important;
+        color: #000000 !important;
+      }
+
+      .diagram-zoomable {
+        cursor: default !important;
+        box-shadow: none !important;
+        border: 1px solid #d4d4d8 !important;
+        background-color: #ffffff !important;
+      }
+
+      .print-avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#DEE3F2] selection:text-[#1B3270] dark:selection:bg-[#9DB1F0]/15 dark:selection:text-[#C5CDE6]">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="no-print fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-2 sm:px-0"></div>
+
+  <!-- Confirmation / Info / Answer Key Modal -->
+  <div id="modal-overlay" onclick="if(event.target===this) closeModal()" class="no-print fixed inset-0 bg-[#1C1E26]/70 dark:bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div id="modal-dialog-box" class="bg-[#FFFFFF] dark:bg-[#1C1E26] rounded-3xl shadow-xl border border-[#E2E2DE] dark:border-[#30323D] max-w-md w-full p-6 fade-in">
+      <div class="flex items-start justify-between gap-4 mb-3">
+        <h3 id="modal-title" class="font-editorial text-xl font-bold text-[#1C1E26] dark:text-[#F7F7F5]">Konfirmasi</h3>
+        <button onclick="closeModal()" aria-label="Tutup dialog" class="text-[#666973] hover:text-[#1C1E26] dark:text-[#9A9DA8] dark:hover:text-[#F7F7F5] p-1 rounded-lg transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="text-sm text-[#4C4F59] dark:text-[#9A9DA8] space-y-3 mb-6 leading-relaxed"></div>
+      <div id="modal-actions" class="flex flex-wrap justify-end gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay Modal -->
+  <div id="pause-overlay" class="no-print fixed inset-0 bg-[#1C1E26]/90 dark:bg-black/90 backdrop-blur-md z-40 hidden items-center justify-center p-4">
+    <div class="bg-[#FFFFFF] dark:bg-[#1C1E26] rounded-3xl border border-[#E2E2DE] dark:border-[#30323D] shadow-2xl max-w-md w-full p-7 text-center space-y-5 fade-in">
+      <div class="w-14 h-14 rounded-3xl bg-[#EEF1F8] dark:bg-[#9DB1F0]/15 border border-[#C5CDE6] dark:border-[#9DB1F0]/30 text-[#27458F] dark:text-[#9DB1F0] flex items-center justify-center mx-auto">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div class="space-y-1.5">
+        <h3 class="font-editorial text-2xl font-bold text-[#1C1E26] dark:text-[#F7F7F5]">Tryout Dijeda</h3>
+        <p class="text-sm text-[#4C4F59] dark:text-[#9A9DA8]">Waktu ujian sementara dihentikan dan tampilan soal disembunyikan. Klik tombol di bawah untuk melanjutkan mengerjakan.</p>
+      </div>
+      <div class="bg-[#EFEFEC] dark:bg-[#242630] border border-[#E2E2DE] dark:border-[#30323D] rounded-2xl py-2.5 px-4 font-mono text-lg font-bold text-[#1C1E26] dark:text-[#F7F7F5]">
+        Sisa Waktu: <span id="pause-remaining-text">40 : 00</span>
+      </div>
+      <button onclick="togglePauseExam()" class="w-full py-3.5 rounded-2xl bg-[#27458F] hover:bg-[#1B3270] dark:bg-[#9DB1F0] dark:hover:bg-[#3A5BB0] text-white dark:text-[#121318] font-bold text-sm transition cursor-pointer">
+        ▶ Lanjutkan Mengerjakan
+      </button>
+    </div>
+  </div>
+
+  <!-- Fullscreen / Enlarged Image Lightbox Modal -->
+  <div id="image-lightbox" onclick="closeDiagramLightbox(event)" class="no-print fixed inset-0 bg-[#1C1E26]/85 dark:bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div id="lightbox-dialog" onclick="event.stopPropagation()" class="bg-[#FFFFFF] dark:bg-[#1C1E26] rounded-3xl shadow-2xl border border-[#E2E2DE] dark:border-[#30323D] w-full max-w-4xl max-h-[94vh] flex flex-col overflow-hidden fade-in">
+      <div class="px-4 sm:px-6 py-3.5 bg-[#F7F7F5] dark:bg-[#242630] border-b border-[#E2E2DE] dark:border-[#30323D] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-0.5 rounded-md bg-[#27458F] dark:bg-[#9DB1F0] text-white dark:text-[#121318] text-xs font-bold tracking-wider">ZOOM</span>
+          <span id="lightbox-title" class="font-editorial font-bold text-base text-[#1C1E26] dark:text-[#F7F7F5]">Pratinjau Gambar Soal</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-toggle-zoom-scale" onclick="toggleLightboxZoomScale()" class="px-3 py-1.5 rounded-2xl bg-[#EEF1F8] hover:bg-[#DEE3F2] dark:bg-[#9DB1F0]/15 dark:hover:bg-[#9DB1F0]/25 text-[#27458F] dark:text-[#9DB1F0] border border-[#C5CDE6] dark:border-[#9DB1F0]/35 text-xs font-bold transition cursor-pointer">
+            🔍 Perbesar 1.5×
+          </button>
+          <button type="button" id="btn-native-fullscreen" onclick="toggleNativeFullscreen()" class="px-3 py-1.5 rounded-2xl bg-white hover:bg-[#EFEFEC] dark:bg-[#1C1E26] dark:hover:bg-[#30323D] text-[#1C1E26] dark:text-[#F7F7F5] border border-[#E2E2DE] dark:border-[#4C4F59] text-xs font-bold transition cursor-pointer">
+            ⛶ Layar Penuh
+          </button>
+          <button type="button" onclick="closeDiagramLightbox()" class="px-3 py-1.5 rounded-2xl bg-[#1C1E26] hover:bg-[#44403c] dark:bg-[#F7F7F5] dark:hover:bg-[#d6d0c4] text-white dark:text-[#121318] text-xs font-bold transition cursor-pointer">
+            ✕ Tutup
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-auto p-5 sm:p-8 flex items-center justify-center bg-[#F7F7F5] dark:bg-[#121318] min-h-[280px]">
+        <div class="bg-[#FFFFFF] border border-[#CDCDC8] rounded-3xl p-5 sm:p-7 shadow-sm flex items-center justify-center m-auto">
+          <div id="lightbox-content-stage" class="transition-all duration-200 flex flex-wrap items-center justify-center gap-4"></div>
+        </div>
+      </div>
+
+      <div class="px-5 py-2.5 bg-[#F7F7F5] dark:bg-[#242630] border-t border-[#E2E2DE] dark:border-[#30323D] text-center text-[11px] font-medium text-[#4C4F59] dark:text-[#9A9DA8]">
+        Klik area gelap di luar kotak atau tekan <kbd class="px-1.5 py-0.5 bg-white dark:bg-[#1C1E26] border border-[#E2E2DE] dark:border-[#4C4F59] rounded text-[#1C1E26] dark:text-[#F7F7F5] font-mono">Esc</kbd> untuk menutup
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 1: LANDING / IDENTITAS PESERTA (2-COLUMN EDITORIAL SPLIT)      -->
+  <!-- ===================================================================== -->
+  <div id="landing-screen" class="flex-1 flex flex-col">
+    <header class="border-b border-[#E2E2DE] dark:border-[#30323D]">
+      <div class="max-w-5xl mx-auto px-6 py-2 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <span class="font-semibold block">Tryout OMSI Final</span>
+          <p class="text-xs text-[#666973] dark:text-[#9A9DA8]">Disusun oleh Mohammad Fahrurrozy, <a class="underline" href="https://www.threads.com/@mrozy.math" target="_blank" rel="noopener">@mrozy.math</a></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleTheme()" aria-label="Ganti tema gelap atau terang" class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-[#EFEFEC] hover:bg-[#E2E2DE] dark:bg-[#1C1E26] dark:hover:bg-[#30323D] text-[#1C1E26] dark:text-[#F7F7F5] border border-[#E2E2DE] dark:border-[#30323D] text-xs font-semibold transition cursor-pointer">
+            <span class="theme-icon"></span><span class="theme-label hidden sm:inline">Mode gelap</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="flex-1 max-w-5xl w-full mx-auto px-6 py-4 sm:py-6 grid lg:grid-cols-2 gap-8 lg:gap-12 items-start content-start">
+      <form onsubmit="handleStartExam(event)" class="space-y-4 max-w-md w-full">
+        <div class="space-y-2">
+          <h1 class="text-2xl sm:text-3xl font-semibold leading-tight">OMSI Final Matematika (Level SMP)</h1>
+          <p class="text-sm leading-relaxed text-[#4C4F59] dark:text-[#CDCDC8]">Latihan seperti ujian asli. Kunci, pembahasan, dan tabel sumber konsep muncul setelah jawaban dikumpulkan.</p>
+        </div>
+        <dl class="border-y border-[#E2E2DE] dark:border-[#30323D] divide-y divide-[#E2E2DE] dark:divide-[#30323D] text-sm">
+          <div class="flex justify-between gap-4 py-1"><dt class="text-[#666973] dark:text-[#9A9DA8]">Soal</dt><dd class="text-right tabular-nums">10 isian singkat</dd></div>
+          <div class="flex justify-between gap-4 py-1"><dt class="text-[#666973] dark:text-[#9A9DA8]">Waktu</dt><dd class="text-right tabular-nums">40 menit</dd></div>
+          <div class="flex justify-between gap-4 py-1"><dt class="text-[#666973] dark:text-[#9A9DA8]">Nilai</dt><dd class="text-right tabular-nums">Benar +4, salah atau kosong 0</dd></div>
+          <div class="flex justify-between gap-4 py-1"><dt class="text-[#666973] dark:text-[#9A9DA8]">Bahasa soal</dt><dd class="text-right tabular-nums">Inggris dan Indonesia</dd></div>
+          <div class="flex justify-between gap-4 py-1"><dt class="text-[#666973] dark:text-[#9A9DA8]">Jawaban</dt><dd class="text-right tabular-nums">Angka saja, tanpa satuan</dd></div>
+        </dl>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="block text-sm font-medium">Nama peserta
+            <input type="text" id="input-student-name" required oninput="document.getElementById('sheet-name').textContent=this.value" class="mt-1 w-full px-3 py-2 rounded-2xl bg-white dark:bg-[#1C1E26] border border-[#CDCDC8] dark:border-[#4C4F59] outline-none focus:border-[#27458F] dark:focus:border-[#9DB1F0] text-base" /></label>
+          <label class="block text-sm font-medium">Kelas (boleh kosong)
+            <input type="text" id="input-student-class" class="mt-1 w-full px-3 py-2 rounded-2xl bg-white dark:bg-[#1C1E26] border border-[#CDCDC8] dark:border-[#4C4F59] outline-none focus:border-[#27458F] dark:focus:border-[#9DB1F0] text-base" /></label>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-[#27458F] hover:bg-[#1B3270] text-white font-semibold cursor-pointer">Mulai tryout</button>
+        <p class="text-xs text-[#666973] dark:text-[#9A9DA8]">Latihan mandiri buatan sendiri, tidak berafiliasi dengan penyelenggara resmi OMSI.</p>
+      </form>
+      <div aria-hidden="true" class="hidden md:block justify-self-center bg-white text-[#2B3566] rounded-2xl border border-[#C5CDE6] p-5 space-y-3 w-full max-w-md">
+        <div class="flex items-end justify-between border-b-2 border-[#27458F] pb-2">
+          <span class="font-semibold">Lembar jawaban</span><span class="text-xs">OMSI Final SMP</span>
+        </div>
+        <div class="text-xs">Nama<div id="sheet-name" class="h-7 border-b border-[#9AA6C8] text-lg truncate" style="font-family: cursive"></div></div>
+        <div class="grid grid-cols-5 gap-2">
+          <div class="text-xs tabular-nums">1<div class="h-7 mt-1 rounded border border-[#9AA6C8]"></div></div><div class="text-xs tabular-nums">2<div class="h-7 mt-1 rounded border border-[#9AA6C8]"></div></div><div class="text-xs tabular-nums">3<div class="h-7 mt-1 rounded border border-[#9AA6C8]"></div></div><div class="text-xs tabular-nums">4<div class="h-7 mt-1 rounded border border-[#9AA6C8]"></div></div><div class="text-xs tabular-nums">5<div class="h-7 mt-1 rounded border border-[#9AA6C8]"></div></div>
+          <div class="text-xs tabular-nums">6<div class="h-7 mt-1 rounded border border-[#9AA6C8]"></div></div><div class="text-xs tabular-nums">7<div class="h-7 mt-1 rounded border border-[#9AA6C8]"></div></div><div class="text-xs tabular-nums">8<div class="h-7 mt-1 rounded border border-[#9AA6C8]"></div></div><div class="text-xs tabular-nums">9<div class="h-7 mt-1 rounded border border-[#9AA6C8]"></div></div><div class="text-xs tabular-nums">10<div class="h-7 mt-1 rounded border border-[#9AA6C8]"></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 2: ACTIVE CBT EXAM INTERFACE                                   -->
+  <!-- ===================================================================== -->
+  <div id="exam-screen" class="hidden flex-1 flex flex-col pb-20 lg:pb-0">
+    <header class="bg-white/95 dark:bg-[#121318]/95 text-[#1C1E26] dark:text-[#F7F7F5] sticky top-0 z-30 shadow-xs border-b border-[#E2E2DE] dark:border-[#30323D]">
+      <div class="max-w-4xl lg:max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="font-bold text-xs sm:text-sm uppercase tracking-wide truncate">TRYOUT OMSI FINAL (SMP)</h2>
+              
+            </div>
+            <p id="header-participant-info" class="text-[11px] sm:text-xs text-[#666973] dark:text-[#9A9DA8] truncate">Peserta</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-2.5 ml-auto">
+          <button type="button" onclick="toggleTheme()" aria-label="Ganti tema gelap atau terang"
+            class="theme-toggle-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-2xl bg-[#EFEFEC] hover:bg-[#E2E2DE] dark:bg-[#1C1E26] dark:hover:bg-[#30323D] text-[#1C1E26] dark:text-[#F7F7F5] text-xs font-semibold border border-[#E2E2DE] dark:border-[#30323D] transition cursor-pointer whitespace-nowrap">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-label">Mode Gelap</span>
+          </button>
+
+          <div id="timer-pill" class="px-3.5 py-1.5 rounded-2xl bg-[#EFEFEC] dark:bg-[#1C1E26] border border-[#E2E2DE] dark:border-[#30323D] font-mono font-bold text-sm sm:text-base text-[#1C1E26] dark:text-[#F7F7F5] tracking-wider transition-colors">
+            40 : 00
+          </div>
+
+          <button onclick="togglePauseExam()" class="px-3 py-1.5 rounded-2xl bg-[#EFEFEC] hover:bg-[#E2E2DE] dark:bg-[#1C1E26] dark:hover:bg-[#30323D] text-[#1C1E26] dark:text-[#F7F7F5] text-xs font-semibold border border-[#E2E2DE] dark:border-[#30323D] transition flex items-center gap-1.5 cursor-pointer">
+            <span class="w-4 h-4 rounded bg-[#27458F] dark:bg-[#9DB1F0] text-white dark:text-[#121318] inline-flex items-center justify-center text-[9px] font-black">❚❚</span>
+            <span>Jeda</span>
+          </button>
+
+          <button onclick="confirmFinishExam()" class="px-3.5 py-1.5 rounded-2xl bg-[#1B3270] hover:bg-[#27458F] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+            Selesai
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full h-1 bg-[#E2E2DE] dark:bg-[#1C1E26] overflow-hidden">
+        <div id="exam-progress-bar" class="h-full bg-[#3A5BB0] dark:bg-[#9DB1F0] transition-all duration-300 ease-out" style="width: 0%;"></div>
+      </div>
+    </header>
+
+    <main class="max-w-4xl lg:max-w-6xl w-full mx-auto px-4 py-4 sm:py-6 flex-1 flex flex-col gap-4 sm:gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start lg:gap-6">
+      <!-- Top Horizontal Number Navigation Ribbon -->
+      <section id="nav-panel-aside" aria-label="Navigasi nomor soal" class="lg:order-2 lg:sticky lg:top-[5.25rem] bg-[#FFFFFF] dark:bg-[#1C1E26] rounded-3xl border border-[#E2E2DE] dark:border-[#30323D] px-4 py-3.5 lg:p-5 space-y-3">
+        <div class="flex flex-wrap lg:flex-col lg:items-stretch items-center justify-between gap-2 lg:gap-3">
+          <div class="flex items-center justify-between gap-2.5">
+            <span class="font-editorial font-bold text-[#1C1E26] dark:text-[#F7F7F5] text-sm sm:text-base">Nomor soal</span>
+            <span id="nav-progress-badge" class="px-2.5 py-0.5 rounded-full bg-[#EEF1F8] dark:bg-[#9DB1F0]/12 border border-[#C5CDE6] dark:border-[#9DB1F0]/30 text-[#27458F] dark:text-[#9DB1F0] font-mono text-[11px] font-bold">0 / 10 Dijawab</span>
+          </div>
+
+          <div class="hidden sm:flex flex-wrap items-center gap-3 text-[11px] font-semibold text-[#4C4F59] dark:text-[#9A9DA8]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-[#27458F] dark:bg-[#9DB1F0] inline-block shrink-0"></span>
+              <span>Dijawab</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-[#fef3c7] dark:bg-[#78350f]/60 border border-[#f59e0b] inline-block shrink-0"></span>
+              <span>Ragu</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-[#FFFFFF] dark:bg-[#242630] border border-[#CDCDC8] dark:border-[#4C4F59] inline-block shrink-0"></span>
+              <span>Kosong</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="nav-grid-container" class="ribbon-scroll flex sm:grid sm:grid-cols-10 lg:grid-cols-5 gap-1.5 lg:gap-2 overflow-x-auto lg:overflow-visible py-2 px-2 lg:p-0.5"></div>
+      </section>
+
+      <!-- Question Sheet Card -->
+      <section class="lg:order-1 min-w-0 bg-[#FFFFFF] dark:bg-[#1C1E26] rounded-3xl border border-[#E2E2DE] dark:border-[#30323D] overflow-hidden flex flex-col">
+        <div class="bg-[#F7F7F5] dark:bg-[#242630] border-b-4 border-double border-[#CDCDC8] dark:border-[#4C4F59] px-4 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-baseline gap-2.5">
+            <span id="q-current-number" class="font-editorial text-3xl sm:text-4xl font-extrabold text-[#1C1E26] dark:text-[#F7F7F5] leading-none tracking-tight">01</span>
+            <span class="font-mono text-xs sm:text-sm font-bold text-[#4C4F59] dark:text-[#9A9DA8]">/ 10</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="inline-flex items-center rounded-lg border border-[#E2E2DE] dark:border-[#4C4F59] bg-[#FFFFFF] dark:bg-[#1C1E26] overflow-hidden" role="group" aria-label="Ukuran huruf soal">
+              <button type="button" id="btn-font-dec" onclick="changeQuestionFontScale(-1)" title="Perkecil ukuran huruf"
+                class="px-2.5 py-1 text-xs font-bold text-[#1C1E26] dark:text-[#F7F7F5] hover:bg-[#EFEFEC] dark:hover:bg-[#30323D] disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer">
+                A−
+              </button>
+              <span id="font-scale-label" class="px-2 py-1 text-[11px] font-mono font-semibold text-[#4C4F59] dark:text-[#9A9DA8] border-x border-[#E2E2DE] dark:border-[#4C4F59] select-none">
+                100%
+              </span>
+              <button type="button" id="btn-font-inc" onclick="changeQuestionFontScale(1)" title="Perbesar ukuran huruf"
+                class="px-2.5 py-1 text-xs font-bold text-[#1C1E26] dark:text-[#F7F7F5] hover:bg-[#EFEFEC] dark:hover:bg-[#30323D] disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer">
+                A+
+              </button>
+            </div>
+
+            <button id="btn-clear-answer" onclick="clearCurrentAnswer()" class="hidden text-xs font-semibold text-[#4C4F59] dark:text-[#9A9DA8] hover:text-[#1C1E26] dark:hover:text-[#F7F7F5] hover:bg-[#EFEFEC] dark:hover:bg-[#30323D] px-2.5 py-1 rounded-lg border border-[#E2E2DE] dark:border-[#4C4F59] transition cursor-pointer">
+              ✕ Kosongkan Jawaban
+            </button>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-8 space-y-6 flex-1">
+          <div id="q-stem-container" class="math-content scalable-stem"></div>
+          <div id="q-diagram-container" class="hidden py-2 flex justify-center"></div>
+          <div id="q-options-container" class="pt-1"></div>
+        </div>
+
+        <div class="bg-[#F7F7F5] dark:bg-[#242630] border-t border-[#E2E2DE] dark:border-[#30323D] px-5 sm:px-7 py-3.5 hidden sm:flex flex-wrap items-center justify-between gap-2.5">
+          <button id="btn-prev-q" onclick="navigateTo(examState.currentIdx - 1)"
+            class="px-4 py-2.5 rounded-2xl bg-[#FFFFFF] dark:bg-[#1C1E26] border border-[#CDCDC8] dark:border-[#4C4F59] hover:bg-[#EFEFEC] dark:hover:bg-[#30323D] disabled:opacity-40 disabled:pointer-events-none text-[#1C1E26] dark:text-[#F7F7F5] font-semibold text-xs sm:text-sm transition cursor-pointer">
+            ← Sebelumnya
+          </button>
+
+          <button id="btn-flag-q" onclick="toggleFlagCurrent()"
+            class="px-4 py-2.5 rounded-2xl border font-semibold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#d97706] dark:bg-[#fbbf24]"></span>
+            <span>Ragu-ragu</span>
+          </button>
+
+          <button id="btn-next-q" onclick="navigateTo(examState.currentIdx + 1)"
+            class="px-5 py-2.5 rounded-2xl bg-[#27458F] hover:bg-[#1B3270] dark:bg-[#9DB1F0] dark:hover:bg-[#3A5BB0] disabled:opacity-40 disabled:pointer-events-none text-white dark:text-[#121318] font-semibold text-xs sm:text-sm transition cursor-pointer">
+            Selanjutnya →
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Sticky Bottom Navigation Bar -->
+    <nav aria-label="Navigasi cepat ponsel" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FFFFFF]/95 dark:bg-[#1C1E26]/95 backdrop-blur-xs border-t border-[#E2E2DE] dark:border-[#30323D] px-2.5 py-2 shadow-sm">
+      <div class="max-w-lg mx-auto grid grid-cols-4 gap-1.5">
+        <button id="mob-btn-prev" onclick="navigateTo(examState.currentIdx - 1)"
+          class="py-2.5 px-2 rounded-2xl bg-[#F7F7F5] dark:bg-[#242630] border border-[#E2E2DE] dark:border-[#30323D] disabled:opacity-40 text-[#1C1E26] dark:text-[#F7F7F5] font-bold text-xs transition cursor-pointer">
+          ← Prev
+        </button>
+
+        <button id="mob-btn-flag" onclick="toggleFlagCurrent()"
+          class="py-2.5 px-2 rounded-2xl border border-[#E2E2DE] dark:border-[#30323D] bg-[#FFFFFF] dark:bg-[#1C1E26] text-[#1C1E26] dark:text-[#F7F7F5] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <span class="w-2 h-2 rounded-full bg-[#d97706] dark:bg-[#fbbf24]"></span>
+          <span>Ragu</span>
+        </button>
+
+        <button onclick="document.getElementById('nav-panel-aside').scrollIntoView({behavior:'smooth', block:'center'})"
+          class="py-2.5 px-2 rounded-2xl bg-[#EEF1F8] dark:bg-[#9DB1F0]/15 border border-[#C5CDE6] dark:border-[#9DB1F0]/30 text-[#27458F] dark:text-[#9DB1F0] font-mono font-bold text-xs transition cursor-pointer">
+          ☰ <span id="mob-progress-text">0/10</span>
+        </button>
+
+        <button id="mob-btn-next" onclick="navigateTo(examState.currentIdx + 1)"
+          class="py-2.5 px-2 rounded-2xl bg-[#27458F] dark:bg-[#9DB1F0] disabled:opacity-40 text-white dark:text-[#121318] font-bold text-xs transition cursor-pointer">
+          Next →
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 3: RESULTS, TOPIC ANALYTICS, PEMBAHASAN & TABEL SUMBER KONSEP  -->
+  <!-- ===================================================================== -->
+  <div id="result-screen" class="hidden flex-1 flex flex-col">
+    <header class="no-print bg-white/95 dark:bg-[#121318]/95 text-[#1C1E26] dark:text-[#F7F7F5] border-b border-[#E2E2DE] dark:border-[#30323D]">
+      <div class="max-w-4xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="font-bold text-xs sm:text-sm truncate">Hasil &amp; Pembahasan Tryout OMSI Final</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="openAnswerKeyModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-[#27458F] hover:bg-[#1B3270] dark:bg-[#9DB1F0] dark:hover:bg-[#3A5BB0] text-white dark:text-[#121318] text-xs font-bold transition cursor-pointer whitespace-nowrap">
+            <span>🔑 Kunci Jawaban</span>
+          </button>
+          <button type="button" onclick="toggleTheme()" aria-label="Ganti tema gelap atau terang"
+            class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-[#EFEFEC] hover:bg-[#E2E2DE] dark:bg-[#1C1E26] dark:hover:bg-[#30323D] text-[#1C1E26] dark:text-[#F7F7F5] border border-[#E2E2DE] dark:border-[#30323D] text-xs font-semibold transition cursor-pointer whitespace-nowrap">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-label">Mode Gelap</span>
+          </button>
+          <button onclick="resetAndRetake()" class="px-3.5 py-1.5 rounded-2xl bg-[#EFEFEC] hover:bg-[#E2E2DE] dark:bg-[#1C1E26] dark:hover:bg-[#30323D] text-[#1C1E26] dark:text-[#F7F7F5] text-xs font-semibold transition cursor-pointer">
+            Ulangi tryout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-4xl w-full mx-auto px-4 pt-7 pb-4 space-y-6 flex-1 fade-in">
+      <!-- Score Card -->
+      <div class="print-avoid-break bg-[#FFFFFF] dark:bg-[#1C1E26] rounded-3xl border border-[#E2E2DE] dark:border-[#30323D] shadow-sm overflow-hidden">
+        <div class="bg-grid-paper p-6 sm:p-8 border-b border-[#E2E2DE] dark:border-[#30323D] flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="text-center sm:text-left space-y-1.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF1F8] dark:bg-[#9DB1F0]/12 border border-[#C5CDE6] dark:border-[#9DB1F0]/30 text-[#27458F] dark:text-[#9DB1F0] text-xs font-bold uppercase tracking-wider">
+              ✓ Tryout Selesai
+            </span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1C1E26] dark:text-[#F7F7F5]">Tryout OMSI Final Matematika (Level SMP)</h2>
+            <p id="res-participant-label" class="text-sm text-[#1C1E26] dark:text-[#F7F7F5] font-semibold">Peserta • Kelas</p>
+            <div class="pt-1 flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3.5">
+              <p id="res-duration-label" class="text-xs text-[#4C4F59] dark:text-[#9A9DA8] font-mono">Waktu pengerjaan: 0 menit 0 detik</p>
+              <button onclick="downloadResultPDF()" class="no-print px-3.5 py-1.5 rounded-2xl bg-[#27458F] hover:bg-[#1B3270] dark:bg-[#9DB1F0] dark:hover:bg-[#3A5BB0] text-white dark:text-[#121318] text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Download Hasil PDF</span>
+              </button>
+            </div>
+            <p class="print-only hidden text-xs font-semibold pt-1">Disusun oleh Mohammad Fahrurrozy (@mrozy.math)</p>
+          </div>
+
+          <div id="res-score-box" class="bg-[#1C1E26] dark:bg-[#121318] text-[#FFFFFF] rounded-3xl px-7 py-5 text-center shrink-0 border border-stone-800 dark:border-[#30323D]">
+            <div class="text-[11px] uppercase tracking-widest font-bold text-[#C5CDE6] dark:text-[#9DB1F0]">Total Poin Olimpiade</div>
+            <div id="res-total-points" class="font-mono text-4xl sm:text-5xl font-bold text-white mt-1">0</div>
+            <div id="res-percentage-label" class="text-xs text-stone-300 mt-1 font-medium">Maksimal 40 Poin (0%)</div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 grid grid-cols-3 gap-3 sm:gap-4 border-b border-[#E2E2DE] dark:border-[#30323D] text-center">
+          <div class="bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-3.5">
+            <div class="text-xs font-bold text-[#047857] dark:text-[#34d399] uppercase">Benar (+4)</div>
+            <div id="res-count-correct" class="font-mono text-2xl sm:text-3xl font-bold text-[#047857] dark:text-[#34d399] mt-0.5">0</div>
+          </div>
+          <div class="bg-rose-50/70 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/60 rounded-2xl p-3.5">
+            <div class="text-xs font-bold text-[#be123c] dark:text-[#fb7185] uppercase">Salah (0)</div>
+            <div id="res-count-wrong" class="font-mono text-2xl sm:text-3xl font-bold text-[#be123c] dark:text-[#fb7185] mt-0.5">0</div>
+          </div>
+          <div class="bg-[#F7F7F5] dark:bg-[#242630] border border-[#E2E2DE] dark:border-[#30323D] rounded-2xl p-3.5">
+            <div class="text-xs font-bold text-[#4C4F59] dark:text-[#9A9DA8] uppercase">Kosong (0)</div>
+            <div id="res-count-blank" class="font-mono text-2xl sm:text-3xl font-bold text-[#1C1E26] dark:text-[#F7F7F5] mt-0.5">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic Mastery Analytics Card -->
+      <section class="print-avoid-break bg-[#FFFFFF] dark:bg-[#1C1E26] rounded-3xl border border-[#E2E2DE] dark:border-[#30323D] p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2E2DE] dark:border-[#30323D] pb-4">
+          <div>
+            <h3 class="font-editorial text-xl font-bold text-[#1C1E26] dark:text-[#F7F7F5]">Rincian Akurasi per Topik</h3>
+            <p class="text-xs text-[#4C4F59] dark:text-[#9A9DA8] mt-0.5">Pemetaan ketepatan jawaban per cabang materi olimpiade pada Tryout</p>
+          </div>
+          <div id="topic-highlights-badges" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div id="topic-bars-container" class="space-y-4"></div>
+      </section>
+
+      <!-- Answer Key & Solutions Review Section -->
+      <div class="space-y-4">
+        <h3 class="font-editorial text-xl sm:text-2xl font-bold text-[#1C1E26] dark:text-[#F7F7F5]">Tinjauan Jawaban &amp; Pembahasan</h3>
+        <div id="review-cards-container" class="space-y-4"></div>
+      </div>
+
+      <!-- Source Concept Mapping Table -->
+      <section class="print-avoid-break bg-[#FFFFFF] dark:bg-[#1C1E26] rounded-3xl border border-[#E2E2DE] dark:border-[#30323D] p-5 sm:p-7 space-y-4">
+        <div class="border-b border-[#E2E2DE] dark:border-[#30323D] pb-3">
+          <h3 class="font-editorial text-xl font-bold text-[#1C1E26] dark:text-[#F7F7F5]">Tabel Sumber Konsep &amp; Modifikasi</h3>
+          <p class="text-xs text-[#4C4F59] dark:text-[#9A9DA8] mt-0.5">Pemetaan setiap nomor soal terhadap past paper OMSI dan bentuk modifikasi yang diterapkan</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#EFEFEC] dark:bg-[#242630] text-[#1C1E26] dark:text-[#F7F7F5] border-b border-[#CDCDC8] dark:border-[#4C4F59]">
+                <th class="py-2.5 px-3 font-mono text-center w-12">No</th>
+                <th class="py-2.5 px-3 font-bold">Topik &amp; Gaya</th>
+                <th class="py-2.5 px-3 font-bold">Sumber Past Paper</th>
+                <th class="py-2.5 px-3 font-bold">Bentuk Modifikasi</th>
+                <th class="py-2.5 px-3 font-mono text-right">Kunci</th>
+              </tr>
+            </thead>
+            <tbody id="source-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="no-print max-w-4xl w-full mx-auto px-4 pt-1.5 pb-6 text-center">
+      <p class="text-xs text-[#4C4F59] dark:text-[#9A9DA8] font-semibold flex flex-wrap items-center justify-center gap-2">
+        <span>Disusun oleh Mohammad Fahrurrozy</span>
+        <a href="https://www.threads.com/@mrozy.math" target="_blank" rel="noopener"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1C1E26] hover:bg-[#27458F] dark:bg-[#F7F7F5] dark:hover:bg-[#9DB1F0] text-[#FFFFFF] dark:text-[#121318] text-xs font-bold transition">
+          <span>@mrozy.math</span>
+        </a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: TRYOUT 3 QUESTION BANK, SVG LIGHTBOX & CBT ENGINE         -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // THEME (MODE TERANG / MODE GELAP) MANAGEMENT
+    // -------------------------------------------------------------------------
+    const THEME_STORAGE_KEY = 'fiso_cbt_theme';
+
+    function syncThemeButtons() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+        const iconEl = btn.querySelector('.theme-icon');
+        const labelEl = btn.querySelector('.theme-label');
+        if (iconEl) iconEl.textContent = isDark ? '☀️' : '🌙';
+        if (labelEl) labelEl.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+      });
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const willBeDark = !root.classList.contains('dark');
+      root.classList.toggle('dark', willBeDark);
+      try { localStorage.setItem(THEME_STORAGE_KEY, willBeDark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeButtons();
+    }
+
+    // -------------------------------------------------------------------------
+    // TRYOUT 3 QUESTION BANK (10 SHORT ANSWERS, BILINGUAL EN/ID)
+    // -------------------------------------------------------------------------
+    const QUESTIONS = [
+      {
+        "num": 1,
+        "topic": "Aritmetika",
+        "style": "Rata-rata & Perubahan Data",
+        "en": "The mean of $12$ numbers is $40$. Two of the numbers, $25$ and $35$, are removed. Then $5$ new numbers whose mean is $60$ are added. What is the mean of all the numbers now?",
+        "id": "Rata-rata dari $12$ bilangan adalah $40$. Dua di antara bilangan tersebut, yaitu $25$ dan $35$, dihapus. Kemudian ditambahkan $5$ bilangan baru yang rata-ratanya $60$. Berapakah rata-rata seluruh bilangan sekarang?",
+        "diagram": null,
+        "answer": "48",
+        "source": "KMNR 19 Penyisihan No. 4 + KMNR 21 Penyisihan No. 14 (Rata-rata)",
+        "modRule": "Soal asli hanya mengganti satu bilangan atau menaikkan sebagian nilai. Di sini dua bilangan dihapus lalu lima bilangan ditambahkan, sehingga banyak data ikut berubah.",
+        "solution": "Jumlah awal $= 12 \\times 40 = 480$.<br/>Setelah $25$ dan $35$ dihapus: $480 - 60 = 420$ dengan $10$ bilangan.<br/>Jumlah $5$ bilangan baru $= 5 \\times 60 = 300$.<br/>Jumlah akhir $= 420 + 300 = 720$ dengan $15$ bilangan.<br/>Rata-rata $= 720 \\div 15 = \\mathbf{48}$."
+      },
+      {
+        "num": 2,
+        "topic": "Aljabar",
+        "style": "Barisan Aritmetika",
+        "en": "The first row of a theater has $18$ seats, and every next row has $4$ more seats than the row before it. The theater has $15$ rows. How many seats are there in rows $10$ through $15$ (inclusive) altogether?",
+        "id": "Baris pertama sebuah gedung teater memiliki $18$ kursi, dan setiap baris berikutnya memiliki $4$ kursi lebih banyak daripada baris sebelumnya. Gedung itu memiliki $15$ baris. Berapa banyak kursi seluruhnya pada baris ke-$10$ sampai baris ke-$15$ (termasuk keduanya)?",
+        "diagram": null,
+        "answer": "384",
+        "source": "Soal baru (konteks gedung teater, level KMNR 19 No. 5 dan No. 13)",
+        "modRule": "Soal baru dengan konteks baru. Yang ditanya jumlah suku pada rentang tertentu, bukan jumlah seluruh suku.",
+        "solution": "Banyak kursi baris ke-$n$: $a_n = 18 + 4(n-1)$.<br/>$a_{10} = 18 + 36 = 54$ dan $a_{15} = 18 + 56 = 74$.<br/>Baris ke-$10$ sampai ke-$15$ ada $6$ baris: $\\dfrac{6}{2}(54 + 74) = 3 \\times 128 = \\mathbf{384}$."
+      },
+      {
+        "num": 3,
+        "topic": "Soal Cerita",
+        "style": "Hitung Mundur",
+        "en": "During a holiday, Nala visited four different shops. At each shop she spent Rp2,000 more than half of the money she had at that moment. After the fourth shop she had no money left. How much money (in rupiah) did Nala have at the start? (Write the number only.)",
+        "id": "Pada hari libur, Nala berbelanja di empat toko yang berbeda. Di setiap toko ia menghabiskan Rp2.000,00 lebih banyak dari setengah uang yang ia punya saat itu. Setelah toko keempat, uangnya habis. Berapa rupiah uang Nala mula-mula? (Tulis angkanya saja.)",
+        "diagram": null,
+        "answer": "60000",
+        "source": "KMNR 21 Penyisihan No. 13 (Belanja di Tiga Toko)",
+        "modRule": "Tiga toko dengan sepertiga uang diubah menjadi empat toko dengan setengah uang, sehingga hitung mundur lebih panjang dan angkanya berbeda.",
+        "solution": "Hitung mundur. Jika uang sebelum suatu toko adalah $x$ dan sesudahnya $y$, maka $y = \\dfrac{x}{2} - 2000$, jadi $x = 2(y + 2000)$.<br/>Setelah toko ke-$4$: $0$, maka sebelum toko ke-$4$: $2(0+2000) = 4000$.<br/>Sebelum toko ke-$3$: $2(4000+2000) = 12000$.<br/>Sebelum toko ke-$2$: $2(12000+2000) = 28000$.<br/>Sebelum toko ke-$1$: $2(28000+2000) = \\mathbf{60000}$."
+      },
+      {
+        "num": 4,
+        "topic": "Teori Bilangan",
+        "style": "Barisan Fibonacci Termodifikasi",
+        "en": "A sequence begins $3, 8, 11, 19, 30, \\ldots$, where every term from the third onward is the sum of the two terms before it. Among the first $30$ terms, how many are divisible by $3$?",
+        "id": "Sebuah barisan dimulai dengan $3, 8, 11, 19, 30, \\ldots$, dengan setiap suku mulai suku ketiga adalah jumlah dua suku sebelumnya. Di antara $30$ suku pertama, berapa banyak suku yang habis dibagi $3$?",
+        "diagram": null,
+        "answer": "8",
+        "source": "KMNR 21 Penyisihan No. 5 (Barisan Penjumlahan Dua Suku)",
+        "modRule": "Soal asli menghitung bilangan genap dari $26$ suku. Di sini yang dihitung habis dibagi $3$ dari $30$ suku, dengan suku awal baru. Pola sisa berulang tiap $8$ suku, bukan $3$.",
+        "solution": "Lihat sisa pembagian tiap suku oleh $3$: $0, 2, 2, 1, 0, 1, 1, 2$ lalu pola yang sama berulang (periode $8$).<br/>Setiap periode memuat $2$ suku sisa $0$.<br/>$30 = 3 \\times 8 + 6$. Tiga periode penuh memberi $3 \\times 2 = 6$ suku.<br/>Enam suku sisanya bersisa $0, 2, 2, 1, 0, 1$ sehingga ada $2$ suku lagi.<br/>Total $= 6 + 2 = \\mathbf{8}$."
+      },
+      {
+        "num": 5,
+        "topic": "Kombinatorika",
+        "style": "Susunan dengan Syarat",
+        "en": "A family of $2$ parents and $4$ children sit in a row of $6$ chairs for a photo. The parents may not sit at either end, and the two parents may not sit next to each other. In how many ways can the six people be seated?",
+        "id": "Sebuah keluarga terdiri dari $2$ orang tua dan $4$ anak duduk pada $6$ kursi sebaris untuk berfoto. Orang tua tidak boleh duduk di kursi paling pinggir, dan kedua orang tua tidak boleh duduk bersebelahan. Ada berapa cara keenam orang itu duduk?",
+        "diagram": null,
+        "answer": "144",
+        "source": "KMNR 21 Penyisihan No. 8 (Susunan Duduk Sekeluarga)",
+        "modRule": "Soal asli: $5$ kursi dan orang tua hanya tidak boleh di pinggir. Di sini ditambah syarat kedua orang tua tidak boleh bersebelahan, dan jumlah anak menjadi $4$.",
+        "solution": "Kursi orang tua hanya boleh kursi $2, 3, 4, 5$ dan tidak berdampingan.<br/>Pasangan kursi yang mungkin: $(2,4)$, $(2,5)$, $(3,5)$, yaitu $3$ pasangan.<br/>Kedua orang tua bisa bertukar tempat: $3 \\times 2 = 6$ cara.<br/>Keempat anak mengisi sisa kursi: $4! = 24$ cara.<br/>Total $= 6 \\times 24 = \\mathbf{144}$."
+      },
+      {
+        "num": 6,
+        "topic": "Kombinatorika",
+        "style": "Prinsip Sarang Merpati",
+        "en": "A drawer contains socks in five colors: $3$ red, $5$ blue, $8$ green, $10$ yellow, and $14$ white. Socks are taken without looking. What is the minimum number of socks that must be taken to be certain that at least $6$ of them have the same color?",
+        "id": "Sebuah laci berisi kaus kaki dalam lima warna: $3$ merah, $5$ biru, $8$ hijau, $10$ kuning, dan $14$ putih. Kaus kaki diambil tanpa melihat. Berapa banyak minimal kaus kaki yang harus diambil agar pasti ada paling sedikit $6$ yang warnanya sama?",
+        "diagram": null,
+        "answer": "24",
+        "source": "Soal baru (kaus kaki dalam laci, level KMNR 19 No. 20 dan KMNR 21 No. 17)",
+        "modRule": "Soal baru dengan konteks baru. Jumlah kaus kaki tiap warna berbeda-beda, sehingga warna yang jumlahnya kurang dari $6$ ikut diambil seluruhnya pada kasus terburuk.",
+        "solution": "Kasus terburuk: ambil sebanyak mungkin tanpa ada $6$ yang sama.<br/>Merah hanya $3$ dan biru hanya $5$, jadi semuanya terambil: $3 + 5 = 8$.<br/>Hijau, kuning, putih masing-masing $5$: $3 \\times 5 = 15$.<br/>Jumlah terburuk $= 8 + 15 = 23$ tanpa ada $6$ yang sama.<br/>Satu kaus kaki lagi pasti membuat ada $6$ warna sama: $23 + 1 = \\mathbf{24}$."
+      },
+      {
+        "num": 7,
+        "topic": "Geometri",
+        "style": "Segitiga Siku-Siku & Perbandingan Luas",
+        "en": "In triangle $ABC$, $\\angle B = 90^\\circ$, $AB = 15$ cm, and $BC = 20$ cm. Point $D$ lies on $AC$ such that $BD \\perp AC$, and $E$ is the midpoint of $BC$. Find the area of triangle $ADE$ in cm$^2$.",
+        "id": "Pada segitiga $ABC$, $\\angle B = 90^\\circ$, $AB = 15$ cm, dan $BC = 20$ cm. Titik $D$ terletak pada $AC$ sehingga $BD \\perp AC$, dan $E$ adalah titik tengah $BC$. Tentukan luas segitiga $ADE$ dalam cm$^2$.",
+        "diagram": null,
+        "answer": "27",
+        "source": "Soal baru (segitiga siku-siku, garis tinggi, dan titik tengah)",
+        "modRule": "Soal baru. Kunci penyelesaian: garis berat membagi luas sama besar, lalu perbandingan $AD : AC$ dari rumus proyeksi.",
+        "solution": "$AC = \\sqrt{15^2 + 20^2} = 25$.<br/>$AD = \\dfrac{AB^2}{AC} = \\dfrac{225}{25} = 9$.<br/>$AE$ adalah garis berat, jadi $[ACE] = \\dfrac{1}{2}[ABC] = \\dfrac{1}{2} \\times 150 = 75$.<br/>Segitiga $ADE$ dan $ACE$ sama-sama berpuncak $E$ dengan alas pada $AC$: $[ADE] = \\dfrac{AD}{AC} \\times 75 = \\dfrac{9}{25} \\times 75 = \\mathbf{27}$."
+      },
+      {
+        "num": 8,
+        "topic": "Teori Bilangan",
+        "style": "Faktor Positif Bersyarat",
+        "en": "How many positive divisors of $2^{6} \\cdot 3^{4} \\cdot 5^{3} \\cdot 7^{2}$ are both multiples of $12$ and perfect squares?",
+        "id": "Ada berapa faktor positif dari $2^{6} \\cdot 3^{4} \\cdot 5^{3} \\cdot 7^{2}$ yang sekaligus kelipatan $12$ dan kuadrat sempurna?",
+        "diagram": null,
+        "answer": "24",
+        "source": "KMNR 19 Penyisihan No. 22 (Banyak Faktor Positif Kelipatan 10)",
+        "modRule": "Soal asli: faktor yang kelipatan $10$. Di sini syaratnya kelipatan $12$ dan kuadrat sempurna, sehingga setiap eksponen harus genap dan memenuhi batas bawah.",
+        "solution": "Faktor berbentuk $2^a 3^b 5^c 7^d$. Kuadrat sempurna: $a, b, c, d$ semuanya genap.<br/>Kelipatan $12 = 2^2 \\cdot 3$: $a \\ge 2$ dan $b \\ge 1$.<br/>$a \\in \\{2, 4, 6\\}$: $3$ pilihan.<br/>$b \\in \\{2, 4\\}$: $2$ pilihan.<br/>$c \\in \\{0, 2\\}$: $2$ pilihan.<br/>$d \\in \\{0, 2\\}$: $2$ pilihan.<br/>Total $= 3 \\times 2 \\times 2 \\times 2 = \\mathbf{24}$."
+      },
+      {
+        "num": 9,
+        "topic": "Aljabar",
+        "style": "Persamaan Kuadrat & Bilangan Prima",
+        "en": "The two roots of the quadratic equation $x^{2} - 90x + c = 0$ are prime numbers. How many different values of $c$ are possible?",
+        "id": "Dua akar persamaan kuadrat $x^{2} - 90x + c = 0$ adalah bilangan prima. Berapa banyak nilai $c$ yang mungkin?",
+        "diagram": null,
+        "answer": "9",
+        "source": "KMNR 21 Penyisihan No. 16 (Akar Prima & Vieta)",
+        "modRule": "Jumlah akar diubah dari $60$ menjadi $90$, sehingga pasangan prima lebih banyak dan perlu diperiksa sistematis.",
+        "solution": "Misal akarnya $p$ dan $q$ (prima). Menurut Vieta: $p + q = 90$ dan $c = pq$.<br/>Pasangan prima dengan jumlah $90$ ($p \\le q$): $(7,83)$, $(11,79)$, $(17,73)$, $(19,71)$, $(23,67)$, $(29,61)$, $(31,59)$, $(37,53)$, $(43,47)$.<br/>Pasangan $(3,87)$, $(5,85)$, $(13,77)$ tidak berlaku karena $87, 85, 77$ bukan prima, dan $p=q=45$ bukan prima.<br/>Setiap pasangan memberi nilai $c$ yang berbeda, jadi ada $\\mathbf{9}$ nilai $c$."
+      },
+      {
+        "num": 10,
+        "topic": "Geometri",
+        "style": "Garis Singgung Persekutuan",
+        "en": "Two circles with radii $9$ cm and $4$ cm touch each other externally. A line touches the two circles at points $P$ and $Q$ (a common external tangent). Find the length of $PQ$ in cm.",
+        "id": "Dua lingkaran berjari-jari $9$ cm dan $4$ cm bersinggungan di luar. Sebuah garis menyinggung kedua lingkaran di titik $P$ dan $Q$ (garis singgung persekutuan luar). Tentukan panjang $PQ$ dalam cm.",
+        "diagram": null,
+        "answer": "12",
+        "source": "Soal baru (garis singgung persekutuan luar dua lingkaran)",
+        "modRule": "Soal baru. Jarak kedua pusat sama dengan jumlah jari-jari, lalu dipakai teorema Pythagoras dengan selisih jari-jari.",
+        "solution": "Jarak kedua pusat $= 9 + 4 = 13$ (bersinggungan luar).<br/>Selisih jari-jari $= 9 - 4 = 5$.<br/>Panjang garis singgung persekutuan luar: $PQ = \\sqrt{13^2 - 5^2} = \\sqrt{144} = \\mathbf{12}$."
+      }
+    ];
+
+    function buildBilingualStemHtml(q) {
+      return `<div class="stem-en">${q.en}</div><div class="stem-id">${q.id}</div>`;
+    }
+
+    function normNum(s) {
+      s = String(s).trim().replace(/\s/g, '');
+      if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+      s = s.replace(',', '.');
+      const n = Number(s);
+      return (s === '' || isNaN(n)) ? s : String(Math.round(n * 1e6) / 1e6);
+    }
+
+    function isCorrectAnswer(picked, key) {
+      return !!picked && normNum(picked) === normNum(key);
+    }
+
+    function setShortAnswer(v) {
+      const i = examState.currentIdx;
+      v = v.trim();
+      if (v) examState.answers[i] = v; else delete examState.answers[i];
+      document.getElementById('btn-clear-answer').classList.toggle('hidden', !v);
+      renderNavigationGrid();
+      saveProgress();
+    }
+
+    // -------------------------------------------------------------------------
+    // ANSWER KEY MODAL
+    // -------------------------------------------------------------------------
+    function openAnswerKeyModal() {
+      const rowsHtml = QUESTIONS.map(q => `
+        <tr class="border-b border-[#E2E2DE] dark:border-[#30323D] last:border-b-0 hover:bg-[#F7F7F5]/70 dark:hover:bg-[#242630]/60 transition">
+          <td class="py-2 px-3 font-mono font-bold text-[#1C1E26] dark:text-[#F7F7F5] text-center">${String(q.num).padStart(2, '0')}</td>
+          <td class="py-2 px-3 text-xs font-semibold text-[#4C4F59] dark:text-[#9A9DA8]">${q.topic}</td>
+          <td class="py-2 px-3 text-xs text-[#4C4F59] dark:text-[#9A9DA8]">${q.style}</td>
+          <td class="py-2 px-3 font-mono font-bold text-[#27458F] dark:text-[#9DB1F0] text-right">${q.answer}</td>
+        </tr>
+      `).join('');
+
+      const bodyHtml = `
+        <p class="text-xs text-[#4C4F59] dark:text-[#9A9DA8]">
+          Kunci jawaban resmi untuk <strong class="text-[#1C1E26] dark:text-[#F7F7F5]">Tryout OMSI Final Matematika (Level SMP)</strong>:
+        </p>
+        <div class="max-h-72 overflow-y-auto rounded-2xl border border-[#CDCDC8] dark:border-[#4C4F59] bg-[#FFFFFF] dark:bg-[#121318]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="sticky top-0 bg-[#EFEFEC] dark:bg-[#242630] text-[#1C1E26] dark:text-[#F7F7F5] border-b border-[#CDCDC8] dark:border-[#4C4F59]">
+              <tr>
+                <th class="py-2 px-3 font-mono text-center w-12">No.</th>
+                <th class="py-2 px-3 font-bold">Topik</th>
+                <th class="py-2 px-3 font-bold">Gaya</th>
+                <th class="py-2 px-3 font-mono text-right">Kunci</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+
+      openModal(
+        '🔑 Kunci Jawaban Tryout',
+        bodyHtml,
+        [
+          {
+            label: '📋 Salin Kunci Jawaban',
+            className: 'px-4 py-2 rounded-2xl bg-[#EEF1F8] hover:bg-[#DEE3F2] dark:bg-[#9DB1F0]/15 dark:hover:bg-[#9DB1F0]/25 border border-[#C5CDE6] dark:border-[#9DB1F0]/35 text-[#27458F] dark:text-[#9DB1F0] text-xs font-bold cursor-pointer',
+            onClick: copyAnswerKeyText
+          },
+          {
+            label: 'Tutup',
+            className: 'px-4 py-2 rounded-2xl bg-[#1C1E26] hover:bg-[#44403c] dark:bg-[#F7F7F5] dark:hover:bg-[#d6d0c4] text-white dark:text-[#121318] text-xs font-bold cursor-pointer',
+            onClick: closeModal
+          }
+        ],
+        'max-w-lg'
+      );
+    }
+
+    function copyAnswerKeyText() {
+      const header = 'KUNCI JAWABAN TRYOUT OMSI FINAL MATEMATIKA (LEVEL SMP)\n';
+      const lines = QUESTIONS.map(q => `${String(q.num).padStart(2, '0')}. [${q.topic}] -> ${q.answer}`).join('\n');
+      const fullText = header + lines;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = fullText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Kunci jawaban (No. 1–10) berhasil disalin ke clipboard!', 'success');
+      } catch (err) {
+        showToast('Gagal menyalin kunci jawaban.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // -------------------------------------------------------------------------
+    // ACCESSIBILITY FONT SCALE CONTROLS (A- / A+)
+    // -------------------------------------------------------------------------
+    const FONT_SCALES = [0.9, 1.0, 1.12, 1.25];
+    let fontScaleIdx = 1;
+
+    function changeQuestionFontScale(delta) {
+      const nextIdx = fontScaleIdx + delta;
+      if (nextIdx < 0 || nextIdx >= FONT_SCALES.length) return;
+      fontScaleIdx = nextIdx;
+      const scaleVal = FONT_SCALES[fontScaleIdx];
+      document.documentElement.style.setProperty('--q-font-scale', scaleVal);
+      document.getElementById('font-scale-label').textContent = `${Math.round(scaleVal * 100)}%`;
+      document.getElementById('btn-font-dec').disabled = fontScaleIdx === 0;
+      document.getElementById('btn-font-inc').disabled = fontScaleIdx === FONT_SCALES.length - 1;
+    }
+
+    // -------------------------------------------------------------------------
+    // LIGHTBOX ZOOM & FULLSCREEN FUNCTIONS
+    // -------------------------------------------------------------------------
+    let lightboxZoomed = false;
+
+    function wrapZoomableDiagram(diagramHtml, qIdx) {
+      if (!diagramHtml) return '';
+      return `
+        <div role="button" tabindex="0"
+          onclick="openDiagramLightbox(${qIdx})"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDiagramLightbox(${qIdx});}"
+          title="Klik untuk memperbesar gambar"
+          class="diagram-zoomable group">
+          ${diagramHtml}
+          <span class="diagram-zoom-badge">
+            <span>🔍 Klik untuk perbesar</span>
+          </span>
+        </div>
+      `;
+    }
+
+    function openDiagramLightbox(qIdx) {
+      const q = QUESTIONS[qIdx];
+      if (!q || !q.diagram) return;
+
+      lightboxZoomed = false;
+      const stage = document.getElementById('lightbox-content-stage');
+      stage.classList.remove('zoomed-15x');
+      stage.innerHTML = q.diagram;
+      renderKaTeX(stage);
+
+      document.getElementById('lightbox-title').textContent = `Gambar Soal No. ${q.num} (Tryout)`;
+      document.getElementById('btn-toggle-zoom-scale').textContent = '🔍 Perbesar 1.5×';
+
+      const overlay = document.getElementById('image-lightbox');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function toggleLightboxZoomScale() {
+      const stage = document.getElementById('lightbox-content-stage');
+      const btn = document.getElementById('btn-toggle-zoom-scale');
+      lightboxZoomed = !lightboxZoomed;
+      stage.classList.toggle('zoomed-15x', lightboxZoomed);
+      btn.textContent = lightboxZoomed ? '🔎 Ukuran Normal' : '🔍 Perbesar 1.5×';
+    }
+
+    function toggleNativeFullscreen() {
+      const dialog = document.getElementById('lightbox-dialog');
+      if (!document.fullscreenElement) {
+        if (dialog.requestFullscreen) {
+          dialog.requestFullscreen().catch(() => showToast('Mode layar penuh tidak diizinkan browser.', 'info'));
+        }
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function closeDiagramLightbox(event) {
+      if (event && event.target && event.target.id !== 'image-lightbox') return;
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+      const overlay = document.getElementById('image-lightbox');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      document.getElementById('lightbox-content-stage').innerHTML = '';
+    }
+
+    // -------------------------------------------------------------------------
+    // RUNTIME EXAM STATE & PERSISTENCE
+    // -------------------------------------------------------------------------
+    const STORAGE_KEY = 'omsi_final_smp_v1';
+    const EXAM_DURATION_SEC = 40 * 60;
+
+    let examState = {
+      studentName: '',
+      studentClass: '',
+      currentIdx: 0,
+      answers: {},
+      flags: {},
+      remainingSeconds: EXAM_DURATION_SEC,
+      isPaused: false,
+      startTime: null,
+      endTime: null,
+      timerHandle: null,
+      finished: false
+    };
+
+    function saveProgress() {
+      if (!examState.startTime || examState.finished) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          studentName: examState.studentName,
+          studentClass: examState.studentClass,
+          currentIdx: examState.currentIdx,
+          answers: examState.answers,
+          flags: examState.flags,
+          endTime: examState.endTime,
+          remainingSeconds: examState.remainingSeconds,
+          isPaused: examState.isPaused
+        }));
+      } catch (e) {}
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function clearProgress() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+
+    function resumeExam(saved) {
+      examState = {
+        studentName: saved.studentName,
+        studentClass: saved.studentClass,
+        currentIdx: saved.currentIdx || 0,
+        answers: saved.answers || {},
+        flags: saved.flags || {},
+        endTime: saved.endTime,
+        remainingSeconds: saved.remainingSeconds,
+        isPaused: false,
+        startTime: Date.now(),
+        timerHandle: null,
+        finished: false
+      };
+
+      document.getElementById('landing-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('exam-screen').classList.remove('hidden');
+      document.getElementById('header-participant-info').textContent =
+        `Peserta: ${examState.studentName} (${examState.studentClass})`;
+
+      if (!saved.isPaused) {
+        examState.remainingSeconds = Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000));
+      } else {
+        examState.remainingSeconds = saved.remainingSeconds;
+        examState.isPaused = true;
+        const overlay = document.getElementById('pause-overlay');
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      startCountdown();
+      goToQuestion(Math.min(examState.currentIdx, QUESTIONS.length - 1));
+    }
+
+    window.addEventListener('beforeunload', (e) => {
+      if (examState.startTime && !examState.finished) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncThemeButtons();
+      const saved = loadProgress();
+      if (!saved || !saved.studentName) return;
+
+      const answered = Object.keys(saved.answers || {}).length;
+      openModal(
+        'Lanjutkan Tryout Sebelumnya?',
+        `<p>Ditemukan sesi Tryout yang belum selesai atas nama <strong class="text-[#1C1E26] dark:text-[#F7F7F5]">${saved.studentName}</strong> (${answered} dari 10 soal sudah dijawab). Waktu ujian tetap berjalan selama halaman tertutup, kecuali saat sedang dijeda.</p>`,
+        [
+          {
+            label: 'Mulai Baru',
+            className: 'px-4 py-2 rounded-2xl bg-[#F7F7F5] dark:bg-[#242630] hover:bg-[#EFEFEC] dark:hover:bg-[#30323D] border border-[#CDCDC8] dark:border-[#4C4F59] text-[#1C1E26] dark:text-[#F7F7F5] text-xs font-bold cursor-pointer',
+            onClick: () => { clearProgress(); closeModal(); }
+          },
+          {
+            label: 'Lanjutkan',
+            className: 'px-4 py-2 rounded-2xl bg-[#27458F] hover:bg-[#1B3270] dark:bg-[#9DB1F0] dark:hover:bg-[#3A5BB0] text-white dark:text-[#121318] text-xs font-bold cursor-pointer',
+            onClick: () => { closeModal(); resumeExam(saved); }
+          }
+        ]
+      );
+    });
+
+    function renderKaTeX(targetEl) {
+      if (!targetEl) return;
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(targetEl, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (err) {
+          console.warn('KaTeX warning:', err);
+        }
+      } else {
+        setTimeout(() => renderKaTeX(targetEl), 120);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // EXAM FLOW
+    // -------------------------------------------------------------------------
+    function handleStartExam(event) {
+      event.preventDefault();
+      const nameVal = document.getElementById('input-student-name').value.trim();
+      const classVal = document.getElementById('input-student-class').value.trim() || 'Level SMP';
+      if (!nameVal) return;
+
+      examState = {
+        studentName: nameVal,
+        studentClass: classVal,
+        currentIdx: 0,
+        answers: {},
+        flags: {},
+        endTime: Date.now() + EXAM_DURATION_SEC * 1000,
+        remainingSeconds: EXAM_DURATION_SEC,
+        isPaused: false,
+        startTime: Date.now(),
+        timerHandle: null,
+        finished: false
+      };
+
+      document.getElementById('landing-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('exam-screen').classList.remove('hidden');
+      document.getElementById('header-participant-info').textContent = `Peserta: ${examState.studentName} (${examState.studentClass})`;
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      startCountdown();
+      goToQuestion(0);
+    }
+
+    function startCountdown() {
+      clearInterval(examState.timerHandle);
+      updateTimerUI();
+      examState.timerHandle = setInterval(() => {
+        if (examState.isPaused || examState.finished) return;
+        examState.remainingSeconds = Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000));
+        updateTimerUI();
+
+        if (examState.remainingSeconds <= 0) {
+          clearInterval(examState.timerHandle);
+          showToast('Waktu 40 menit telah habis! Jawaban dikumpulkan otomatis.', 'info');
+          finishAndGradeExam();
+        }
+      }, 250);
+    }
+
+    function updateTimerUI() {
+      const sec = Math.max(0, examState.remainingSeconds);
+      const mins = Math.floor(sec / 60);
+      const remSec = sec % 60;
+      const formatted = `${String(mins).padStart(2, '0')} : ${String(remSec).padStart(2, '0')}`;
+
+      const pill = document.getElementById('timer-pill');
+      pill.textContent = formatted;
+      document.getElementById('pause-remaining-text').textContent = formatted;
+
+      pill.className = 'px-3.5 py-1.5 rounded-2xl border font-mono font-bold text-sm sm:text-base tracking-wider transition-colors';
+      if (sec <= 300) {
+        pill.classList.add('bg-[#be123c]', 'text-white', 'border-rose-300', 'animate-pulse');
+      } else if (sec <= 600) {
+        pill.classList.add('bg-[#fef3c7]', 'dark:bg-[#78350f]', 'text-[#92400e]', 'dark:text-[#fde68a]', 'border-[#f59e0b]');
+      } else {
+        pill.classList.add('bg-[#EFEFEC]', 'dark:bg-[#1C1E26]', 'text-[#1C1E26]', 'dark:text-[#F7F7F5]', 'border-[#E2E2DE]', 'dark:border-[#30323D]');
+      }
+    }
+
+    function togglePauseExam() {
+      if (examState.finished) return;
+      const overlay = document.getElementById('pause-overlay');
+      if (!examState.isPaused) {
+        examState.remainingSeconds = Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000));
+        examState.isPaused = true;
+        updateTimerUI();
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      } else {
+        examState.endTime = Date.now() + examState.remainingSeconds * 1000;
+        examState.isPaused = false;
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }
+      saveProgress();
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      examState.currentIdx = idx;
+      const q = QUESTIONS[idx];
+
+      document.getElementById('q-current-number').textContent = String(q.num).padStart(2, '0');
+
+      const stemEl = document.getElementById('q-stem-container');
+      stemEl.innerHTML = buildBilingualStemHtml(q);
+      renderKaTeX(stemEl);
+
+      const diagEl = document.getElementById('q-diagram-container');
+      if (q.diagram) {
+        diagEl.innerHTML = wrapZoomableDiagram(q.diagram, idx);
+        diagEl.classList.remove('hidden');
+        renderKaTeX(diagEl);
+      } else {
+        diagEl.innerHTML = '';
+        diagEl.classList.add('hidden');
+      }
+
+      const optsEl = document.getElementById('q-options-container');
+      optsEl.innerHTML = '';
+      const chosen = examState.answers[idx];
+
+      document.getElementById('btn-clear-answer').classList.toggle('hidden', !chosen);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-2 max-w-md';
+      wrap.innerHTML = `<label for="short-answer-input" class="block text-xs font-semibold text-[#4C4F59] dark:text-[#9A9DA8]">Your answer / Jawabanmu (numbers only, no units / angka saja tanpa satuan):</label>
+        <input id="short-answer-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ketik jawaban..." class="w-full px-4 py-3.5 rounded-2xl bg-[#FFFFFF] dark:bg-[#1C1E26] border border-[#CDCDC8] dark:border-[#4C4F59] focus:border-[#27458F] dark:focus:border-[#9DB1F0] focus:ring-2 focus:ring-[#27458F]/15 outline-none font-mono text-lg font-bold text-[#1C1E26] dark:text-[#F7F7F5]" />`;
+      optsEl.appendChild(wrap);
+      const inp = wrap.querySelector('input');
+      inp.value = chosen || '';
+      inp.oninput = () => setShortAnswer(inp.value);
+
+      const isFirst = idx === 0;
+      const isLast = idx === QUESTIONS.length - 1;
+      document.getElementById('btn-prev-q').disabled = isFirst;
+      document.getElementById('btn-next-q').disabled = isLast;
+      document.getElementById('mob-btn-prev').disabled = isFirst;
+      document.getElementById('mob-btn-next').disabled = isLast;
+
+      const isFlagged = !!examState.flags[idx];
+      const flagBtn = document.getElementById('btn-flag-q');
+      const mobFlagBtn = document.getElementById('mob-btn-flag');
+      if (isFlagged) {
+        flagBtn.className = 'px-4 py-2.5 rounded-2xl border border-[#f59e0b] bg-[#fef3c7] dark:bg-[#78350f]/50 text-[#92400e] dark:text-[#fde68a] font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer';
+        mobFlagBtn.className = 'py-2.5 px-2 rounded-2xl border border-[#f59e0b] bg-[#fef3c7] dark:bg-[#78350f]/50 text-[#92400e] dark:text-[#fde68a] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer';
+      } else {
+        flagBtn.className = 'px-4 py-2.5 rounded-2xl border border-[#CDCDC8] dark:border-[#4C4F59] bg-[#FFFFFF] dark:bg-[#1C1E26] hover:bg-[#fef3c7]/50 dark:hover:bg-[#78350f]/15 text-[#1C1E26] dark:text-[#F7F7F5] font-semibold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer';
+        mobFlagBtn.className = 'py-2.5 px-2 rounded-2xl border border-[#E2E2DE] dark:border-[#30323D] bg-[#FFFFFF] dark:bg-[#1C1E26] text-[#1C1E26] dark:text-[#F7F7F5] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer';
+      }
+
+      renderNavigationGrid();
+      saveProgress();
+    }
+
+    function navigateTo(idx) {
+      goToQuestion(idx);
+      const qCard = document.getElementById('q-current-number')?.closest('section');
+      const header = document.querySelector('#exam-screen header');
+      if (qCard) {
+        const headerHeight = header ? header.offsetHeight : 0;
+        const targetY = qCard.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+      }
+    }
+
+    function clearCurrentAnswer() {
+      delete examState.answers[examState.currentIdx];
+      goToQuestion(examState.currentIdx);
+    }
+
+    function toggleFlagCurrent() {
+      const idx = examState.currentIdx;
+      if (examState.flags[idx]) delete examState.flags[idx];
+      else examState.flags[idx] = true;
+      goToQuestion(idx);
+    }
+
+    function renderNavigationGrid() {
+      const grid = document.getElementById('nav-grid-container');
+      grid.innerHTML = '';
+
+      const answeredCount = Object.keys(examState.answers).length;
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+
+      document.getElementById('nav-progress-badge').textContent = `${answeredCount} / ${QUESTIONS.length} Dijawab`;
+      document.getElementById('mob-progress-text').textContent = `${answeredCount}/${QUESTIONS.length}`;
+      document.getElementById('exam-progress-bar').style.width = `${pct}%`;
+
+      let activeBtn = null;
+
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.num;
+        btn.onclick = () => navigateTo(idx);
+
+        const isCurrent = idx === examState.currentIdx;
+        const isFlagged = !!examState.flags[idx];
+        const isAnswered = !!examState.answers[idx];
+
+        let style = 'bg-[#FFFFFF] dark:bg-[#242630] text-[#1C1E26] dark:text-[#F7F7F5] border-[#CDCDC8] dark:border-[#4C4F59] hover:bg-[#EFEFEC] dark:hover:bg-[#30323D]';
+        if (isFlagged) {
+          style = 'bg-[#fef3c7] dark:bg-[#78350f]/60 text-[#92400e] dark:text-[#fde68a] border-[#f59e0b] font-bold';
+        } else if (isAnswered) {
+          style = 'bg-[#27458F] dark:bg-[#9DB1F0] text-white dark:text-[#121318] border-[#1B3270] dark:border-[#3A5BB0] font-bold';
+        }
+
+        const activeRing = isCurrent ? 'ring-2 ring-offset-1 ring-[#1C1E26] dark:ring-[#F7F7F5] dark:ring-offset-[#1C1E26]' : '';
+        btn.className = `relative shrink-0 w-9 h-9 sm:w-auto sm:h-9 rounded-full border font-mono text-xs font-semibold transition cursor-pointer flex items-center justify-center ${style} ${activeRing}`;
+        if (isFlagged && isAnswered) {
+          btn.insertAdjacentHTML('beforeend',
+            '<span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#27458F] dark:bg-[#9DB1F0] border-2 border-[#FFFFFF] dark:border-[#1C1E26]"></span>');
+        }
+        if (isCurrent) activeBtn = btn;
+        grid.appendChild(btn);
+      });
+
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    function confirmFinishExam() {
+      const answered = Object.keys(examState.answers).length;
+      const blank = QUESTIONS.length - answered;
+      const flagged = Object.keys(examState.flags).length;
+
+      openModal(
+        'Kumpulkan Jawaban Tryout?',
+        `
+          <p>Apakah kamu sudah yakin ingin mengakhiri sesi <strong class="text-[#1C1E26] dark:text-[#F7F7F5]">Tryout</strong> dan melihat skor akhir, pembahasan lengkap, serta tabel sumber konsepnya?</p>
+          <div class="bg-[#F7F7F5] dark:bg-[#242630] border border-[#E2E2DE] dark:border-[#30323D] rounded-2xl p-3.5 space-y-1.5 text-xs font-semibold">
+            <div class="flex justify-between"><span>Soal Dijawab:</span> <span class="font-mono text-[#27458F] dark:text-[#9DB1F0] font-bold">${answered} soal</span></div>
+            <div class="flex justify-between"><span>Soal Kosong (0 poin):</span> <span class="font-mono text-[#4C4F59] dark:text-[#9A9DA8] font-bold">${blank} soal</span></div>
+            <div class="flex justify-between"><span>Ditandai Ragu-ragu:</span> <span class="font-mono text-[#92400e] dark:text-[#fde68a] font-bold">${flagged} soal</span></div>
+          </div>
+        `,
+        [
+          {
+            label: 'Periksa Kembali',
+            className: 'px-4 py-2 rounded-2xl bg-[#F7F7F5] dark:bg-[#242630] hover:bg-[#EFEFEC] dark:hover:bg-[#30323D] border border-[#CDCDC8] dark:border-[#4C4F59] text-[#1C1E26] dark:text-[#F7F7F5] text-xs font-bold cursor-pointer',
+            onClick: closeModal
+          },
+          {
+            label: 'Ya, Selesai & Lihat Nilai',
+            className: 'px-4 py-2 rounded-2xl bg-[#047857] hover:bg-[#065f46] text-white text-xs font-bold cursor-pointer',
+            onClick: () => { closeModal(); finishAndGradeExam(); }
+          }
+        ]
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // GRADING, ANALYTICS, PEMBAHASAN & SOURCE TABLE
+    // -------------------------------------------------------------------------
+    function finishAndGradeExam() {
+      if (examState.finished) return;
+      examState.finished = true;
+      clearInterval(examState.timerHandle);
+      closeModal();
+      closeDiagramLightbox();
+      clearProgress();
+
+      const maxPoints = QUESTIONS.length * 4;
+      const elapsedSec = Math.max(1, EXAM_DURATION_SEC - Math.max(0, Math.ceil((examState.endTime - Date.now()) / 1000)));
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = elapsedSec % 60;
+
+      let correct = 0, wrong = 0, blank = 0;
+      const topicStats = {};
+      const topicOrder = [];
+
+      QUESTIONS.forEach((q, idx) => {
+        if (!topicStats[q.topic]) {
+          topicStats[q.topic] = { topic: q.topic, total: 0, correct: 0, wrong: 0, blank: 0 };
+          topicOrder.push(q.topic);
+        }
+        const st = topicStats[q.topic];
+        st.total++;
+
+        const picked = examState.answers[idx];
+        if (!picked) { blank++; st.blank++; }
+        else if (isCorrectAnswer(picked, q.answer)) { correct++; st.correct++; }
+        else { wrong++; st.wrong++; }
+      });
+
+      const totalPoints = correct * 4;
+      const percentage = Math.round((totalPoints / maxPoints) * 100);
+
+      document.getElementById('exam-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      document.getElementById('res-participant-label').textContent = `${examState.studentName} • ${examState.studentClass}`;
+      document.getElementById('res-duration-label').textContent = `Waktu pengerjaan: ${mins} menit ${secs} detik`;
+      document.getElementById('res-total-points').textContent = totalPoints;
+      document.getElementById('res-percentage-label').textContent = `Maksimal ${maxPoints} Poin (${percentage}%)`;
+
+      document.getElementById('res-count-correct').textContent = correct;
+      document.getElementById('res-count-wrong').textContent = wrong;
+      document.getElementById('res-count-blank').textContent = blank;
+
+      const topicList = topicOrder.map(t => {
+        const item = topicStats[t];
+        return { ...item, accuracy: item.total > 0 ? Math.round((item.correct / item.total) * 100) : 0 };
+      });
+
+      renderTopicAnalytics(topicList);
+      renderReviewList();
+      renderSourceTable();
+    }
+
+    function renderTopicAnalytics(topicList) {
+      const barsContainer = document.getElementById('topic-bars-container');
+      const badgesContainer = document.getElementById('topic-highlights-badges');
+      barsContainer.innerHTML = '';
+      badgesContainer.innerHTML = '';
+
+      const sorted = [...topicList].sort((a, b) => b.accuracy - a.accuracy);
+      const strongest = sorted[0];
+      const weakest = sorted[sorted.length - 1];
+
+      if (strongest && strongest.accuracy > 0) {
+        badgesContainer.insertAdjacentHTML('beforeend', `
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-[#047857] dark:text-[#34d399] text-[11px] font-bold">
+            Terkuat: ${strongest.topic} (${strongest.accuracy}%)
+          </span>
+        `);
+      }
+      if (weakest && weakest.accuracy < 100 && (!strongest || weakest.topic !== strongest.topic)) {
+        badgesContainer.insertAdjacentHTML('beforeend', `
+          <span class="px-2.5 py-1 rounded-full bg-[#fef3c7] dark:bg-[#78350f]/50 border border-[#f59e0b]/40 text-[#92400e] dark:text-[#fde68a] text-[11px] font-bold">
+            Perlu Latihan: ${weakest.topic} (${weakest.accuracy}%)
+          </span>
+        `);
+      }
+
+      topicList.forEach(item => {
+        let barColor = 'bg-[#27458F] dark:bg-[#9DB1F0]';
+        if (item.accuracy >= 80) barColor = 'bg-[#047857] dark:bg-[#34d399]';
+        else if (item.accuracy < 40) barColor = 'bg-[#be123c] dark:bg-[#fb7185]';
+
+        const row = document.createElement('div');
+        row.className = 'space-y-1.5';
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs sm:text-sm">
+            <span class="font-bold text-[#1C1E26] dark:text-[#F7F7F5]">${item.topic}</span>
+            <span class="font-mono font-bold text-[#4C4F59] dark:text-[#9A9DA8]">
+              <strong class="text-[#1C1E26] dark:text-[#F7F7F5]">${item.correct}</strong> / ${item.total} Benar (${item.accuracy}%)
+            </span>
+          </div>
+          <div class="topic-bar-track w-full h-2.5 rounded-full bg-[#EFEFEC] dark:bg-[#242630] overflow-hidden border border-[#E2E2DE] dark:border-[#30323D]">
+            <div class="topic-bar-fill h-full ${barColor} rounded-full transition-all duration-500" style="width: ${item.accuracy}%;"></div>
+          </div>
+        `;
+        barsContainer.appendChild(row);
+      });
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById('review-cards-container');
+      container.innerHTML = '';
+
+      QUESTIONS.forEach((q, idx) => {
+        const picked = examState.answers[idx];
+        const isCorrect = isCorrectAnswer(picked, q.answer);
+        const isBlank = !picked;
+
+        let statusBadge = '';
+        let cardBorder = '';
+        if (isBlank) {
+          statusBadge = '<span class="px-2.5 py-1 rounded-lg bg-[#EFEFEC] dark:bg-[#242630] text-[#4C4F59] dark:text-[#9A9DA8] text-xs font-bold">Kosong (0)</span>';
+          cardBorder = 'border-[#E2E2DE] dark:border-[#30323D]';
+        } else if (isCorrect) {
+          statusBadge = '<span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-[#047857] dark:text-[#34d399] text-xs font-bold">✓ Benar (+4)</span>';
+          cardBorder = 'border-emerald-300 dark:border-emerald-800/70';
+        } else {
+          statusBadge = '<span class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-[#be123c] dark:text-[#fb7185] text-xs font-bold">✕ Salah (0)</span>';
+          cardBorder = 'border-rose-300 dark:border-rose-800/70';
+        }
+
+        const card = document.createElement('article');
+        card.className = `print-avoid-break bg-[#FFFFFF] dark:bg-[#1C1E26] rounded-3xl border ${cardBorder} p-5 sm:p-6 space-y-4`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E2DE] dark:border-[#30323D] pb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono font-bold text-sm text-[#1C1E26] dark:text-[#F7F7F5]">Soal No. ${q.num}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#EEF1F8] dark:bg-[#9DB1F0]/12 border border-[#C5CDE6] dark:border-[#9DB1F0]/30 text-[#27458F] dark:text-[#9DB1F0] text-[11px] font-bold">${q.topic}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#EFEFEC] dark:bg-[#242630] text-[#4C4F59] dark:text-[#9A9DA8] text-[11px] font-semibold">${q.style}</span>
+            </div>
+            ${statusBadge}
+          </div>
+
+          <div class="math-content review-stem text-sm sm:text-base">${buildBilingualStemHtml(q)}</div>
+
+          ${q.diagram ? `<div class="py-1 flex justify-center">${wrapZoomableDiagram(q.diagram, idx)}</div>` : ''}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-2xl border review-option-key bg-emerald-50/80 dark:bg-emerald-950/35 border-emerald-400 dark:border-emerald-700 option-text font-bold">Kunci Jawaban: <span class="font-mono">${q.answer}</span></div>
+            <div class="p-3 rounded-2xl border option-text ${isBlank ? 'bg-[#F7F7F5] dark:bg-[#242630] border-[#E2E2DE] dark:border-[#30323D]' : (isCorrect ? 'bg-emerald-50/80 dark:bg-emerald-950/35 border-emerald-400 dark:border-emerald-700' : 'review-option-wrong bg-rose-50/80 dark:bg-rose-950/35 border-rose-400 dark:border-rose-700')}">Jawabanmu: <span class="font-mono font-bold">${isBlank ? '(kosong)' : picked}</span></div>
+          </div>
+
+          <div class="solution-box rounded-2xl bg-[#F7F7F5] dark:bg-[#242630] border border-[#E2E2DE] dark:border-[#30323D] p-4 space-y-2 text-xs sm:text-sm leading-relaxed text-[#1C1E26] dark:text-[#e7e5e4]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-[#27458F] dark:text-[#9DB1F0] uppercase tracking-wider text-[11px]">Pembahasan</span>
+              <span class="text-[11px] text-[#4C4F59] dark:text-[#9A9DA8]">Sumber: ${q.source}</span>
+            </div>
+            <div class="math-content">${q.solution}</div>
+          </div>
+        `;
+
+        container.appendChild(card);
+        renderKaTeX(card);
+      });
+    }
+
+    function renderSourceTable() {
+      const tbody = document.getElementById('source-table-body');
+      tbody.innerHTML = '';
+      QUESTIONS.forEach(q => {
+        const tr = document.createElement('tr');
+        tr.className = 'border-b border-[#E2E2DE] dark:border-[#30323D] last:border-b-0 align-top';
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-mono font-bold text-center text-[#1C1E26] dark:text-[#F7F7F5]">${String(q.num).padStart(2, '0')}</td>
+          <td class="py-2.5 px-3">
+            <div class="font-bold text-[#1C1E26] dark:text-[#F7F7F5]">${q.topic}</div>
+            <div class="text-[11px] text-[#4C4F59] dark:text-[#9A9DA8]">${q.style}</div>
+          </td>
+          <td class="py-2.5 px-3 text-[#1C1E26] dark:text-[#e7e5e4] font-medium">${q.source}</td>
+          <td class="py-2.5 px-3 text-[#4C4F59] dark:text-[#9A9DA8]">${q.modRule}</td>
+          <td class="py-2.5 px-3 font-mono font-bold text-right text-[#27458F] dark:text-[#9DB1F0]">${q.answer}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      renderKaTeX(tbody);
+    }
+
+    function downloadResultPDF() {
+      const originalTitle = document.title;
+      const cleanStudentName = (examState.studentName || 'Peserta')
+        .trim().replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'Peserta';
+
+      document.title = `Hasil_OMSI_Final_SMP_${cleanStudentName}_2026`;
+      showToast("Pilih 'Simpan sebagai PDF' (Save as PDF) pada jendela cetak untuk mengunduh file PDF.", 'info');
+
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => { document.title = originalTitle; }, 500);
+      }, 150);
+    }
+
+    function executeResetAndRetake() {
+      clearProgress();
+      clearInterval(examState.timerHandle);
+      closeDiagramLightbox();
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('exam-screen').classList.add('hidden');
+      document.getElementById('landing-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetAndRetake() {
+      openModal(
+        'Ulangi Tryout?',
+        `<p>Skor dan tinjauan jawaban saat ini akan dihapus. Pastikan kamu sudah mengunduh <strong class="text-[#1C1E26] dark:text-[#F7F7F5]">Hasil PDF</strong> jika masih diperlukan. Yakin ingin mengulang dari awal?</p>`,
+        [
+          {
+            label: 'Batal',
+            className: 'px-4 py-2 rounded-2xl bg-[#F7F7F5] dark:bg-[#242630] hover:bg-[#EFEFEC] dark:hover:bg-[#30323D] border border-[#CDCDC8] dark:border-[#4C4F59] text-[#1C1E26] dark:text-[#F7F7F5] text-xs font-bold cursor-pointer',
+            onClick: closeModal
+          },
+          {
+            label: 'Ya, Ulangi Tryout',
+            className: 'px-4 py-2 rounded-2xl bg-[#be123c] hover:bg-[#9f1239] text-white text-xs font-bold cursor-pointer',
+            onClick: () => { closeModal(); executeResetAndRetake(); }
+          }
+        ]
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // KEYBOARD SHORTCUTS & UTILITIES
+    // -------------------------------------------------------------------------
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('image-lightbox').classList.contains('hidden')) {
+        if (e.key === 'Escape') { e.preventDefault(); closeDiagramLightbox(); }
+        return;
+      }
+      if (!document.getElementById('modal-overlay').classList.contains('hidden')) {
+        if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+        return;
+      }
+      const examVisible = !document.getElementById('exam-screen').classList.contains('hidden');
+      if (!examVisible || examState.isPaused || examState.finished) return;
+      if (e.target && e.target.tagName === 'INPUT') return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const k = e.key.toLowerCase();
+      if (e.key === 'ArrowRight') navigateTo(examState.currentIdx + 1);
+      else if (e.key === 'ArrowLeft') navigateTo(examState.currentIdx - 1);
+      else if (k === 'f') toggleFlagCurrent();
+    });
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'success' ? 'bg-[#047857]' : type === 'error' ? 'bg-[#be123c]' : 'bg-[#1C1E26]';
+      el.className = `${bg} text-white px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold pointer-events-auto fade-in`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 3600);
+    }
+
+    function openModal(title, bodyHtml, buttons, widthClass = 'max-w-md') {
+      const dialogBox = document.getElementById('modal-dialog-box');
+      dialogBox.className = `bg-[#FFFFFF] dark:bg-[#1C1E26] rounded-3xl shadow-xl border border-[#E2E2DE] dark:border-[#30323D] ${widthClass} w-full p-6 fade-in`;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      const actionsEl = document.getElementById('modal-actions');
+      actionsEl.innerHTML = '';
+      buttons.forEach(b => {
+        const btn = document.createElement('button');
+        btn.textContent = b.label;
+        btn.className = b.className;
+        btn.onclick = b.onClick;
+        actionsEl.appendChild(btn);
+      });
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+  </script>
+<script src="/cbt/last-result.js"></script>
+</body>
+</html>
