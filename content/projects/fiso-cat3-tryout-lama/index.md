@@ -7,6 +7,9 @@ links:
     url: /cbt/fiso-grade4%20(lama)/
     label: "Open the test"
 reading_time: false
+image:
+  filename: shot-2-exam.jpg
+  preview_only: true
 tags:
   - FISO
   - CBT

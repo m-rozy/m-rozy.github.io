@@ -7,6 +7,9 @@ links:
     url: /cbt/Tryout-jismomasters-grade4/
     label: "Open the test"
 reading_time: false
+image:
+  filename: shot-2-exam.jpg
+  preview_only: true
 tags:
   - JISMO
   - CBT

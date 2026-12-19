@@ -1,12 +1,15 @@
 ---
 title: "FISO Category 3, Tryout 1"
 date: 2026-12-02
-summary: "Grade 3–4, FISO Math 2026. Timed, with automatic discussion"
+summary: "Grade 3–4, FISO Math 2026. Timed, with answer key"
 links:
   - type: site
     url: /cbt/tryout-fiso26-cat3/
     label: "Open the test"
 reading_time: false
+image:
+  filename: shot-2-exam.jpg
+  preview_only: true
 tags:
   - FISO
   - CBT

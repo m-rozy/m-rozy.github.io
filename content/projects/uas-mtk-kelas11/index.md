@@ -7,6 +7,9 @@ links:
     url: /cbt/tryout-uas-mtk11/
     label: "Buka latihan"
 reading_time: false
+image:
+  filename: shot-2-exam.jpg
+  preview_only: true
 tags:
   - School Exam
   - CBT

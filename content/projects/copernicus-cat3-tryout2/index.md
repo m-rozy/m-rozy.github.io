@@ -1,12 +1,15 @@
 ---
 title: "Copernicus Category III, Tryout 2"
 date: 2026-12-12
-summary: "Grade 7–8, preliminary round. Timed, with automatic discussion"
+summary: "Grade 7–8, preliminary round. Timed, with answer key"
 links:
   - type: site
     url: /cbt/tryout-copernicus26-cat3-2/
     label: "Open the test"
 reading_time: false
+image:
+  filename: shot-2-exam.jpg
+  preview_only: true
 tags:
   - Copernicus
   - CBT

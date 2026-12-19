@@ -4,9 +4,10 @@
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Cambria,Georgia,serif;
   --color-primary-50:#eef3fd;--color-primary-100:#dbe5fb;--color-primary-200:#bccdf6;--color-primary-300:#93afee;--color-primary-400:#7ea0ee;--color-primary-500:#2f62d4;--color-primary-600:#1f4fbf;--color-primary-700:#1b429d;--color-primary-800:#1a397f;--color-primary-900:#1a3268;--color-primary-950:#111f42}
 .dark{--ink:#ececea;--ink2:#b4b7bc;--paper:#141517;--line:rgba(236,236,234,.12);--accent:#8aaaf5}
-html body,html .page-header,html header nav{background-color:var(--paper)!important;color:var(--ink)}
-header{border-bottom:1px solid var(--line)}
-header a.active{color:var(--accent)!important}
+html body,html .page-header,html .page-header nav{background-color:var(--paper)!important;color:var(--ink)}
+.page-header{border-bottom:1px solid var(--line)}
+.page-header nav{box-shadow:none;--hb-color-header-fg:var(--ink)}
+.page-header a.active{color:var(--accent)!important}
 h1,h2,h3,#resources .text-3xl,#cbt-demo .text-3xl,#papers .text-3xl{font-family:var(--serif);font-weight:600!important;letter-spacing:0}
 /* hero: flat, quiet */
 #about>.absolute.inset-0{display:none}
@@ -47,4 +48,6 @@ body{counter-reset:sec}
 .prose a[href^="/cbt/"]{display:inline-block;margin-top:8px;padding:12px 24px;border-radius:8px;background:var(--accent);color:var(--paper)!important;font-weight:500;text-decoration:none!important;transition:background-color .15s}
 .prose a[href^="/cbt/"]:hover{background:color-mix(in srgb,var(--accent) 85%,black)}
 a.hb-attachment-link[href^="/cbt/"]{display:none}
+/* publications have no cover image: drop the empty gradient box */
+#papers div:has(>a>.from-primary-600\/40){display:none}
 </style>

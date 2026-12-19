@@ -1,12 +1,15 @@
 ---
 title: "Latihan Matematika Kelas IV: Pecahan dan Pola"
 date: 2026-11-30
-summary: "Latihan pecahan dan pola gambar/bilangan, dengan timer dan pembahasan otomatis"
+summary: "Latihan pecahan dan pola gambar/bilangan, dengan timer dan kunci jawaban"
 links:
   - type: site
-    url: /cbt/asas-kelas4-semester1-cenna/
+    url: /cbt/asas-kelas4-pecahan/
     label: "Buka latihan"
 reading_time: false
+image:
+  filename: shot-2-exam.jpg
+  preview_only: true
 tags:
   - School Exam
   - CBT
@@ -20,4 +23,4 @@ tags:
 
 <p class="x-note">Screenshot dari percobaan demo dengan nama contoh.</p>
 
-[Buka latihan →](/cbt/asas-kelas4-semester1-cenna/)
+[Buka latihan →](/cbt/asas-kelas4-pecahan/)
