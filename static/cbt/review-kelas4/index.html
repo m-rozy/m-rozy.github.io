@@ -243,6 +243,12 @@
     .mc-green { color: var(--mc-green); }
     .mc-orange { color: var(--mc-orange); }
     .mc-purple { color: var(--mc-purple); }
+
+    /* HP: rumus panjang disusun ke bawah (diatur fitMath) */
+    .math-keep { display: inline-block; white-space: nowrap; }
+    .math-stacked { display: block; margin: 0.35em 0; max-width: 100%; }
+    .math-stacked .katex-display { margin: 0; }
+    .math-stacked .katex-display > .katex { text-align: left; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#A7F3D0] selection:text-[#065F46] dark:selection:bg-[#10B981]/30 dark:selection:text-[#A7F3D0]">
@@ -1161,6 +1167,7 @@
       if (lbl) lbl.textContent = `${Math.round(val * 100)}%`;
       if (dec) dec.disabled = fontScaleIdx === 0;
       if (inc) inc.disabled = fontScaleIdx === FONT_SCALES.length - 1;
+      if (typeof scheduleFitMath === 'function') scheduleFitMath();
     }
 
     function initFontScale() {
@@ -1215,10 +1222,157 @@
         } catch (err) {
           console.warn('KaTeX warning:', err);
         }
+        scheduleFitMath();
       } else {
         setTimeout(() => renderKaTeX(targetEl), 120);
       }
     }
+
+    // -------------------------------------------------------------------------
+    // HP: SUSUN RUMUS PANJANG KE BAWAH
+    // -------------------------------------------------------------------------
+    // Pecah TeX di level paling luar: per tanda relasi (=, <, panah) atau jeda (\quad, keterangan).
+    function splitTex(tex) {
+      const parts = [{ rel: '', body: '' }];
+      let depth = 0;
+      for (let i = 0; i < tex.length; i++) {
+        let tok = tex[i];
+        if (tok === '\\') tok = (/^\\([a-zA-Z]+|.)/.exec(tex.slice(i)) || [tok])[0];
+        const top = depth === 0;
+        if (top && /^(=|<|>|\\(to|rightarrow|Rightarrow|xrightarrow|approx|le|ge|implies))$/.test(tok)) {
+          parts.push({ rel: tok, body: '' });
+        } else if (top && (tok === '\\quad' || tok === '\\qquad')) {
+          parts.push({ rel: '', body: '' });
+        } else {
+          if (top && tok === '\\text' && /^\\text\s*\{\s*(\(|dan )/.test(tex.slice(i))) parts.push({ rel: '', body: '' });
+          parts[parts.length - 1].body += tok;
+          if (tok === '{' || tok === '(' || tok === '[') depth++;
+          else if (tok === '}' || tok === ')' || tok === ']') depth = Math.max(0, depth - 1);
+          // "Dari terkecil: ..." -> judulnya di baris sendiri
+          if (depth === 0 && tok === '}' && /^\s*\\text\s*\{[^{}]*:\s*\}$/.test(parts[parts.length - 1].body)) parts.push({ rel: '', body: '' });
+        }
+        i += tok.length - 1;
+      }
+      return parts.filter((p, i) => i === 0 || p.rel || p.body.trim());
+    }
+
+    // wide = "A = B" lalu "= C" sejajar; kalau tidak muat, A berdiri sendiri (lebih sempit)
+    function stackTex(parts, wide, tail) {
+      let out = wide ? '' : '&';
+      parts.forEach((p, i) => {
+        if (i === 0) out += p.body;
+        else if (wide && i === 1 && p.rel) out += ' &' + p.rel + p.body;
+        else out += ' \\\\[5pt] &' + p.rel + p.body;
+      });
+      return '\\begin{aligned}' + out + tail + '\\end{aligned}';
+    }
+
+    function paintTex(host, tex, display) {
+      katex.render(tex, host, {
+        displayMode: display,
+        trust: (context) => context.command === '\\htmlClass',
+        macros: { ...KATEX_MACROS },
+        throwOnError: false
+      });
+    }
+
+    function restoreMath(host) {
+      if (host.classList.contains('math-stacked')) {
+        paintTex(host, host.dataset.tex, host.dataset.display === '1');
+        if (host.dataset.punct) host.nextSibling.textContent = host.dataset.punct + host.nextSibling.textContent;
+        delete host.dataset.punct;
+      }
+      host.classList.remove('math-stacked', 'math-keep');
+      host.style.fontSize = '';
+    }
+
+    function fitHost(host) {
+      const display = !!host.querySelector(':scope > .katex-display');
+      let block = host.parentElement;
+      while (block.parentElement && getComputedStyle(block).display === 'inline') block = block.parentElement;
+      const cs = getComputedStyle(block);
+      const rect = block.getBoundingClientRect();
+      const right = rect.right - parseFloat(cs.paddingRight);
+      const width = block.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+
+      const bases = [...host.querySelectorAll('.katex-html > .base')].map(b => b.getBoundingClientRect());
+      if (!bases.length) return;
+      const total = bases.reduce((sum, b) => sum + b.width, 0);
+      if (display) {
+        const box = host.firstElementChild;
+        if (box.scrollWidth <= box.clientWidth + 1) return;
+      } else {
+        const wraps = bases.some((b, i) => i && b.left < bases[i - 1].left - 1);
+        if (!wraps && Math.max(...bases.map(b => b.right)) <= right + 1) return;
+        // Cukup muat di satu baris sendiri: pindahkan utuh, jangan dipatah
+        if (total <= width - 4) { host.classList.add('math-keep'); return; }
+      }
+
+      const ann = host.querySelector('annotation');
+      if (!ann) return;
+      const tex = ann.textContent;
+      if (tex.includes('\\begin')) return;
+      const parts = splitTex(tex);
+      // Rumus di tengah kalimat hanya disusun kalau berupa rantai (2 pecahan atau lebih)
+      if (parts.length < (display ? 2 : 3)) {
+        // Deretan "0,39 ; 0,4 ; ..." yang kepanjangan: boleh turun baris setelah titik koma
+        const widest = Math.max(...bases.map(b => b.width));
+        if (!display && tex.includes(';') && widest > width) {
+          host.dataset.tex = tex;
+          host.dataset.display = '0';
+          host.classList.add('math-stacked');
+          paintTex(host, tex.replace(/;/g, ';\\allowbreak '), false);
+        }
+        return;
+      }
+
+      host.dataset.tex = tex;
+      host.dataset.display = display ? '1' : '0';
+      // Titik/koma setelah rumus ikut masuk ke baris terakhir
+      const next = host.nextSibling;
+      const punct = next && next.nodeType === 3 ? (/^[.,;]/.exec(next.textContent) || [''])[0] : '';
+      if (punct) { next.textContent = next.textContent.slice(1); host.dataset.punct = punct; }
+      const tail = punct ? `\\text{${punct}}` : '';
+
+      host.classList.add('math-stacked');
+      const overflow = () => {
+        const box = host.firstElementChild;
+        return box.scrollWidth - box.clientWidth;
+      };
+      paintTex(host, stackTex(parts, true, tail), true);
+      if (overflow() > 1) paintTex(host, stackTex(parts, false, tail), true);
+      // Masih kepanjangan: kecilkan sedikit; sisanya bisa digeser
+      for (let size = 0.94; overflow() > 1 && size > 0.8; size -= 0.06) host.style.fontSize = size + 'em';
+    }
+
+    function fitMath() {
+      const hosts = new Set();
+      document.querySelectorAll('.katex').forEach(k => {
+        const outer = k.parentElement.classList.contains('katex-display') ? k.parentElement : k;
+        hosts.add(outer.parentElement);
+      });
+      const phone = window.matchMedia('(max-width: 639px)').matches;
+      hosts.forEach(host => {
+        if (host.offsetParent === null) return; // tersembunyi, diatur saat ditampilkan
+        restoreMath(host);
+        if (phone) fitHost(host);
+      });
+    }
+
+    let fitMathTimer = null;
+    function scheduleFitMath() {
+      clearTimeout(fitMathTimer);
+      fitMathTimer = setTimeout(fitMath, 60);
+    }
+
+    let fitMathWidth = window.innerWidth;
+    window.addEventListener('resize', () => {
+      // di HP, address bar naik-turun juga memicu resize; yang penting hanya lebarnya
+      if (window.innerWidth === fitMathWidth) return;
+      fitMathWidth = window.innerWidth;
+      scheduleFitMath();
+    });
+    if (document.fonts) document.fonts.addEventListener('loadingdone', scheduleFitMath);
 
     // -------------------------------------------------------------------------
     // SCREEN ROUTING
