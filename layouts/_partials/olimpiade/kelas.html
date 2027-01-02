@@ -1,0 +1,2 @@
+{{- $a := index .k 0 -}}{{- $b := index .k 1 -}}
+{{- if eq $a 0 }}{{ .ui.tk }}–{{ .ui.awalan | lower }} {{ $b }}{{ else }}{{ .ui.awalan }} {{ $a }}–{{ $b }}{{ end -}}

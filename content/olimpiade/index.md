@@ -1,0 +1,43 @@
+---
+title: "Math Olympiads"
+date: 2027-01-02
+type: olimpiade
+summary: "Compare the grades, rounds and question formats of KMNR, OMSI, HKIMO, TIMO, SASMO, AMO, SEAMO, FISO, Copernicus and JISMO."
+image:
+  alt: "Directory of math olympiads for kindergarten to Grade 12"
+ui:
+  intro: "Compare the grades, rounds and question formats of each contest, then choose the one that suits your child."
+  cari: "Search contests"
+  contoh: "For example HKIMO or Singapore"
+  kelas: "Grade"
+  tingkat: "Level"
+  bahasa: "Paper language"
+  pelaksanaan: "Exam mode"
+  semua: "All"
+  tk: "Kindergarten"
+  awalan: "Grade"
+  nilai: {nasional: "National", internasional: "International", id: "Indonesian", en: "English", online: "Online", tatap-muka: "In person"}
+  jumlah: "# contests"
+  reset: "Clear filters"
+  kosong: "No matching contests yet"
+  kosong2: "Try another word or clear one of the filters. This directory covers only some contests so far."
+  jadwal: "Schedule"
+  tanpa_jadwal: "Schedule: see the official site"
+  belum: "Not verified yet, ask the organizer"
+  penyelenggara: "Organizer"
+  asal: "Origin"
+  level: "Grade groups"
+  babak: "Rounds"
+  format: "Question format"
+  tryout: "Practice on this site"
+  ada_tryout: "Tryout available"
+  situs: "Official site"
+  sumber: "Sources"
+  tanpa_sumber: "OMSI details come from the tutor's own notes and have not been matched against an organizer document."
+  diperiksa: "Checked"
+  cta: "Want structured preparation?"
+  cta_link: "See private lesson times"
+  tutup: "Close"
+  detail: "View details"
+  catatan: "Dates and rules can change. Confirm on the official site before registering. Logos belong to their organizers, and this page is not affiliated with them."
+---

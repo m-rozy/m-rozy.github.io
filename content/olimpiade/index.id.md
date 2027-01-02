@@ -1,0 +1,43 @@
+---
+title: "Olimpiade Matematika"
+date: 2027-01-02
+type: olimpiade
+summary: "Bandingkan kelas, babak, dan bentuk soal KMNR, OMSI, HKIMO, TIMO, SASMO, AMO, SEAMO, FISO, Copernicus, dan JISMO."
+image:
+  alt: "Direktori olimpiade matematika untuk siswa TK sampai SMA"
+ui:
+  intro: "Bandingkan kelas, babak, dan bentuk soal tiap lomba, lalu pilih yang cocok untuk anak Anda."
+  cari: "Cari lomba"
+  contoh: "Misalnya HKIMO atau Singapura"
+  kelas: "Kelas"
+  tingkat: "Tingkat"
+  bahasa: "Bahasa soal"
+  pelaksanaan: "Pelaksanaan"
+  semua: "Semua"
+  tk: "TK"
+  awalan: "Kelas"
+  nilai: {nasional: "Nasional", internasional: "Internasional", id: "Indonesia", en: "Inggris", online: "Online", tatap-muka: "Tatap muka"}
+  jumlah: "# lomba"
+  reset: "Hapus saringan"
+  kosong: "Belum ada lomba yang cocok"
+  kosong2: "Coba kata lain atau hapus salah satu saringan. Direktori ini baru memuat sebagian lomba."
+  jadwal: "Jadwal"
+  tanpa_jadwal: "Jadwal: cek situs resmi"
+  belum: "Belum terverifikasi, tanyakan panitia"
+  penyelenggara: "Penyelenggara"
+  asal: "Asal"
+  level: "Pembagian kelas"
+  babak: "Babak"
+  format: "Bentuk soal"
+  tryout: "Latihan di web ini"
+  ada_tryout: "Ada tryout"
+  situs: "Situs resmi"
+  sumber: "Sumber"
+  tanpa_sumber: "Data OMSI berasal dari catatan pengajar, belum dicocokkan dengan dokumen panitia."
+  diperiksa: "Diperiksa"
+  cta: "Ingin persiapan yang terarah?"
+  cta_link: "Lihat jadwal les privat"
+  tutup: "Tutup"
+  detail: "Lihat detail"
+  catatan: "Jadwal dan aturan dapat berubah. Pastikan di situs resmi sebelum mendaftar. Logo milik penyelenggara masing-masing, dan halaman ini tidak berafiliasi dengan mereka."
+---

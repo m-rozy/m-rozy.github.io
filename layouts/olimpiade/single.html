@@ -1,0 +1,104 @@
+{{ define "main" }}
+{{- $ui := .Params.ui -}}{{- $l := .Language.Lang -}}{{- $d := hugo.Data.olimpiade -}}
+<article class="o-wrap">
+  <h1>{{ .Title }}</h1>
+  <p class="o-intro">{{ $ui.intro }}</p>
+
+  <form class="o-filter" id="o-filter" role="search">
+    <div class="o-field o-cari"><label for="o-q">{{ $ui.cari }}</label><input id="o-q" type="search" placeholder="{{ $ui.contoh }}" autocomplete="off" spellcheck="false"></div>
+    <div class="o-field"><label for="o-kelas">{{ $ui.kelas }}</label><select id="o-kelas"><option value="">{{ $ui.semua }}</option><option value="0">{{ $ui.tk }}</option>{{ range seq 12 }}<option value="{{ . }}">{{ $ui.awalan }} {{ . }}</option>{{ end }}</select></div>
+    {{- range $f, $v := dict "tingkat" (slice "nasional" "internasional") "bahasa" (slice "id" "en") "pelaksanaan" (slice "online" "tatap-muka") }}
+    <div class="o-field"><label for="o-{{ $f }}">{{ index $ui $f }}</label><select id="o-{{ $f }}" data-f="{{ $f }}"><option value="">{{ $ui.semua }}</option>{{ range $v }}<option value="{{ . }}">{{ index $ui.nilai . }}</option>{{ end }}</select></div>
+    {{- end }}
+  </form>
+  <div class="o-status"><p id="o-jumlah" role="status" data-t="{{ $ui.jumlah }}">{{ replace $ui.jumlah "#" (len $d.lomba) }}</p><button type="button" id="o-reset" hidden>{{ $ui.reset }}</button></div>
+
+  <ul class="o-list" id="o-list">
+    {{- range $d.lomba }}
+    <li data-cari="olimpiade olympiad lomba kompetisi competition matematika mathematics {{ .nama }} {{ .lengkap }} {{ delimit .alias " " }} {{ .penyelenggara }} {{ .asal.id }} {{ .asal.en }}" data-min="{{ index .kelas 0 }}" data-max="{{ index .kelas 1 }}" data-tingkat="{{ .tingkat }}" data-bahasa="{{ delimit .bahasa " " }}" data-pelaksanaan="{{ delimit .pelaksanaan " " }}">
+      {{ partial "olimpiade/logo.html" . }}
+      <div class="o-nama"><h2><a href="#{{ .slug }}" aria-haspopup="dialog">{{ .nama }}</a></h2><p>{{ .lengkap }}</p></div>
+      <div class="o-fakta"><p><b>{{ partial "olimpiade/kelas.html" (dict "k" .kelas "ui" $ui) }}</b> · {{ index $ui.nilai .tingkat }}{{ if .tryout }} · {{ $ui.ada_tryout }}{{ end }}</p><p>{{ with .jadwal }}{{ index . $l }}{{ else }}{{ $ui.tanpa_jadwal }}{{ end }}</p></div>
+    </li>
+    {{- end }}
+  </ul>
+  <div class="o-kosong" id="o-kosong" hidden><p><b>{{ $ui.kosong }}</b></p><p>{{ $ui.kosong2 }}</p></div>
+  <p class="o-catatan">{{ $ui.catatan }}</p>
+</article>
+
+{{ range $d.lomba }}
+<dialog class="o-dialog" id="{{ .slug }}" aria-labelledby="{{ .slug }}-judul">
+  <div class="o-kepala">{{ partial "olimpiade/logo.html" . }}<button type="button" class="o-tutup" aria-label="{{ $ui.tutup }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <h2 id="{{ .slug }}-judul">{{ .nama }}</h2>
+  <p class="o-lengkap">{{ .lengkap }}</p>
+  <p class="o-karakter">{{ index .karakter $l }}</p>
+  <dl>
+    <div><dt>{{ $ui.kelas }}</dt><dd>{{ partial "olimpiade/kelas.html" (dict "k" .kelas "ui" $ui) }}</dd></div>
+    <div><dt>{{ $ui.jadwal }}</dt><dd>{{ with .jadwal }}{{ index . $l }}{{ else }}{{ $ui.belum }}{{ end }}</dd></div>
+    <div><dt>{{ $ui.pelaksanaan }}</dt><dd>{{ range $i, $v := .pelaksanaan }}{{ if $i }}, {{ end }}{{ index $ui.nilai $v }}{{ else }}{{ $ui.belum }}{{ end }}</dd></div>
+    <div><dt>{{ $ui.bahasa }}</dt><dd>{{ range $i, $v := .bahasa }}{{ if $i }}, {{ end }}{{ index $ui.nilai $v }}{{ end }}</dd></div>
+    <div><dt>{{ $ui.penyelenggara }}</dt><dd>{{ .penyelenggara }} ({{ index .asal $l }})</dd></div>
+    {{- with .format }}<div><dt>{{ $ui.format }}</dt><dd>{{ index . $l }}</dd></div>{{ end }}
+  </dl>
+  <h3>{{ $ui.babak }}</h3>
+  <ol>{{ range .babak }}<li><b>{{ index .nama $l }}</b><span>{{ index .isi $l }}</span></li>{{ end }}</ol>
+  <h3>{{ $ui.level }}</h3>
+  <ul class="o-level">{{ range index .level $l }}<li>{{ . }}</li>{{ end }}</ul>
+  {{- with .tryout }}
+  <h3>{{ $ui.tryout }}</h3>
+  <ul class="o-tautan">{{ range . }}{{ $p := printf "/projects/%s" . }}{{ with site.GetPage $p }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ else }}{{ errorf "olimpiade.json: tryout %q tidak ada di content/projects" $p }}{{ end }}{{ end }}</ul>
+  {{- end }}
+  <div class="o-aksi"><a class="o-situs" href="{{ .situs }}" target="_blank" rel="noopener">{{ $ui.situs }} ↗</a><p>{{ $ui.cta }} <a href="/jadwal-les/">{{ $ui.cta_link }}</a></p></div>
+  <p class="o-sumber">{{ with .sumber }}{{ $ui.sumber }}: {{ range $i, $s := . }}{{ if $i }}, {{ end }}<a href="{{ $s.url }}" target="_blank" rel="noopener">{{ $s.nama }}</a>{{ end }}. {{ $ui.diperiksa }} {{ $d.diperiksa | time.Format ":date_medium" }}.{{ else }}{{ $ui.tanpa_sumber }}{{ end }}</p>
+</dialog>
+{{ end }}
+<noscript><style>.o-filter,.o-status{display:none}.o-dialog:target{display:block;position:static;opacity:1;translate:none}</style></noscript>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('o-filter'), q = $('o-q'), kelas = $('o-kelas'), reset = $('o-reset'), jumlah = $('o-jumlah');
+  var pilihan = [].slice.call(form.querySelectorAll('select[data-f]')), baris = [].slice.call($('o-list').children);
+  // "h.k.i.m.o", "HKIMO" and "Hong-Kong" must all match
+  var kata = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean); };
+  baris.forEach(function (li) { li.cari = kata(li.dataset.cari).join(''); });
+
+  function saring() {
+    var k = kata(q.value), rapat = k.join(''), ejaan = k.length > 1 && rapat.length === k.length, n = 0; // ejaan: spelled out, "h k i m o"
+    baris.forEach(function (li) {
+      var d = li.dataset;
+      var ok = (li.cari.indexOf(rapat) > -1 || (!ejaan && k.every(function (w) { return li.cari.indexOf(w) > -1; }))) &&
+        (kelas.value === '' || (+kelas.value >= +d.min && +kelas.value <= +d.max)) &&
+        pilihan.every(function (s) { return !s.value || d[s.dataset.f].split(' ').indexOf(s.value) > -1; });
+      li.hidden = !ok;
+      n += ok;
+    });
+    jumlah.textContent = jumlah.dataset.t.replace('#', n);
+    $('o-kosong').hidden = n > 0;
+    reset.hidden = !(q.value || kelas.value || pilihan.some(function (s) { return s.value; }));
+  }
+  form.addEventListener('input', saring);
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  reset.addEventListener('click', function () { form.reset(); saring(); q.focus(); });
+  addEventListener('pageshow', saring); // the browser may restore old filter values
+
+  // The open contest lives in the address (#hkimo): it can be shared, and Back closes it.
+  var dariSini = false;
+  var semua = [].slice.call(document.querySelectorAll('.o-dialog'));
+  function sinkron() {
+    var id = location.hash.slice(1);
+    semua.forEach(function (d) { if (d.id === id) { if (!d.open) { d.showModal(); d.scrollTop = 0; } } else if (d.open) d.close(); });
+  }
+  $('o-list').addEventListener('click', function (e) { if (e.target.closest('a')) dariSini = true; });
+  semua.forEach(function (d) {
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.o-tutup')) d.close(); });
+    d.addEventListener('close', function () {
+      if (location.hash.slice(1) === d.id) { if (dariSini) history.back(); else history.replaceState(null, '', location.pathname + location.search); }
+      dariSini = false;
+    });
+  });
+  addEventListener('hashchange', sinkron);
+  sinkron();
+})();
+</script>
+{{ end }}

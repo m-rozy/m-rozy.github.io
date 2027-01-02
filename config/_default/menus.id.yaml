@@ -14,6 +14,9 @@ main:
   - name: Proyek
     url: projects/
     weight: 50
+  - name: Olimpiade
+    url: olimpiade/
+    weight: 55
   - name: Jadwal Les Privat
     url: https://m-rozy.github.io:443/jadwal-les/ # ":443" (the normal https port) keeps Hugo from rewriting this to /id/jadwal-les/
     weight: 60

@@ -24,6 +24,9 @@ main:
     identifier: e561f2c2
     url: projects/
     weight: 50
+  - name: Olympiads
+    url: olimpiade/
+    weight: 55
   - name: Lesson Schedule
     url: /jadwal-les/
     weight: 60

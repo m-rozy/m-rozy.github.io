@@ -1,0 +1,7 @@
+{{/* Logo on a fixed white plate (most logos have a white background); short name when there is no file. */}}
+<div class="o-logo">
+  {{- with resources.Get (printf "media/olimpiade/%s.png" .slug) -}}
+    {{- $a := .Fit "208x104 webp q90" -}}{{- $b := .Fit "416x208 webp q90" -}}
+    <img src="{{ $a.RelPermalink }}" srcset="{{ $a.RelPermalink }} 1x, {{ $b.RelPermalink }} 2x" width="{{ div $a.Width 2 }}" height="{{ div $a.Height 2 }}" alt="" decoding="async">
+  {{- else -}}<span aria-hidden="true">{{ .nama }}</span>{{- end -}}
+</div>

@@ -1,0 +1,299 @@
+{
+  "_petunjuk": [
+    "Satu blok kurung kurawal di dalam 'lomba' = satu lomba. Teks 'id' tampil di halaman Indonesia, 'en' di halaman Inggris.",
+    "slug: huruf kecil tanpa spasi, harus unik. Logo: taruh di assets/media/olimpiade/<slug>.png. Tanpa logo, singkatannya yang tampil.",
+    "kelas: [terendah, tertinggi], TK = 0. tingkat: nasional atau internasional. bahasa: id, en. pelaksanaan: online, tatap-muka (kosongkan [] bila belum pasti).",
+    "jadwal: isi hanya yang ada sumbernya. tryout: nama folder di content/projects. diperiksa: tanggal terakhir Anda mencocokkan data dengan sumber."
+  ],
+  "diperiksa": "2027-01-02",
+  "lomba": [
+    {
+      "slug": "kmnr",
+      "nama": "KMNR",
+      "lengkap": "Kompetisi Matematika Nalaria Realistik",
+      "alias": ["nalaria", "KPM", "Klinik Pendidikan MIPA"],
+      "penyelenggara": "Klinik Pendidikan MIPA (KPM)",
+      "asal": { "id": "Indonesia", "en": "Indonesia" },
+      "tingkat": "nasional",
+      "kelas": [1, 12],
+      "bahasa": ["id"],
+      "pelaksanaan": ["tatap-muka"],
+      "karakter": {
+        "id": "Soal dikemas sebagai cerita, sehingga memahami bacaan sama pentingnya dengan berhitung.",
+        "en": "Problems are told as stories, so reading carefully matters as much as calculating."
+      },
+      "level": { "id": ["Kelas 1 SD sampai kelas 12 SMA"], "en": ["Grade 1 to Grade 12"] },
+      "babak": [
+        { "nama": { "id": "Penyisihan", "en": "Preliminary" }, "isi": { "id": "Tingkat kota atau kabupaten", "en": "City or regency level" } },
+        { "nama": { "id": "Semifinal", "en": "Semifinal" }, "isi": { "id": "Tingkat provinsi", "en": "Provincial level" } },
+        { "nama": { "id": "Final", "en": "Final" }, "isi": { "id": "Tingkat nasional", "en": "National level" } }
+      ],
+      "jadwal": {
+        "id": "Edisi 2026: penyisihan Januari, semifinal Februari, final April",
+        "en": "2026 edition: preliminary in January, semifinal in February, final in April"
+      },
+      "situs": "https://kpm.read1institute.org/",
+      "sumber": [
+        { "nama": "Tirto, 29 Jan 2026", "url": "https://tirto.id/contoh-soal-kmnr-kelas-2-sd-dan-jawabannya-hpBL" },
+        { "nama": "Republika, 1 Mar 2024", "url": "https://news.republika.co.id/berita/s9nasx463/klinik-mipa-gelar-dua-ajang-kompetensi-bergengsi" }
+      ],
+      "tryout": []
+    },
+    {
+      "slug": "omsi",
+      "nama": "OMSI",
+      "lengkap": "Olimpiade Matematika dan Sains Indonesia",
+      "alias": ["KPM", "Klinik Pendidikan MIPA"],
+      "penyelenggara": "Klinik Pendidikan MIPA (KPM)",
+      "asal": { "id": "Indonesia", "en": "Indonesia" },
+      "tingkat": "nasional",
+      "kelas": [4, 9],
+      "bahasa": ["id"],
+      "pelaksanaan": [],
+      "karakter": {
+        "id": "Dua babak untuk SD dan SMP. Tryout final di web ini memakai isian singkat, jadi jawaban harus benar-benar dihitung.",
+        "en": "Two rounds for primary and lower secondary. The final-round tryouts on this site use short answers, so every answer has to be worked out."
+      },
+      "level": { "id": ["SD/MI: kelas 4–6", "SMP/MTs: kelas 7–9"], "en": ["Primary: Grades 4–6", "Lower secondary: Grades 7–9"] },
+      "babak": [
+        { "nama": { "id": "Penyisihan", "en": "Preliminary" }, "isi": { "id": "Rincian menurut panduan panitia", "en": "See the organizer's guide for details" } },
+        { "nama": { "id": "Final", "en": "Final" }, "isi": { "id": "Rincian menurut panduan panitia", "en": "See the organizer's guide for details" } }
+      ],
+      "jadwal": null,
+      "situs": "https://kpm.read1institute.org/",
+      "sumber": [],
+      "tryout": ["omsi-sd-final-tryout4", "omsi-sd-final-tryout3", "omsi-sd-final-tryout2", "omsi-sd-tryout2", "omsi-smp-final-tryout", "omsi-smp-tryout"]
+    },
+    {
+      "slug": "amo",
+      "nama": "AMO",
+      "lengkap": "American Mathematics Olympiad",
+      "alias": ["SIMCC", "American Math Olympiad", "Southern Illinois University"],
+      "penyelenggara": "SIMCC dan Southern Illinois University",
+      "asal": { "id": "Singapura dan Amerika Serikat", "en": "Singapore and United States" },
+      "tingkat": "internasional",
+      "kelas": [2, 12],
+      "bahasa": ["en"],
+      "pelaksanaan": ["tatap-muka"],
+      "karakter": {
+        "id": "Disusun mengikuti standar Common Core Amerika Serikat, dengan porsi besar soal tanpa pilihan jawaban.",
+        "en": "Aligned with the US Common Core standards, with a large share of questions that give no answer choices."
+      },
+      "level": {
+        "id": ["Kelas 2", "Kelas 3–4", "Kelas 5–6", "Kelas 7–8", "Kelas 9–10", "Kelas 11–12"],
+        "en": ["Grade 2", "Grades 3–4", "Grades 5–6", "Grades 7–8", "Grades 9–10", "Grades 11–12"]
+      },
+      "babak": [
+        {
+          "nama": { "id": "Satu babak", "en": "Single round" },
+          "isi": {
+            "id": "15 pilihan ganda dan 10 soal terbuka, total 100 poin (panduan 2025). Ujian kertas di Amerika Serikat; di negara lain ikuti panitia setempat.",
+            "en": "15 multiple choice and 10 open-ended questions, 100 points in total (2025 guide). Paper-based in the United States; elsewhere, follow the local organizer."
+          }
+        }
+      ],
+      "jadwal": { "id": "Edisi 2026: Oktober (di Amerika Serikat)", "en": "2026 edition: October (in the United States)" },
+      "situs": "https://stemedresearch.siu.edu/events/amo.php",
+      "sumber": [
+        { "nama": "Southern Illinois University", "url": "https://stemedresearch.siu.edu/events/amo.php" },
+        { "nama": "AMO Info Pack 2025 (PDF)", "url": "https://stemedresearch.siu.edu/_common/documents/amo-info-pack-2025.pdf" }
+      ],
+      "tryout": []
+    },
+    {
+      "slug": "copernicus",
+      "nama": "Copernicus",
+      "lengkap": "Copernicus Mathematics Olympiad",
+      "alias": ["Copernicus Olympiad", "Kopernikus", "CMO"],
+      "penyelenggara": "Copernicus Olympiad",
+      "asal": { "id": "Amerika Serikat", "en": "United States" },
+      "tingkat": "internasional",
+      "kelas": [3, 12],
+      "bahasa": ["en"],
+      "pelaksanaan": ["online", "tatap-muka"],
+      "karakter": {
+        "id": "Jawaban salah mengurangi nilai, jadi perlu strategi kapan menjawab dan kapan melewati soal.",
+        "en": "Wrong answers cost points, so students need to decide when to answer and when to skip."
+      },
+      "level": {
+        "id": ["Kategori 1: kelas 3–4", "Kategori 2: kelas 5–6", "Kategori 3: kelas 7–8", "Kategori 4: kelas 9–10", "Kategori 5: kelas 11–12"],
+        "en": ["Category 1: Grades 3–4", "Category 2: Grades 5–6", "Category 3: Grades 7–8", "Category 4: Grades 9–10", "Category 5: Grades 11–12"]
+      },
+      "babak": [
+        { "nama": { "id": "Penyisihan", "en": "Preliminary" }, "isi": { "id": "Online, 20 pilihan ganda dalam 75 menit. Nilai minimal 40% lolos ke babak global.", "en": "Online, 20 multiple choice in 75 minutes. A score of 40% or more qualifies for the Global Round." } },
+        { "nama": { "id": "Global", "en": "Global" }, "isi": { "id": "Tatap muka, 15 pilihan ganda dan 5 soal terbuka dalam 75 menit", "en": "In person, 15 multiple choice and 5 open-ended questions in 75 minutes" } }
+      ],
+      "jadwal": {
+        "id": "Penyisihan 13 Desember 2026 dan 16 Januari 2027, global di New York Juli 2027",
+        "en": "Preliminary on 13 December 2026 and 16 January 2027, Global Round in New York in July 2027"
+      },
+      "situs": "https://copernicusolympiad.com/mathematics-olympiad/",
+      "sumber": [{ "nama": "Copernicus Olympiad", "url": "https://copernicusolympiad.com/mathematics-olympiad/" }],
+      "tryout": ["copernicus-cat3-tryout1", "copernicus-cat3-tryout2"]
+    },
+    {
+      "slug": "fiso",
+      "nama": "FISO",
+      "lengkap": "Future Intelligence Students Olympiad",
+      "alias": ["FISO Math", "Future Intelligence Student Olympiad"],
+      "penyelenggara": "FISO International Competition LLC",
+      "asal": { "id": "Amerika Serikat", "en": "United States" },
+      "tingkat": "internasional",
+      "kelas": [0, 12],
+      "bahasa": ["en"],
+      "pelaksanaan": ["online", "tatap-muka"],
+      "karakter": {
+        "id": "Seluruhnya pilihan ganda dengan waktu rata-rata kurang dari tiga menit per soal, jadi kecepatan ikut menentukan.",
+        "en": "All multiple choice with under three minutes per question on average, so speed counts."
+      },
+      "level": {
+        "id": ["Kategori 1: TK", "Kategori 2: kelas 1–2", "Kategori 3: kelas 3–4", "Kategori 4: kelas 5–6", "Kategori 5: kelas 7–8", "Kategori 6: kelas 9–10", "Kategori 7: kelas 11–12"],
+        "en": ["Category 1: Kindergarten", "Category 2: Grades 1–2", "Category 3: Grades 3–4", "Category 4: Grades 5–6", "Category 5: Grades 7–8", "Category 6: Grades 9–10", "Category 7: Grades 11–12"]
+      },
+      "babak": [
+        { "nama": { "id": "Nasional", "en": "National" }, "isi": { "id": "Tanggal ditentukan koordinator setempat", "en": "Date set by the local coordinator" } },
+        { "nama": { "id": "Internasional", "en": "International" }, "isi": { "id": "Lanjutan dari babak nasional", "en": "Follows the National Round" } },
+        { "nama": { "id": "Global", "en": "Global" }, "isi": { "id": "Edisi 2027 di Singapura", "en": "2027 edition in Singapore" } }
+      ],
+      "format": { "id": "Matematika: 25 pilihan ganda dalam 60 menit", "en": "Mathematics: 25 multiple choice in 60 minutes" },
+      "jadwal": {
+        "id": "Nasional Agustus–Desember 2026, internasional 27–28 Februari 2027, global 3 Juli 2027",
+        "en": "National August–December 2026, International 27–28 February 2027, Global 3 July 2027"
+      },
+      "situs": "https://fisoolympiad.com/",
+      "sumber": [
+        { "nama": "FISO 2026–2027", "url": "https://fisoolympiad.com/" },
+        { "nama": "FISO, About", "url": "https://fisoolympiad.com/about/" }
+      ],
+      "tryout": ["fiso-cat3-tryout1", "fiso-cat3-tryout2", "fiso-cat3-tryout3", "fiso-cat4-tryout", "fiso-cat6-tryout"]
+    },
+    {
+      "slug": "hkimo",
+      "nama": "HKIMO",
+      "lengkap": "Hong Kong International Mathematical Olympiad",
+      "alias": ["Hongkong", "OCEC", "Olympiad Champion Education Centre"],
+      "penyelenggara": "Olympiad Champion Education Centre",
+      "asal": { "id": "Hong Kong", "en": "Hong Kong" },
+      "tingkat": "internasional",
+      "kelas": [0, 12],
+      "bahasa": ["en", "id"],
+      "pelaksanaan": [],
+      "karakter": {
+        "id": "Lima topik dengan jumlah soal sama banyak: logika, aritmetika atau aljabar, teori bilangan, geometri, dan kombinatorika.",
+        "en": "Five topics in equal shares: logical thinking, arithmetic or algebra, number theory, geometry and combinatorics."
+      },
+      "level": { "id": ["TK", "Kelas 1 sampai 9, satu paket soal per kelas", "SMA: kelas 10–12 digabung"], "en": ["Kindergarten", "Grades 1 to 9, one paper per grade", "Senior secondary: Grades 10–12 combined"] },
+      "babak": [
+        { "nama": { "id": "Penyisihan (Heat)", "en": "Heat" }, "isi": { "id": "25 soal dalam 90 menit, total 100 poin", "en": "25 questions in 90 minutes, 100 points in total" } },
+        { "nama": { "id": "Final", "en": "Final" }, "isi": { "id": "30 soal dalam 120 menit, total 150 poin", "en": "30 questions in 120 minutes, 150 points in total" } }
+      ],
+      "jadwal": null,
+      "situs": "https://www.hongkongimo.com/",
+      "sumber": [{ "nama": "HKIMO, Structure", "url": "https://www.hongkongimo.com/structure.html" }],
+      "tryout": []
+    },
+    {
+      "slug": "jismo",
+      "nama": "JISMO",
+      "lengkap": "Japan International Science and Mathematics Olympiads",
+      "alias": ["JISMO Masters", "Jepang", "Yayasan Mirai Indonesia"],
+      "penyelenggara": "Yayasan Mirai Indonesia",
+      "asal": { "id": "Jepang dan Indonesia", "en": "Japan and Indonesia" },
+      "tingkat": "internasional",
+      "kelas": [1, 6],
+      "bahasa": ["en"],
+      "pelaksanaan": ["online", "tatap-muka"],
+      "karakter": {
+        "id": "Khusus SD dan digelar dua musim setahun, dengan beberapa pilihan tanggal ujian di tiap musim.",
+        "en": "For primary school only, held in two seasons a year with several exam dates in each season."
+      },
+      "level": { "id": ["Kelas 1 sampai 6 SD"], "en": ["Grades 1 to 6"] },
+      "babak": [
+        { "nama": { "id": "Musim semi (Spring)", "en": "Spring" }, "isi": { "id": "Online. Untuk tatap muka, hubungi panitia.", "en": "Online. Contact the committee for in-person exams." } },
+        { "nama": { "id": "Musim gugur (Autumn)", "en": "Autumn" }, "isi": { "id": "Musim kedua di tahun yang sama", "en": "The second season of the year" } }
+      ],
+      "jadwal": { "id": "Spring 2027: 20 Maret sampai 1 Mei, setiap Sabtu pilihan", "en": "Spring 2027: selected Saturdays from 20 March to 1 May" },
+      "situs": "https://www.jismo-educational.org/",
+      "sumber": [{ "nama": "JISMO, About", "url": "https://www.jismo-educational.org/about/about-jismo" }],
+      "tryout": ["jismo-masters-grade4"]
+    },
+    {
+      "slug": "sasmo",
+      "nama": "SASMO",
+      "lengkap": "Singapore and Asian Schools Math Olympiad",
+      "alias": ["SIMCC", "Singapura"],
+      "penyelenggara": "Singapore International Mastery Contests Centre (SIMCC)",
+      "asal": { "id": "Singapura", "en": "Singapore" },
+      "tingkat": "internasional",
+      "kelas": [1, 12],
+      "bahasa": ["en"],
+      "pelaksanaan": ["online", "tatap-muka"],
+      "karakter": {
+        "id": "Mencampur matematika sekolah dan soal olimpiade, sehingga sebagian soal terasa akrab bagi peserta baru.",
+        "en": "Mixes school mathematics with olympiad problems, so newcomers will recognise some of the questions."
+      },
+      "level": { "id": ["Kelas 1 sampai 10, satu paket soal per kelas", "Kelas 11–12"], "en": ["Grades 1 to 10, one paper per grade", "Grades 11–12"] },
+      "babak": [{ "nama": { "id": "Babak utama", "en": "Main round" }, "isi": { "id": "Online atau kertas. Jumlah soal dan waktu menurut panduan panitia.", "en": "Online or on paper. See the organizer's guide for question count and time." } }],
+      "jadwal": null,
+      "situs": "https://simcc.org/sasmo/",
+      "sumber": [{ "nama": "SIMCC, SASMO", "url": "https://simcc.org/sasmo/" }],
+      "tryout": []
+    },
+    {
+      "slug": "seamo",
+      "nama": "SEAMO",
+      "lengkap": "Southeast Asian Mathematical Olympiad",
+      "alias": ["SEAMO X", "Terry Chew", "South East Asian"],
+      "penyelenggara": "SEAMO",
+      "asal": { "id": "Singapura", "en": "Singapore" },
+      "tingkat": "internasional",
+      "kelas": [0, 12],
+      "bahasa": ["en"],
+      "pelaksanaan": ["online", "tatap-muka"],
+      "karakter": {
+        "id": "Bobot soal naik dari 3 ke 6 poin. Lima soal terakhir tanpa pilihan jawaban dan bernilai paling besar.",
+        "en": "Questions grow from 3 to 6 points. The last five give no answer choices and are worth the most."
+      },
+      "level": {
+        "id": ["Paper K: TK", "Paper A: kelas 1–2", "Paper B: kelas 3–4", "Paper C: kelas 5–6", "Paper D: kelas 7–8", "Paper E: kelas 9–10", "Paper F: kelas 11–12"],
+        "en": ["Paper K: Kindergarten", "Paper A: Grades 1–2", "Paper B: Grades 3–4", "Paper C: Grades 5–6", "Paper D: Grades 7–8", "Paper E: Grades 9–10", "Paper F: Grades 11–12"]
+      },
+      "babak": [
+        { "nama": { "id": "SEAMO", "en": "SEAMO" }, "isi": { "id": "Paper A–F: 20 pilihan ganda dan 5 isian dalam 90 menit. Paper K: 15 pilihan ganda dalam 40 menit.", "en": "Papers A–F: 20 multiple choice and 5 free response in 90 minutes. Paper K: 15 multiple choice in 40 minutes." } },
+        { "nama": { "id": "SEAMO X", "en": "SEAMO X" }, "isi": { "id": "Babak lanjutan. Edisi 2027 di Bangkok.", "en": "The follow-up round. 2027 edition in Bangkok." } }
+      ],
+      "jadwal": { "id": "SEAMO X: 16 Januari 2027", "en": "SEAMO X: 16 January 2027" },
+      "situs": "https://seamo-official.org/",
+      "sumber": [
+        { "nama": "SEAMO Guidelines", "url": "https://seamo-official.org/page/guidelines" },
+        { "nama": "SEAMO X Guidelines", "url": "https://seamo-official.org/page/guidelines_x" }
+      ],
+      "tryout": []
+    },
+    {
+      "slug": "timo",
+      "nama": "TIMO",
+      "lengkap": "Thailand International Mathematical Olympiad",
+      "alias": ["OCEC", "Olympiad Champion Education Centre"],
+      "penyelenggara": "Olympiad Champion Education Centre",
+      "asal": { "id": "Thailand", "en": "Thailand" },
+      "tingkat": "internasional",
+      "kelas": [0, 12],
+      "bahasa": ["en", "id"],
+      "pelaksanaan": [],
+      "karakter": {
+        "id": "Susunan soalnya sama dengan HKIMO: lima topik dengan jumlah soal sama banyak. Latihan untuk satu lomba berguna untuk yang lain.",
+        "en": "The same structure as HKIMO: five topics in equal shares. Practice for one helps with the other."
+      },
+      "level": { "id": ["TK", "Kelas 1 sampai 9, satu paket soal per kelas", "SMA: kelas 10–12 digabung"], "en": ["Kindergarten", "Grades 1 to 9, one paper per grade", "Senior secondary: Grades 10–12 combined"] },
+      "babak": [
+        { "nama": { "id": "Penyisihan (Heat)", "en": "Heat" }, "isi": { "id": "25 soal dalam 90 menit, total 100 poin", "en": "25 questions in 90 minutes, 100 points in total" } },
+        { "nama": { "id": "Final", "en": "Final" }, "isi": { "id": "30 soal dalam 120 menit, total 150 poin", "en": "30 questions in 120 minutes, 150 points in total" } }
+      ],
+      "jadwal": null,
+      "situs": "https://www.thaiimo.com/",
+      "sumber": [{ "nama": "TIMO, Structure", "url": "https://www.thaiimo.com/structure.html" }],
+      "tryout": []
+    }
+  ]
+}
